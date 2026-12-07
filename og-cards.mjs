@@ -13,6 +13,9 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const FONTS = 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Fragment+Mono&display=swap';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// card titles may mark a struck-out word as ~~word~~ and an accented one as ==word==
+const marks = (s) => esc(s).replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/==(.+?)==/g, '<em>$1</em>');
+
 function cardHtml({ title, summary, kicker, foot }) {
   const size = title.length > 90 ? 58 : title.length > 44 ? 70 : title.length > 24 ? 84 : 104;
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
@@ -25,13 +28,13 @@ function cardHtml({ title, summary, kicker, foot }) {
   .card .tc { font-size: 22px; margin-bottom: 0; }
   .card .tc::before { width: 18px; height: 18px; }
   .card h1 { font-size: ${size}px; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; margin: 40px 0 0; max-width: 1020px; text-wrap: balance; }
-  .card .sub { font-size: 30px; line-height: 1.4; color: var(--muted); margin: 28px 0 0; max-width: 960px;
+${/~~|==/.test(title) ? '  .card h1 s { text-decoration-thickness: 0.08em; }\n  .card h1 em { font-style: normal; color: var(--accent); }\n' : ''}  .card .sub { font-size: 30px; line-height: 1.4; color: var(--muted); margin: 28px 0 0; max-width: 960px;
                display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .card .foot { margin-top: auto; font-family: var(--font-mono); font-size: 22px; color: var(--accent); opacity: .75; white-space: nowrap; }
 </style></head><body>
 <div class="card">
   <p class="tc">${esc(kicker)}</p>
-  <h1>${esc(title)}</h1>
+  <h1>${marks(title)}</h1>
   ${summary ? `<p class="sub">${esc(summary)}</p>` : ''}
   <p class="foot">${esc(foot)}</p>
 </div>

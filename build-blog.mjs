@@ -324,7 +324,7 @@ for (const f of readdirSync(OUT)) {
 
 renderCards([
   { name: 'index', title: 'Notes from the cut.', summary: BLOG_DESC },
-  ...posts.filter((p) => !p.ogImage).map((p) => ({ name: p.slug, title: p.title, summary: p.summary })),
+  ...posts.filter((p) => !p.ogImage).map((p) => ({ name: p.slug, title: p.card_title || p.title, summary: p.card_summary || p.summary })),
 ], { dir: join(OUT, 'og'), kicker: 'TC 01:09:30:00 — BLOG', foot: 'kaibinw.github.io/blog', force: forceOg });
 
 const kindLine = (p) => [fmtDate(p.date), `${p.minutes} MIN READ`, ...p.tags.map((t) => t.toUpperCase())].join(' · ');
@@ -334,6 +334,7 @@ posts.forEach((p, idx) => {
   const next = older
     ? `<p class="tc">OLDER POST</p>\n    <a href="${older.slug}.html">${esc(older.title)} →</a>`
     : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
+  if (p.page === 'custom') return; // hand-written blog/<slug>.html: listed and carded here, never overwritten
   writeFileSync(join(OUT, `${p.slug}.html`), page({
     title: `${p.title} — Kai-Bin Wong`,
     description: p.summary,

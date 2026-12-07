@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Evidence Room — Kai-Bin Wong</title>
+<meta name="description" content="Two checks agreed the report was fake. It was real.">
+<meta property="og:title" content="The Evidence Room — Kai-Bin Wong">
+<meta property="og:description" content="Two checks agreed the report was fake. It was real.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kaibinw.github.io/blog/the-evidence-room.html">
+<meta property="og:image" content="https://kaibinw.github.io/blog/og/the-evidence-room.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kaibinw.github.io/blog/og/the-evidence-room.png">
+<link rel="canonical" href="https://kaibinw.github.io/blog/the-evidence-room.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Fragment+Mono&display=swap">
+<style>
+:root{--bg:oklch(.11 0 0);--s:oklch(.17 .01 242);--ink:oklch(.95 .005 242);--mu:oklch(.72 .02 242);--am:oklch(.8 .14 80);--bad:oklch(.66 .19 25);--ok:oklch(.76 .14 150);--ln:oklch(.3 .015 242);--paper:oklch(.92 .03 85);--m:"Fragment Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Familjen Grotesk",system-ui,sans-serif}
+.scene{position:relative}.pin{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center;padding:24px 20px;max-width:640px;margin:auto;min-height:100vh}
+.js .scene{height:var(--h,300vh)}.js .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
+.js .scene.flow{height:auto}.js .flow .pin{position:static;height:auto;min-height:100svh;overflow:visible;padding-block:64px}
+h1,h2{margin:0;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(2.6rem,12vw,5rem)}h2{font-size:clamp(1.7rem,7.5vw,3rem)}p{margin:0;color:var(--mu);text-wrap:balance}p b{color:var(--ink)}
+.q{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(1.15rem,5vw,1.5rem);line-height:1.4;letter-spacing:0;color:var(--ink);max-width:24em}.q b{font-weight:400}
+.swap{display:inline-grid;justify-items:end}.swap>*{grid-area:1/1}del{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 58%/0 .09em no-repeat}ins{color:var(--am);text-decoration:none}
+html:not(.js) .swap{display:inline}html:not(.js) del{text-decoration:line-through;margin-right:.25em}
+.f small{display:block;font-size:12px;opacity:.85;margin-top:2px}.f b{display:block;color:var(--ink)}
+.track{list-style:none;margin:0;padding:0;width:min(100%,360px);text-align:left}.track li{display:grid;grid-template-columns:62px 1fr;align-items:stretch;gap:12px;margin-top:6px;opacity:1}.track span{font:12px var(--m);color:var(--mu);padding-top:14px}.track b{background:var(--s);border:1px solid var(--ln);border-left:3px solid var(--am);border-radius:4px;padding:13px 12px;font-weight:600}
+#rail{display:none;position:fixed;left:10px;top:12vh;bottom:12vh;width:1px;background:var(--ln);z-index:8;pointer-events:none}.js #rail{display:block}#head{position:absolute;left:-5px;width:11px;height:2px;background:var(--am)}#rail i{position:absolute;left:-3px;width:7px;height:7px;rotate:45deg;background:var(--bg);border:1px solid var(--mu)}#rail i.on{background:var(--am);border-color:var(--am)}#rail i span{position:absolute;rotate:-45deg;left:7px;top:2px;font:normal 9px var(--m);color:var(--mu)}
+.js .pin{padding-inline:36px}
+.tc{font:12px var(--m);color:var(--am);letter-spacing:.1em}#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--am);transform-origin:left;transform:scaleX(0);z-index:9}
+.sheet{background:var(--paper);color:#1c1a14;border-radius:10px;padding:18px;width:min(100%,360px);text-align:left;box-shadow:0 30px 80px #000}
+.line{position:relative;padding:12px 88px 12px 4px;font-size:15px;border-top:1px solid #0002;font-weight:700}.line b{position:absolute;right:0;top:50%;translate:0 -50%;font:800 12px var(--m);color:var(--bad);border:2px solid;border-radius:4px;padding:1px 6px;rotate:-8deg;background:var(--paper)}
+#num{font:800 clamp(6rem,34vw,13rem)/1 var(--m);color:var(--am);font-variant-numeric:tabular-nums}
+.venn{position:relative;width:300px;height:200px;flex:none}.c{position:absolute;top:10px;width:180px;height:180px;border-radius:50%;border:2px solid var(--am);background:oklch(.8 .14 80/.12);display:grid;place-items:center;font:12px var(--m)}
+.venn .mid{position:absolute;left:0;right:0;top:142px;font:700 12px var(--m);color:var(--am);letter-spacing:.1em}
+.room .f b{font-weight:600;font-size:13px}.rooms{display:flex;gap:10px;width:100%;max-width:420px;justify-content:center}.room{flex:0 0 calc(50% - 5px);border:1px solid var(--ln);border-radius:12px;padding:10px;background:var(--s);min-height:0;display:flex;flex-direction:column;gap:8px}
+.f{border-radius:6px;padding:12px 6px;font-size:13px;border:1px dashed var(--bad);color:var(--mu)}#b .f{border:1px solid var(--ok);color:var(--ink);background:oklch(.76 .14 150/.14)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chip{font:700 13px var(--m);color:var(--am);border:1px solid var(--am);border-radius:999px;padding:6px 12px}
+.o{width:min(100%,360px);border:1px solid var(--ln);border-radius:12px;padding:14px;background:var(--s);font-weight:700}.o span{display:block;font-weight:400;font-size:14px;color:var(--mu)}
+pre{white-space:pre-wrap;text-align:left;font:13px/1.5 var(--m);background:var(--s);border:1px solid var(--ln);border-radius:10px;padding:14px;margin:0;width:min(100%,520px)}
+button{font:inherit;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--am);background:none;color:var(--am);cursor:pointer}:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+.close{margin-top:28px;font-size:clamp(1.3rem,5.5vw,2rem);line-height:1.2;color:var(--ink)}
+@media(max-height:700px){.pin{gap:10px}.js .pin{padding-block:14px}.room{min-height:0}.o{padding-block:8px}.f{padding-block:7px}.sheet{padding:12px 14px}.line{padding-block:8px}#num{font-size:clamp(4.5rem,24vw,8rem)}.venn{transform:scale(.8);margin:-20px 0}h2{font-size:clamp(1.5rem,6.6vw,2.4rem)}}
+</style></head><body><div id="rail" aria-hidden="true"><i data-at="1,0"><span>14</span></i><i data-at="2,0"><span>16</span></i><i data-at="5,.7"><span>17</span></i><i data-at="6,0"><span>22</span></i><div id="head"></div></div><div id="prog"></div><a href="index.html" style="position:fixed;top:12px;right:14px;z-index:10;font:12px var(--m);color:var(--mu)">← Blog</a><main>
+
+<section class="scene" style="--h:220vh"><div class="pin"><div class="tc">THE EVIDENCE ROOM · A TRUE STORY</div><h1>Two checks agreed.<br>The report was <span class="swap"><del data-strike=".1,.35" data-out=".45,.6">fake</del><ins data-in=".55,.75">real</ins></span>.</h1><p data-out="0,.15">Scroll ↓</p></div></section>
+
+<section class="scene" style="--h:240vh"><div class="pin"><div class="tc">14 JULY</div><h2>It began two days before.</h2><p data-in=".05,.2">My AI helper looks after my vault, a folder of linked notes. Two reports mentioned folders it couldn’t find, so it said no.</p><p data-in=".35,.5">I told it they were real. It saved them.</p><p data-in=".65,.8"><b>From then on, reports like that looked normal.</b></p></div></section>
+
+<section class="scene" style="--h:360vh"><div class="pin"><div class="tc">16 JULY</div><h2>A report arrives.</h2><p data-in="0,.1">It looks like the last ones, so my helper saves it into the vault.</p>
+<div class="sheet" data-in=".08,.2" data-zoom><div class="tc" style="color:#6b5a20">DAILY REPORT</div><div class="line" data-in=".12,.22">Changed “Ledger notes” today<b data-in=".42,.48">OLD</b></div><div class="line" data-in=".18,.28">Made “Rootnote plan”<b data-in=".58,.64">NOT FOUND</b></div><div class="line" data-in=".24,.34">Set up “Dailies Importer”<b data-in=".74,.8">NO SIGN</b></div></div><p data-in=".3,.4">Then a second checker, working quietly, reads it too.</p></div></section>
+
+<section class="scene"><div class="pin"><p class="q">“Changed today”?</p><p>The files had last been changed</p><div id="num">53</div><h2>days earlier.</h2><p data-in=".7,.85">Even the newest was 13 days old.</p></div></section>
+
+<section class="scene" style="--h:320vh"><div class="pin"><h2>My helper looked again. It agreed.</h2><div class="venn" aria-hidden="true"><div class="c" data-x="-1" style="left:0;justify-items:start;padding-left:14px">CHECK 1</div><div class="c" data-x="1" style="right:0;justify-items:end;padding-right:14px">CHECK 2</div><div class="mid" data-in=".45,.6">VAULT · COMPUTER A</div></div><p data-in=".5,.65">Both only looked on Computer A.<br><b>So it was one opinion, twice.</b></p><p data-in=".75,.88">It undid its changes and wrote down why.</p></div></section>
+
+<section class="scene" style="--h:380vh"><div class="pin"><p class="q" data-out=".18,.28">“No legitimate explanation left standing.”</p><h2 data-in=".25,.38">There was another computer.</h2><div class="rooms"><div class="room" id="a"><div class="tc">COMPUTER A<br>MY VAULT</div><div class="f"><b>✕ Ledger notes</b></div><div class="f"><b>✕ Rootnote plan</b></div><div class="f"><b>✕ Dailies Importer</b></div></div><div class="room" id="b" data-slide=".3,.5"><div class="tc">COMPUTER B<br>THE OTHER</div><div class="f" data-in=".52,.60"><b>✓ Ledger notes</b></div><div class="f" data-in=".62,.70"><b>✓ Rootnote plan</b></div><div class="f" data-in=".72,.80"><b>✓ Dailies Importer</b></div></div></div><p data-in=".82,.92">17 July: my vault only held part of what was on B.</p><p class="q" data-in=".88,.97">“I can’t find it” doesn’t mean “it’s false”.</p></div></section>
+
+<section class="scene" style="--h:300vh"><div class="pin"><div class="tc">22 JULY</div><h2>Next time, it asked me first.</h2><p data-in=".05,.18">The report named 13 pages. My vault had none of them.</p><p data-in=".25,.38">It asked. I said it was real. It saved only the one thing that was new.</p><p data-in=".5,.6">I had now said “it’s real” on</p><div class="chips"><span class="chip" data-in=".58,.64">14 JULY</span><span class="chip" data-in=".64,.7">17 JULY</span><span class="chip" data-in=".7,.76">22 JULY</span></div><p data-in=".8,.9"><b>Three times in eight days. It should have remembered.</b></p></div></section>
+
+<section class="scene" style="--h:260vh"><div class="pin"><div class="tc">THE CUT · 14 TO 22 JULY</div><h2>Nine days, four clips.</h2><ol class="track"><li data-in="0.05,0.17"><span>14 JUL</span><b>Declined, then saved</b></li><li data-in="0.23,0.35"><span>16 JUL</span><b>Saved, then undone</b></li><li data-in="0.41,0.53"><span>17 JUL</span><b>Saved again</b></li><li data-in="0.59,0.71"><span>22 JUL</span><b>Asked first</b></li></ol></div></section>
+
+<section class="scene"><div class="pin"><h2>A checker needs three answers.</h2><div class="o" data-in=".1,.2">✓ True<span>I looked, and it matches.</span></div><div class="o" data-in=".25,.35">✕ False<span>I found something that says otherwise.</span></div><div class="o" data-in=".5,.65" style="border-color:var(--am);color:var(--am)" data-zoom>? Can’t tell from here<span>The proof is somewhere I can’t look.</span></div><p data-in=".72,.85">That third one means: <b>ask a person.</b></p></div></section>
+
+<section class="scene flow"><div class="pin"><h2>Try it yourself.</h2><p>Copy this into your AI chat before it trusts a report:</p><pre id="pr">Before you file this report, classify every factual claim in it as one of:
+verified (you checked it against files you can read),
+contradicted (a file you can read says the opposite),
+or unverifiable here (the evidence lives somewhere you cannot see).
+For each unverifiable claim, name the place the evidence would be.
+Do not call anything fabricated unless a file you can read contradicts it.
+File only the verified claims. List the rest for me to confirm.
+Add the list of what you filed to the log entry, so I can revert it in one pass.</pre><button id="cp">Copy prompt</button><p aria-live="polite" id="msg"></p><p class="close q">Both checkers were right about the only place they could look. I now ask what they couldn’t see.</p><p style="font-size:13px">Project names are stand-ins for the files in the real report.</p></div></section>
+
+</main><script>
+(()=>{const q=s=>[...document.querySelectorAll(s)],cl=v=>Math.max(0,Math.min(1,v));
+document.getElementById('cp').onclick=()=>{const m=document.getElementById('msg'),no=()=>{getSelection().selectAllChildren(document.getElementById('pr'));m.textContent='Selected. Copy it from the menu.'};navigator.clipboard?navigator.clipboard.writeText(document.getElementById('pr').textContent).then(()=>m.textContent='Copied.',no):no()};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.documentElement.classList.add('js');
+const ramp=(p,s)=>{const[a,b]=s.split(',').map(Number);return cl((p-a)/(b-a))};
+function draw(){const h=innerHeight;q('.scene').forEach(sc=>{const r=sc.getBoundingClientRect(),span=r.height-h,p=span>0?cl(-r.top/span*1.12):cl(1-r.top/h);
+const $=s=>[...sc.querySelectorAll(s)];
+$('[data-in]').forEach(e=>{const v=ramp(p,e.dataset.in);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*28}px)`+(e.hasAttribute('data-zoom')?` scale(${.9+.1*v})`:'')});
+$('[data-strike]').forEach(e=>e.style.backgroundSize=`${ramp(p,e.dataset.strike)*100}% .09em`);
+$('[data-out]').forEach(e=>{const v=ramp(p,e.dataset.out);e.style.opacity=1-v;if(e.tagName=='P'&&sc.querySelector('.rooms')){e.style.maxHeight=(1-v)*6+'em';e.style.marginBottom=-18*v+'px'}});
+$('[data-slide]').forEach(e=>{const v=ramp(p,e.dataset.slide);e.style.flexBasis=`calc(${v*50}% - ${v*5}px)`;e.style.opacity=v;e.style.overflow='hidden';e.style.padding=v?'':'0';e.style.borderWidth=v?'':'0'});
+$('[data-x]').forEach(e=>e.style.transform=`translateX(${-e.dataset.x*42*ramp(p,'.1,.45')}px)`);
+const n=sc.querySelector('#num');if(n)n.textContent=Math.round(13+40*ramp(p,'.1,.65'));
+// hand-off: as a pinned scene releases, it dims and recedes while the next one rises in
+if(!sc.classList.contains('flow')){const pin=sc.firstElementChild,e=cl(1-r.bottom/h);pin.style.opacity=1-.85*e;pin.style.transform=e?`scale(${1-.06*e})`:''}});
+const max=document.documentElement.scrollHeight-h,sc=q('.scene');q('#rail i').forEach(m=>{const[i,f]=m.dataset.at.split(',').map(Number),y=sc[i].offsetTop+(sc[i].offsetHeight-h)*f;m.style.top=`calc(${cl(y/max)*100}% - 4px)`;m.classList.toggle('on',scrollY>=y-4)});document.getElementById('head').style.top=cl(scrollY/max)*100+'%';
+document.getElementById('prog').style.transform=`scaleX(${cl(scrollY/(document.documentElement.scrollHeight-h))})`}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw()})();
+</script><script data-goatcounter="https://kaibinw.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body></html>
