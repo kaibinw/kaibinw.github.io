@@ -9,7 +9,9 @@
 // and overrides what is derived (title, summary, date, tags). No date = the day it is built.
 //   --stamp   write the build date into any post that has none (CI runs this on merge, so a post's
 //             date is the day it was merged and never changes again)
-//   --drafts  include `draft: true` posts (local preview only; don't commit)
+//   --drafts  include `draft: true` and future-dated posts (local preview only; don't commit)
+// Scheduling: a post dated after today (Brisbane) is held back until that day. CI rebuilds daily, so merging a
+// future-dated post schedules it. BLOG_TODAY=YYYY-MM-DD overrides today for testing.
 //   --og      (re)render every link-preview card to blog/og/<slug>.png. Cards are also rendered whenever a post's
 //             title/summary changed or its PNG is missing. Needs a Chromium/Chrome (CHROME=/path, or found on PATH).
 // Link previews: `image:` (or `og_image:`) in frontmatter wins — an absolute URL, a root-relative `/assets/og/x.png`,
@@ -31,7 +33,7 @@ const withDrafts = process.argv.includes('--drafts');
 const stamp = process.argv.includes('--stamp');
 const forceOg = process.argv.includes('--og');
 const DEFAULT_OG = `${SITE}/og.png`;
-const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Brisbane' }).format(new Date());
+const TODAY = process.env.BLOG_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Brisbane' }).format(new Date());
 const blogConfig = existsSync(join(OUT, 'config.json')) ? JSON.parse(readFileSync(join(OUT, 'config.json'), 'utf8')) : {};
 
 // ---------- markdown ----------
@@ -306,7 +308,7 @@ ${footer()}
 
 const posts = existsSync(POSTS)
   ? readdirSync(POSTS).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map(parsePost)
-      .filter((p) => withDrafts || !p.draft)
+      .filter((p) => withDrafts || (!p.draft && p.date <= TODAY))
       .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
   : [];
 
