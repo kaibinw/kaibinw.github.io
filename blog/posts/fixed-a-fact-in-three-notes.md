@@ -1,6 +1,6 @@
 ---
 title: I fixed a fact in three notes. Seven others kept the old one
-date: 2026-10-22
+date: 2026-12-08
 summary: A link says a page exists. A copied fact says it is still true. My notes had both problems by day five.
 tags: [pipeline, agentic-engineering]
 # image: /assets/og/my-post.png   # optional custom link-preview image; default is the generated card in blog/og/
