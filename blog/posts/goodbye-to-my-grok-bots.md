@@ -16,7 +16,7 @@ If you are just starting out with AI, there is something genuinely magical about
 
 ## The quiet parting
 
-The goodbye itself was simple. A39 a month—roughly A460 a year—due to renew on 20 November. I let the subscription lapse, and with it went the morning crew: the helpers that wrote my daily briefings, watched for software updates, and pulled together the week in review.
+The goodbye itself was simple. A$39 a month—roughly A$460 a year—due to renew on 20 November. I let the subscription lapse, and with it went the morning crew: the helpers that wrote my daily briefings, watched for software updates, and pulled together the week in review.
 
 At the end, eighteen of them were still on the roster. Ten were showing up every morning. Eight had been sitting frozen since a usage limit paused them on 23 October, and the hardest truth to admit was how little I noticed their absence. When half a team goes quiet and your week runs just the same, the season has already ended.
 
