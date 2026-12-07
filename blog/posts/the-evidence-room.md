@@ -1,7 +1,8 @@
 ---
 title: The Evidence Room
 summary: Two checks agreed the report was fake. It was real.
-draft: true
+date: 2027-01-05
+draft: false
 page: custom
 card_title: Two checks agreed, it was ~~fake~~ ==real.==
 card_summary: A check can only judge what it can see.
