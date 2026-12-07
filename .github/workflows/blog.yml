@@ -16,6 +16,8 @@ on:
       - 'kits/index.html'
       - 'privacy/index.html'
       - 'terms/index.html'
+  schedule:
+    - cron: '0 20 * * *'  # 06:00 Brisbane daily: publishes posts whose date has arrived
   workflow_dispatch:
 
 permissions:
