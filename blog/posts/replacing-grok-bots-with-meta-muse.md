@@ -82,3 +82,4 @@ Group input and output tokens by run_id for my last 10 scheduled runs:
 4. Estimate what percentage of my total tokens went to checks that never reached the output.
 Output a summary table and tell me which checks belong in a local script instead.
 
+```
