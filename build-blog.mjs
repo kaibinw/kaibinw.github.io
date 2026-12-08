@@ -335,10 +335,12 @@ renderCards([
 ], { dir: join(OUT, 'og'), kicker: 'TC 01:09:30:00 — BLOG', foot: 'kaibinw.github.io/blog', force: forceOg });
 
 const TOPICS = {
-  gates: 'Checkers & gates',
-  bots: 'The bot team',
-  vault: 'The notes vault',
-  costs: 'Running costs',
+  bots: 'Bot team',
+  gates: 'Checks & gates',
+  vault: 'Notes vault',
+  home: 'Smart home',
+  shipping: 'Shipping with AI',
+  models: 'Models & setup',
 };
 const topicOf = (p) => (TOPICS[p.topic] ? p.topic : 'none');
 const topicName = (p) => TOPICS[p.topic] || 'Notes';

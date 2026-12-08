@@ -1,5 +1,5 @@
 ---
-topic: gates
+topic: bots
 date: 2026-10-23
 ---
 
