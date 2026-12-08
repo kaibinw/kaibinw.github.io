@@ -334,43 +334,6 @@ renderCards([
   ...posts.filter((p) => !p.ogImage).map((p) => ({ name: p.slug, title: p.title, summary: p.summary })),
 ], { dir: join(OUT, 'og'), kicker: 'TC 01:09:30:00 — BLOG', foot: 'kaibinw.github.io/blog', force: forceOg });
 
-const kindLine = (p) => [fmtDate(p.date), `${p.minutes} MIN READ`, ...p.tags.map((t) => t.toUpperCase())].join(' · ');
-
-posts.forEach((p, idx) => {
-  const older = posts[idx + 1];
-  const next = older
-    ? `<p class="tc">OLDER POST</p>\n    <a href="${older.slug}.html">${esc(older.title)} →</a>`
-    : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
-  writeFileSync(join(OUT, `${p.slug}.html`), page({
-    title: `${p.title} — Kai-Bin Wong`,
-    description: p.summary,
-    url: `${SITE}/blog/${p.slug}.html`,
-    type: 'article',
-    image: p.ogImage ?? ogCard(p.slug) ?? DEFAULT_OG,
-    body: `<div class="case-head" id="top">
-  <div class="wrap">
-    <a class="back" href="index.html">← Back to the blog</a>
-    <h1>${esc(p.title)}</h1>
-    <p class="lede">${esc(p.summary)}</p>
-    <p class="case-facts"><span><b>DATE</b> ${fmtDate(p.date)}</span><span><b>READ</b> ${p.minutes} min</span>${p.tags.length ? `<span><b>TAGS</b> ${p.tags.map(esc).join(' · ')}</span>` : ''}</p>
-  </div>
-</div>
-
-<article class="case-body post-body">
-  <div class="wrap">
-${p.html}
-  </div>
-</article>
-
-<div class="case-next" id="next">
-  <div class="wrap">
-    ${next}
-  </div>
-</div>`,
-  }));
-});
-
-// blog index: a timeline (desktop) and a quiet EDL (phones), both from the same posts
 const TOPICS = {
   gates: 'Checkers & gates',
   bots: 'The bot team',
@@ -380,6 +343,71 @@ const TOPICS = {
 const topicOf = (p) => (TOPICS[p.topic] ? p.topic : 'none');
 const topicName = (p) => TOPICS[p.topic] || 'Notes';
 const pad2 = (n) => String(n).padStart(2, '0');
+
+const locScript = `<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>`;
+
+const kindLine = (p) => [fmtDate(p.date), `${p.minutes} MIN READ`, ...p.tags.map((t) => t.toUpperCase())].join(' · ');
+
+posts.forEach((p, idx) => {
+  const older = posts[idx + 1];
+  const next = older
+    ? `<p class="tc">OLDER POST</p>\n    <a href="${older.slug}.html">${esc(older.title)} →</a>`
+    : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
+  // each H2 becomes a locator: timecode = reading position (200 wpm) where the section starts
+  const locs = [];
+  const html = p.html.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g, (m, id, text, off) => {
+    const words = p.html.slice(0, off).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    const secs = Math.round(words / 200 * 60);
+    const tc = `01:${pad2(Math.floor(secs / 60))}:${pad2(secs % 60)}:00`;
+    locs.push({ id, text, tc });
+    return `<h2 id="${id}" class="loc"><span class="loc-t">${text}</span><span class="loc-tc">${tc}</span></h2>`;
+  });
+  writeFileSync(join(OUT, `${p.slug}.html`), page({
+    title: `${p.title} — Kai-Bin Wong`,
+    description: p.summary,
+    url: `${SITE}/blog/${p.slug}.html`,
+    type: 'article',
+    image: p.ogImage ?? ogCard(p.slug) ?? DEFAULT_OG,
+    body: `<div class="case-head post-head" id="top">
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V${pad2(posts.length - idx)}</p>
+    <h1>${esc(p.title)}</h1>
+    <p class="lede">${esc(p.summary)}</p>
+    <p class="post-slate"><span>POST<b>${pad2(posts.length - idx)}</b></span><span>BIN<b>${esc(TOPICS[p.topic] || 'Notes')}</b></span><span>DATE<b>${fmtDate(p.date)}</b></span><span>DUR<b>00:${pad2(p.minutes)}:00:00</b></span></p>
+  </div>
+</div>
+
+<article class="case-body post-body">
+  <div class="wrap post-grid">
+${locs.length ? `    <nav class="post-locs" aria-label="In this post"><ol>
+${locs.map((l) => `      <li><a href="#${l.id}"><i>${l.tc}</i>${l.text}</a></li>`).join('\n')}
+    </ol></nav>` : ''}
+    <div class="post-text">
+${html}
+    </div>
+  </div>
+</article>
+${locScript}
+<div class="case-next" id="next">
+  <div class="wrap">
+    ${next}
+  </div>
+</div>`,
+  }));
+});
+
+// blog index: a timeline (desktop) and a quiet EDL (phones), both from the same posts
+
 const tcFrames = (f) => [1 + Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(pad2).join(':');
 const recTimes = [];
 { let rec = 0; for (let i = posts.length - 1; i >= 0; i--) { const d = posts[i].minutes * 1440; recTimes[i] = [tcFrames(rec), tcFrames(rec + d)]; rec += d; } }
@@ -442,25 +470,45 @@ ${posts.map((p, idx) => `              <li class="cut-track" data-topic-of="${to
         </div>
       </div>` : '';
 
-const edl = posts.length ? `  <p class="edl-head">TITLE: NOTES FROM THE CUT · FCM: NON-DROP FRAME</p>
-  <ol class="edl">
-${posts.map((p, idx) => { const s = srcTimes(p); return `    <li class="edl-ev${p.date > TODAY ? ' is-queued' : ''}"${idx >= EDL_CAP ? ' data-edl-more' : ''}><span class="edl-no">${String(vNo(idx)).padStart(3, '0')}</span>
+const EDL_TOPIC_CAP = 10; // a single topic folds only once it passes this
+const edlPills = [['all', 'All', posts.length], ...Object.entries(TOPICS).map(([k, v]) => [k, v, posts.filter((p) => topicOf(p) === k).length]).filter(([, , n]) => n)];
+const edl = posts.length ? `  <div class="edl-bar">
+    <p class="edl-head">TITLE: NOTES FROM THE CUT · FCM: NON-DROP FRAME</p>
+    <div class="edl-pills" role="group" aria-label="Filter by topic" data-edl-pills hidden>
+${edlPills.map(([k, v, n], i) => `      <button type="button" data-f="${k}" aria-pressed="${i === 0}">${esc(v.toUpperCase())} (${n})</button>`).join('\n')}
+    </div>
+  </div>
+  <ol class="edl" data-edl>
+${posts.map((p, idx) => { const s = srcTimes(p); return `    <li class="edl-ev${p.date > TODAY ? ' is-queued' : ''}" data-topic="${topicOf(p)}"><span class="edl-no">${String(vNo(idx)).padStart(3, '0')}</span>
       <span class="edl-line" title="${fmtDate(p.date)} · ${p.minutes} min read">V  C  ${s[0]} ${s[1]}<span class="edl-rec">  ${recTimes[idx][0]} ${recTimes[idx][1]}</span></span>
       <a class="edl-title" href="${p.slug}.html">${esc(p.title)}</a>
       <span class="edl-loc"><b>* LOC:</b> <i>${esc(p.summary)}</i></span></li>`; }).join('\n')}
-  </ol>${posts.length > EDL_CAP ? `
-  <button type="button" class="cut-earlier edl-earlier" aria-expanded="false" hidden><b>+</b> EARLIER POSTS (${posts.length - EDL_CAP})</button>` : ''}` : `    <p class="work-kind">NO POSTS YET</p>`;
+  </ol>
+  <button type="button" class="edl-earlier" aria-expanded="false" hidden></button>` : `    <p class="work-kind">NO POSTS YET</p>`;
 
 const cutScript = `<script>
 (() => {
   const root = document.querySelector('.cut');
   const list = document.querySelector('.cut-tracks');
-  const em = document.querySelector('.edl-earlier');
-  if (em) {
-    const more = [...document.querySelectorAll('[data-edl-more]')];
-    let eo = false;
-    const ed = () => { more.forEach((m) => { m.hidden = !eo; }); em.setAttribute('aria-expanded', eo); em.querySelector('b').textContent = eo ? '−' : '+'; };
-    em.hidden = false; em.addEventListener('click', () => { eo = !eo; ed(); }); ed();
+  const ol = document.querySelector('[data-edl]');
+  if (ol) {
+    const evs = [...ol.children], pills = document.querySelector('[data-edl-pills]'), em = document.querySelector('.edl-earlier');
+    let f = 'all', eo = false;
+    const ed = () => {
+      const L = evs.filter((e) => f === 'all' || e.dataset.topic === f), cap = f === 'all' ? ${EDL_CAP} : ${EDL_TOPIC_CAP}, rest = L.length - cap;
+      evs.forEach((e) => { e.hidden = !L.includes(e) || (!eo && L.indexOf(e) >= cap); });
+      em.hidden = rest <= 0; em.setAttribute('aria-expanded', eo);
+      em.textContent = eo ? '− COLLAPSE EARLIER POSTS' : '+ EARLIER POSTS (' + rest + ')';
+    };
+    pills.hidden = false;
+    pills.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      f = b.dataset.f; eo = false;
+      pills.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      ed();
+    });
+    em.addEventListener('click', () => { eo = !eo; ed(); });
+    ed();
   }
   if (!root || !list) return;
   const CAP = ${CAP};
@@ -530,9 +578,6 @@ writeFileSync(join(OUT, 'index.html'), page({
   <div class="wrap">
     <p class="tc">TC 01:09:30:00 — BLOG</p>
     <h1 class="section-title" id="blog-title">Notes from the cut.</h1>
-    <div class="cut av">
-${timeline}
-    </div>
     <div class="edl-wrap">
 ${edl}
     </div>
