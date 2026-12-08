@@ -1,4 +1,5 @@
 ---
+topic: gates
 date: 2026-10-23
 ---
 

@@ -1,7 +1,8 @@
 ---
+topic: bots
 title: I wrote the rules on day one. Then I audited 96 sessions to see which held.
 date: 2026-11-24
-summary: Some of my rules were followed, some were bent, and one was rubber-stamped every time. The transcripts told me which was which
+summary: Some of my rules were followed, some were bent, and one was rubber-stamped every time. The transcripts told me which was which.
 tags: [pipeline, agentic-engineering, knowledgemanagement, aiagents, obsidian]
 # image: /assets/og/my-post.png   # optional custom link-preview image; default is the generated card in blog/og/
 draft: false

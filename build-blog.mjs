@@ -312,6 +312,13 @@ const posts = existsSync(POSTS)
       .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
   : [];
 
+// keep the composer steady: titles and summaries over these lengths get clamped on the blog index
+const MAX_TITLE = 70, MAX_SUMMARY = 140;
+for (const p of posts) {
+  if (p.title.length > MAX_TITLE) console.warn(`warn: ${p.slug} title is ${p.title.length} chars (aim for ≤${MAX_TITLE})`);
+  if ((p.summary || '').length > MAX_SUMMARY) console.warn(`warn: ${p.slug} summary is ${p.summary.length} chars (aim for ≤${MAX_SUMMARY})`);
+}
+
 mkdirSync(OUT, { recursive: true });
 const BLOG_DESC = 'Notes from a VFX editor who ships software: pipeline tooling, agentic engineering, and what the cut taught me.';
 
@@ -363,29 +370,175 @@ ${p.html}
   }));
 });
 
-const list = posts.length
-  ? posts.map((p, idx) => `    <article class="work-item post-row">
-      <p class="post-no">ENTRY ${String(posts.length - idx).padStart(2, '0')} · ${fmtDate(p.date)} · ${p.minutes} MIN READ</p>
-      <h3><a href="${p.slug}.html">${esc(p.title)}</a></h3>
-      <p class="post-tagline">${esc(p.summary)}</p>
-      <p class="work-kind">${esc(p.tags.map((t) => t.toUpperCase()).join(' · '))}</p>
-      <span class="post-go" aria-hidden="true">→</span>
-    </article>`).join('\n\n')
-  : `    <p class="work-kind">NO POSTS YET</p>`;
+// blog index: a timeline (desktop) and a quiet EDL (phones), both from the same posts
+const TOPICS = {
+  gates: 'Checkers & gates',
+  bots: 'The bot team',
+  vault: 'The notes vault',
+  costs: 'Running costs',
+};
+const topicOf = (p) => (TOPICS[p.topic] ? p.topic : 'none');
+const topicName = (p) => TOPICS[p.topic] || 'Notes';
+const pad2 = (n) => String(n).padStart(2, '0');
+const tcFrames = (f) => [1 + Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(pad2).join(':');
+const recTimes = [];
+{ let rec = 0; for (let i = posts.length - 1; i >= 0; i--) { const d = posts[i].minutes * 1440; recTimes[i] = [tcFrames(rec), tcFrames(rec + d)]; rec += d; } }
+const srcTimes = (p) => { const [y, m, d] = p.date.split('-'); return [`${m}:${d}:${y.slice(2)}:00`, `${m}:${d}:${y.slice(2)}:${pad2(Math.min(p.minutes, 23))}`]; };
+const viewerMeta = (p, idx) => `V${posts.length - idx} · ${topicName(p).toUpperCase()} · ${fmtDate(p.date)} · ${p.minutes} MIN READ`;
+
+const first = posts[0];
+const CAP = 10; // timeline tracks shown; older posts fold into "earlier posts" automatically
+const EDL_CAP = 5; // phone EDL events shown before the fold
+const vNo = (idx) => posts.length - idx; // track number = post number: oldest V1, newest V{n}
+const durTC = (list) => `00:${pad2(list.reduce((a, p) => a + p.minutes, 0))}:00:00`;
+const clipName = (p, idx) => { const [y, m, d] = p.date.split('-'); return `NFTC_${y.slice(2)}${m}${d}-${(TOPICS[p.topic] || 'N')[0].toUpperCase()}.Copy.${pad2(vNo(idx))}`; };
+const dateTC = (p) => { const [y, m, d] = p.date.split('-'); return `${m}:${d}:${y.slice(2)}:${pad2(Math.min(p.minutes, 23))}`; };
+const binRows = [['all', 'Master Cut', posts.slice(0, CAP)], ...Object.entries(TOPICS).map(([k, v]) => [k, v, posts.filter((p) => topicOf(p) === k)])];
+const folder = '<svg viewBox="0 0 16 13" aria-hidden="true"><path d="M1 2h5l1.5 1.5H15V12H1z"/></svg>';
+const svg = (d) => `<svg viewBox="0 0 20 16" aria-hidden="true">${d}</svg>`;
+const timeline = posts.length ? `      <div class="av-p av-bins"><span class="av-vt" aria-hidden="true">Bins</span>
+        <div class="av-in">
+          <div class="av-head" aria-hidden="true"><span>Name</span><span>Items</span><span>Duration</span></div>
+          <div role="listbox" aria-label="Bins" class="av-binlist" data-cut-bin>
+${binRows.map(([k, v, L], i) => `            <button type="button" role="option" class="av-brow${k === 'all' ? ' is-master' : ''}" data-seq="${k}"${k === 'all' ? '' : ` data-topic="${k}"`} aria-selected="${i === 0}"><span>${k === 'all' ? folder : '<i aria-hidden="true"></i>'}${esc(v)}</span><span>${L.length}</span><span>${durTC(L)}</span></button>`).join('\n')}
+          </div>
+          <p class="av-foot">${binRows.length} bins · ${posts.length} posts</p>
+        </div>
+      </div>
+      <div class="av-p av-comp"><span class="av-vt" aria-hidden="true">Composer</span>
+        <div class="av-in">
+          <div class="comp-bar" aria-hidden="true"><span class="comp-l"><i></i>Mas TC1 <b data-v="tc">${dateTC(first)}</b></span><span class="comp-r" data-v="clip">${clipName(first, 0)}</span></div>
+          <div class="av-frame" data-cut-viewer aria-live="polite">
+            <p class="av-meta" data-v="meta">${esc(viewerMeta(first, 0))}</p>
+            <p class="av-title"><a data-v="title" href="${first.slug}.html">${esc(first.title)}</a></p>
+            <p class="av-sub" data-v="sub">${esc(first.summary)}</p>
+          </div>
+          <div class="comp-pos" aria-hidden="true"><span class="comp-ph" data-v="ph"></span></div>
+          <div class="comp-btns" role="toolbar" aria-label="Composer controls" data-comp hidden>
+            <button type="button" data-a="mode" aria-pressed="false" title="Switch to EDL view">${svg('<rect x="1" y="1" width="18" height="14" rx="1"/><path d="M4 5h12M4 8h12M4 11h8"/>')}<span class="sr">EDL view</span></button>
+            <button type="button" data-a="clear" title="Back to the newest post">${svg('<rect x="2" y="3" width="16" height="10" rx="1"/><path d="M2 6h16"/>')}<span class="sr">Newest post</span></button>
+            <span class="comp-gap"></span>
+            <button type="button" data-a="prev" title="Newer post">${svg('<path d="M5 3v10M15 3 7 8l8 5z" class="f"/>')}<span class="sr">Newer post</span></button>
+            <button type="button" data-a="next" title="Older post">${svg('<path d="M15 3v10M5 3l8 5-8 5z" class="f"/>')}<span class="sr">Older post</span></button>
+            <span class="comp-gl" aria-hidden="true">]</span>
+            <a class="comp-play" data-v="play" href="${first.slug}.html" title="Read this post">${svg('<path d="M6 2l10 6-10 6z" class="f"/>')}<span class="sr">Read this post</span></a>
+            <span class="comp-gl" aria-hidden="true">[</span>
+            <span class="comp-gap"></span>
+            <span class="comp-rec" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="av-p av-tl"><span class="av-vt is-tl" aria-hidden="true">Timeline</span>
+        <div class="av-in">
+          <div class="av-tools" aria-hidden="true"><b data-v="ttc">${dateTC(first)}</b><span></span><span class="y"></span><span></span><span></span><span class="y"></span><span></span></div>
+          <div class="cut-scroll">
+            <ol class="cut-tracks" aria-label="All posts, newest first">
+${posts.map((p, idx) => `              <li class="cut-track" data-topic-of="${topicOf(p)}"><span class="cut-v" aria-hidden="true">V${vNo(idx)}</span><a class="cut-clip${p.date > TODAY ? ' is-queued' : ''}" data-topic="${topicOf(p)}" href="${p.slug}.html"
+                data-no="${pad2(vNo(idx))}" data-meta="${esc(viewerMeta(p, idx))}" data-sub="${esc(p.summary)}" data-tc="${dateTC(p)}" data-clip="${clipName(p, idx)}"><span class="cut-clip-no">${pad2(vNo(idx))}</span><span class="cut-clip-title">${esc(p.title)}</span></a></li>`).join('\n')}
+              <li class="cut-track cut-earlier-row" hidden><span class="cut-v" aria-hidden="true">V0</span><button type="button" class="cut-earlier" aria-expanded="false"><b>+</b> EARLIER POSTS (<span data-earlier-n>0</span>)</button></li>
+            </ol>
+            <div class="av-tc1" aria-hidden="true"><span>TC1</span><b>01:00:00:00</b></div>
+          </div>
+        </div>
+      </div>` : '';
+
+const edl = posts.length ? `  <p class="edl-head">TITLE: NOTES FROM THE CUT · FCM: NON-DROP FRAME</p>
+  <ol class="edl">
+${posts.map((p, idx) => { const s = srcTimes(p); return `    <li class="edl-ev${p.date > TODAY ? ' is-queued' : ''}"${idx >= EDL_CAP ? ' data-edl-more' : ''}><span class="edl-no">${String(vNo(idx)).padStart(3, '0')}</span>
+      <span class="edl-line" title="${fmtDate(p.date)} · ${p.minutes} min read">V  C  ${s[0]} ${s[1]}<span class="edl-rec">  ${recTimes[idx][0]} ${recTimes[idx][1]}</span></span>
+      <a class="edl-title" href="${p.slug}.html">${esc(p.title)}</a>
+      <span class="edl-loc"><b>* LOC:</b> <i>${esc(p.summary)}</i></span></li>`; }).join('\n')}
+  </ol>${posts.length > EDL_CAP ? `
+  <button type="button" class="cut-earlier edl-earlier" aria-expanded="false" hidden><b>+</b> EARLIER POSTS (${posts.length - EDL_CAP})</button>` : ''}` : `    <p class="work-kind">NO POSTS YET</p>`;
+
+const cutScript = `<script>
+(() => {
+  const root = document.querySelector('.cut');
+  const list = document.querySelector('.cut-tracks');
+  const em = document.querySelector('.edl-earlier');
+  if (em) {
+    const more = [...document.querySelectorAll('[data-edl-more]')];
+    let eo = false;
+    const ed = () => { more.forEach((m) => { m.hidden = !eo; }); em.setAttribute('aria-expanded', eo); em.querySelector('b').textContent = eo ? '−' : '+'; };
+    em.hidden = false; em.addEventListener('click', () => { eo = !eo; ed(); }); ed();
+  }
+  if (!root || !list) return;
+  const CAP = ${CAP};
+  const f = (k) => root.querySelector('[data-v="' + k + '"]');
+  const bin = root.querySelector('[data-cut-bin]');
+  const tracks = [...list.querySelectorAll('.cut-track:not(.cut-earlier-row)')];
+  const row = list.querySelector('.cut-earlier-row');
+  const btn = row.querySelector('.cut-earlier');
+  let seq = 'all', open = false, cur = null;
+  const shown = () => tracks.filter((t) => seq === 'all' || t.dataset.topicOf === seq).map((t) => t.querySelector('.cut-clip'));
+  const load = (c) => {
+    if (!c) return; cur = c;
+    f('meta').textContent = c.dataset.meta.replace(/^V\\d+ · /, c.dataset.no + ' · ');
+    f('title').textContent = c.querySelector('.cut-clip-title').textContent;
+    f('title').href = f('play').href = c.getAttribute('href');
+    f('sub').textContent = c.dataset.sub;
+    f('tc').textContent = f('ttc').textContent = c.dataset.tc;
+    f('clip').textContent = c.dataset.clip;
+    const L = shown(), k = Math.max(0, L.indexOf(c));
+    f('ph').style.left = (L.length > 1 ? k / (L.length - 1) * 100 : 0) + '%';
+  };
+  const draw = () => {
+    const L = tracks.filter((t) => seq === 'all' || t.dataset.topicOf === seq);
+    const rest = L.slice(CAP);
+    tracks.forEach((t) => { t.hidden = !L.includes(t) || (rest.includes(t) && !open); });
+    row.hidden = !rest.length;
+    row.querySelector('[data-earlier-n]').textContent = rest.length;
+    btn.setAttribute('aria-expanded', open);
+    btn.querySelector('b').textContent = open ? '−' : '+';
+    if (rest[0]) rest[0].before(row);
+  };
+  bin.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-seq]'); if (!b) return;
+    seq = b.dataset.seq; open = false;
+    bin.querySelectorAll('[data-seq]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    draw(); load(shown()[0]);
+  });
+  bin.addEventListener('keydown', (e) => {
+    if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault();
+    const bs = [...bin.querySelectorAll('[data-seq]')], j = bs.indexOf(document.activeElement);
+    if (j >= 0) { const n = bs[(j + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length]; n.click(); n.focus(); }
+  });
+  btn.addEventListener('click', () => { open = !open; draw(); });
+  const comp = root.querySelector('[data-comp]');
+  comp.hidden = false;
+  comp.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const L = shown(), k = L.indexOf(cur);
+    if (b.dataset.a === 'mode') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.title = on ? 'Switch to timeline view' : 'Switch to EDL view'; document.querySelector('.cut-section').classList.toggle('is-edl', on); }
+    if (b.dataset.a === 'clear') load(L[0]);
+    if (b.dataset.a === 'prev') load(L[Math.max(0, k - 1)]);
+    if (b.dataset.a === 'next') load(L[Math.min(L.length - 1, k + 1)]);
+  });
+  const on = (e) => { const c = e.target.closest('.cut-clip'); if (c) load(c); };
+  list.addEventListener('mouseover', on);
+  list.addEventListener('focusin', on);
+  draw(); load(shown()[0]);
+})();
+</script>`;
 
 writeFileSync(join(OUT, 'index.html'), page({
   title: 'Blog — Kai-Bin Wong',
   description: BLOG_DESC,
   url: `${SITE}/blog/`,
   image: ogCard('index') ?? DEFAULT_OG,
-  body: `<section aria-labelledby="blog-title">
+  body: `<section class="cut-section" aria-labelledby="blog-title">
   <div class="wrap">
     <p class="tc">TC 01:09:30:00 — BLOG</p>
     <h1 class="section-title" id="blog-title">Notes from the cut.</h1>
-
-${list}
+    <div class="cut av">
+${timeline}
+    </div>
+    <div class="edl-wrap">
+${edl}
+    </div>
   </div>
-</section>`,
+</section>
+${cutScript}`,
 }));
 
 // homepage: "Latest writing" section, spliced between the markers in index.html

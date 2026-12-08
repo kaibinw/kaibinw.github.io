@@ -1,4 +1,5 @@
 ---
+topic: gates
 date: 2026-12-29
 tags: [pipeline, agentic-engineering]
 draft: false
