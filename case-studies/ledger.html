@@ -75,7 +75,7 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="../index.html#work">← Back to selected work</a>
     <h1>Ledger</h1>
@@ -105,12 +105,22 @@
   <a class="ruler-mark" href="#next" style="--x: 100%"><span>NEXT</span><i aria-hidden="true"></i></a>
 </nav>
 
-<div class="case-body">
-  <div class="wrap">
-    <h2 id="problem">Problem</h2>
+<div class="case-body post-body">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this case study"><ol>
+      <li><a href="#problem"><i>01:00:00:00</i>Problem</a></li>
+      <li><a href="#constraints-set-before-building"><i>01:00:11:00</i>Constraints set before building</a></li>
+      <li><a href="#build"><i>01:00:36:00</i>What I built</a></li>
+      <li><a href="#the-dark-mode-story"><i>01:01:16:00</i>The dark mode story</a></li>
+      <li><a href="#design-is-part-of-the-stack"><i>01:01:25:00</i>Design is part of the stack</a></li>
+      <li><a href="#what-it-looks-like-feature-by-feature"><i>01:01:32:00</i>What it looks like, feature by feature</a></li>
+      <li><a href="#proof"><i>01:06:25:00</i>What it shows</a></li>
+    </ol></nav>
+    <div class="post-text">
+    <h2 id="problem" class="loc"><span class="loc-t">Problem</span><span class="loc-tc">01:00:00:00</span></h2>
     <p>Two people, one household, two credit cards, and a month-end of pasting PocketSmith into a spreadsheet. We couldn't see which card paid, or who was owed. Paid apps missed shared real-time entry, household budgets, and per-category alerts.</p>
 
-    <h2>Constraints set before building</h2>
+    <h2 id="constraints-set-before-building" class="loc"><span class="loc-t">Constraints set before building</span><span class="loc-tc">01:00:11:00</span></h2>
     <table class="fact-table">
       <tr><th>Two users, one household</th><td>All data belongs to the household; a partner's entries appear instantly.</td></tr>
       <tr><th>Real-time sync</th><td>Both people see the same numbers without refreshing. That's the whole point.</td></tr>
@@ -119,7 +129,7 @@
       <tr><th>Free to run</th><td>Vercel and Supabase free tiers cover two users indefinitely.</td></tr>
     </table>
 
-    <h2 id="build">What I built</h2>
+    <h2 id="build" class="loc"><span class="loc-t">What I built</span><span class="loc-tc">01:00:36:00</span></h2>
     <p>Twelve sessions. I had scripted pipeline tools, not a full-stack app. I described what the household needed, then reviewed, tested, and steered.</p>
     <table class="fact-table">
       <tr><th>Sessions 0–2</th><td>Design references, the data model, and docs before code. Then 7 tables with row-level security on every table, and realtime: login, dashboard, entry, and live sync the same day.</td></tr>
@@ -130,13 +140,13 @@
       <p><strong>Hours per session, not weeks.</strong> In production since 2026-05-13, with two daily users.</p>
     </div>
 
-    <h2>The dark mode story</h2>
+    <h2 id="the-dark-mode-story" class="loc"><span class="loc-t">The dark mode story</span><span class="loc-tc">01:01:16:00</span></h2>
     <p>Dark mode wasn't in the spec: a token system plus a Python migration removed every hardcoded hex, so the theme switches with one attribute.</p>
 
-    <h2>Design is part of the stack</h2>
+    <h2 id="design-is-part-of-the-stack" class="loc"><span class="loc-t">Design is part of the stack</span><span class="loc-tc">01:01:25:00</span></h2>
     <p>Visually heavy pages were mocked up in Claude Design, then handed to the coding session as the spec.</p>
 
-    <h2>What it looks like, feature by feature</h2>
+    <h2 id="what-it-looks-like-feature-by-feature" class="loc"><span class="loc-t">What it looks like, feature by feature</span><span class="loc-tc">01:01:32:00</span></h2>
     <p>Each interactive sample sits next to the real screen it describes, from the iOS app running a seeded demo household (Alex and Sam). Merchants are real Australian brands; the people and amounts are invented. Totals differ by screen on purpose: Overview tracks the six flexible pots, Budget lists every category including bills, and Transactions totals every payment.</p>
     <div class="shot-pair phone-pair">
     <figure class="shot phone">
@@ -424,12 +434,13 @@
       <figcaption><b>In the app.</b> The close on iPad: totals against budget and income, paybacks recovered and totals by card. Lock month sits in the header above (see the iPhone History screen).</figcaption>
     </figure>
 
-    <h2 id="proof">What it shows</h2>
+    <h2 id="proof" class="loc"><span class="loc-t">What it shows</span><span class="loc-tc">01:06:25:00</span></h2>
     <ul>
       <li>The constraints ruled out off-the-shelf apps and picked the stack before any code.</li>
       <li>Two people use it every day in place of the spreadsheet.</li>
       <li>Payback tracking, bill suggestions, and dark mode came from watching real use.</li>
     </ul>
+    </div>
   </div>
 </div>
 

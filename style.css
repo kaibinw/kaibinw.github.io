@@ -1622,3 +1622,11 @@ button.mock-btn, button.mock-chip-btn { cursor: pointer; border: 0; font-family:
 .edl-earlier:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
 @media (max-width: 600px) { .edl-bar { display: block; } .edl-bar .edl-head { margin-bottom: 0.6rem; } }
 @media (prefers-reduced-motion: reduce) { .edl-ev::before, .edl-no { transition: none; } }
+
+/* ---- case studies on the post frame: slate clapper on top, locator gutter beside the body ---- */
+.case-head.post-head > .wrap { display: block; }
+.case-head.post-head h1 { max-width: none; }
+.case-head.post-head .slate-head { max-width: 62rem; }
+.case-body.post-body .post-text > :is(figure, .shot, .app-shot, .mock-row, .fact-table) { max-width: 100%; }
+.case-body.post-body .post-text h3 { max-width: 72ch; }
+.case-next > .wrap { max-width: min(100%, 90rem); margin-inline: 0; }

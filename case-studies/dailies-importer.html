@@ -75,7 +75,7 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="../index.html#work">← Back to selected work</a>
     <h1>Dailies Importer</h1>
@@ -105,12 +105,22 @@
   <a class="ruler-mark" href="#next" style="--x: 100%"><span>NEXT</span><i aria-hidden="true"></i></a>
 </nav>
 
-<div class="case-body">
-  <div class="wrap">
-    <h2 id="problem">Problem</h2>
+<div class="case-body post-body">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this case study"><ol>
+      <li><a href="#problem"><i>01:00:00:00</i>Problem</a></li>
+      <li><a href="#build"><i>01:00:11:00</i>What I built</a></li>
+      <li><a href="#the-morning-batch-scan-and-append"><i>01:00:47:00</i>The morning batch: scan and append</a></li>
+      <li><a href="#quick-import-one-render-placed-on-the-right-track"><i>01:01:21:00</i>Quick import: one render, placed on the right track</a></li>
+      <li><a href="#department-import-the-whitelist-by-department"><i>01:01:56:00</i>Department import: the whitelist, by department</a></li>
+      <li><a href="#an-edl-aware-render-tab"><i>01:02:35:00</i>An EDL-aware render tab</a></li>
+      <li><a href="#proof"><i>01:03:11:00</i>What it shows</a></li>
+    </ol></nav>
+    <div class="post-text">
+    <h2 id="problem" class="loc"><span class="loc-t">Problem</span><span class="loc-tc">01:00:00:00</span></h2>
     <p>Overnight renders land across hundreds of shots, and I was rebuilding dailies timelines before the first review. On a busy show that was hours, every morning. Conform the cut once, then only append what changed.</p>
 
-    <h2 id="build">What I built</h2>
+    <h2 id="build" class="loc"><span class="loc-t">What I built</span><span class="loc-tc">01:00:11:00</span></h2>
     <table class="fact-table">
       <tr><th>Takes an EDL once</th><td>The cut comes in once and becomes the master review timeline. After that the tool maintains it.</td></tr>
       <tr><th>Scan by department</th><td>Walks the render folders and sorts new media by department: animation, lighting, compositing, matte painting, editorial temps.</td></tr>
@@ -120,7 +130,7 @@
     </table>
     <p>Four panels share that config and one EDL registry: Scan &amp; Import, Quick Import, Department Import, and an EDL-aware Render panel.</p>
 
-    <h2>The morning batch: scan and append</h2>
+    <h2 id="the-morning-batch-scan-and-append" class="loc"><span class="loc-t">The morning batch: scan and append</span><span class="loc-tc">01:00:47:00</span></h2>
     <figure class="shot">
       <div class="shot-frame" data-tabs data-state="scan">
         <div class="shot-bar">SCAN &amp; IMPORT · MORNING RUN<span class="shot-hint">RUN IT</span><span class="bar-tc" data-timecode>01:00:00:00</span></div>
@@ -147,7 +157,7 @@ registry updated — next run appends from here</pre>
       <figcaption>Scan by department, then append only the new clips to colour-coded timelines.</figcaption>
     </figure>
 
-    <h2>Quick import: one render, placed on the right track</h2>
+    <h2 id="quick-import-one-render-placed-on-the-right-track" class="loc"><span class="loc-t">Quick import: one render, placed on the right track</span><span class="loc-tc">01:01:21:00</span></h2>
     <p>Most of the day is one re-rendered shot. Paste a path, confirm the parse, and the clip lands on the first clear track at the EDL record-in, stacked above the old version.</p>
     <figure class="shot">
       <div class="shot-frame" data-tabs data-state="paste">
@@ -179,7 +189,7 @@ first clear track — v0005 stays on V2, nothing overwritten</pre>
       <figcaption>Paste a path. The clip lands at the shot's record-in, stacked, and nothing is overwritten.</figcaption>
     </figure>
 
-    <h2>Department import: the whitelist, by department</h2>
+    <h2 id="department-import-the-whitelist-by-department" class="loc"><span class="loc-t">Department import: the whitelist, by department</span><span class="loc-tc">01:01:56:00</span></h2>
     <p>Nothing is hardcoded per show. Each department is whitelisted per format, and a new one arrives switched off until you turn it on.</p>
     <figure class="shot">
       <div class="shot-frame" data-filter-group>
@@ -205,7 +215,7 @@ first clear track — v0005 stays on V2, nothing overwritten</pre>
       <figcaption>Whitelist a department per format. Anything new arrives switched off.</figcaption>
     </figure>
 
-    <h2>An EDL-aware render tab</h2>
+    <h2 id="an-edl-aware-render-tab" class="loc"><span class="loc-t">An EDL-aware render tab</span><span class="loc-tc">01:02:35:00</span></h2>
     <p>The registry already has every shot's in and out. Pick a preset, queue the batch, and hand it to Resolve.</p>
     <figure class="shot">
       <div class="shot-frame" data-tabs data-state="review">
@@ -235,12 +245,13 @@ first clear track — v0005 stays on V2, nothing overwritten</pre>
       <figcaption>Ranges come from the EDL; the batch goes to Resolve.</figcaption>
     </figure>
 
-    <h2 id="proof">What it shows</h2>
+    <h2 id="proof" class="loc"><span class="loc-t">What it shows</span><span class="loc-tc">01:03:11:00</span></h2>
     <ul>
       <li>Department split, timeline shape, and colour tags follow how reviews actually run.</li>
       <li>Show root, EDL, and render types are config, so the next show starts from one EDL.</li>
       <li>Unknown media is flagged and never auto-imported.</li>
     </ul>
+    </div>
   </div>
 </div>
 

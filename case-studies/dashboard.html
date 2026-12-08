@@ -76,7 +76,7 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="../index.html#work">← Back to selected work</a>
     <h1>Household Dashboard</h1>
@@ -106,12 +106,20 @@
   <a class="ruler-mark" href="#next" style="--x: 100%"><span>NEXT</span><i aria-hidden="true"></i></a>
 </nav>
 
-<div class="case-body">
-  <div class="wrap">
-    <h2 id="problem">Problem</h2>
+<div class="case-body post-body">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this case study"><ol>
+      <li><a href="#problem"><i>01:00:00:00</i>Problem</a></li>
+      <li><a href="#build"><i>01:00:09:00</i>What I built</a></li>
+      <li><a href="#the-nfc-layer-physical-world-in-one-tap"><i>01:00:31:00</i>The NFC layer: physical world in, one tap</a></li>
+      <li><a href="#what-the-morning-view-looks-like"><i>01:01:05:00</i>What the morning view looks like</a></li>
+      <li><a href="#proof"><i>01:01:24:00</i>What it shows</a></li>
+    </ol></nav>
+    <div class="post-text">
+    <h2 id="problem" class="loc"><span class="loc-t">Problem</span><span class="loc-tc">01:00:00:00</span></h2>
     <p>Stock lives in your head, wants live in Notion, spend lives in Ledger, and deals live on forums. Buying well means joining all four, which nobody does at 9pm.</p>
 
-    <h2 id="build">What I built</h2>
+    <h2 id="build" class="loc"><span class="loc-t">What I built</span><span class="loc-tc">01:00:09:00</span></h2>
     <table class="fact-table">
       <tr><th>Stock state</th><td>Home Assistant tracks consumables; NFC tags on the shelf mark things low with one phone tap.</td></tr>
       <tr><th>Wants list</th><td>Notion database of things worth waiting for a deal on, with target prices.</td></tr>
@@ -119,7 +127,7 @@
       <tr><th>Deal agent</th><td>A scheduled Claude agent parses deal feeds and price-history data overnight, matching against the wants list and flagging genuine drops.</td></tr>
     </table>
 
-    <h2>The NFC layer: physical world in, one tap</h2>
+    <h2 id="the-nfc-layer-physical-world-in-one-tap" class="loc"><span class="loc-t">The NFC layer: physical world in, one tap</span><span class="loc-tc">01:00:31:00</span></h2>
     <p>An <strong>NFC tag on the pantry shelf</strong>, tapped with a phone, fires a Shortcut into a Home Assistant webhook and flips an <code>input_boolean</code>. Low-stock alerts and the buy list hang off that flag. A Home Assistant dashboard is parked beside the energy and climate cards.</p>
     <figure class="shot">
       <div class="shot-frame" data-tabs data-state="idle">
@@ -146,7 +154,7 @@
     </figure>
 
 
-    <h2>What the morning view looks like</h2>
+    <h2 id="what-the-morning-view-looks-like" class="loc"><span class="loc-t">What the morning view looks like</span><span class="loc-tc">01:01:05:00</span></h2>
     <figure class="shot">
       <div class="shot-frame" aria-hidden="true">
         <div class="shot-bar">DASHBOARD · SAMPLE DATA · 2 ALERTS</div>
@@ -164,12 +172,13 @@
       <figcaption>Sample morning view: a shelf alert, a flagged deal, and budget headroom. Amounts are invented.</figcaption>
     </figure>
 
-    <h2 id="proof">What it shows</h2>
+    <h2 id="proof" class="loc"><span class="loc-t">What it shows</span><span class="loc-tc">01:01:24:00</span></h2>
     <ul>
       <li>The deal scan is a nightly job with a narrow brief and a paper trail.</li>
       <li>The value is the join: stock, wants, spend, and deals on one screen.</li>
       <li>Core views are already live with the household. The rest is parked.</li>
     </ul>
+    </div>
   </div>
 </div>
 
