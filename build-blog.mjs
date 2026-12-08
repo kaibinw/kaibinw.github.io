@@ -591,24 +591,19 @@ const homePath = join(ROOT, 'index.html');
 const home = readFileSync(homePath, 'utf8');
 const region = /<!-- blog:latest:start -->[\s\S]*?<!-- blog:latest:end -->/;
 if (!region.test(home)) throw new Error('index.html: <!-- blog:latest:start/end --> markers not found');
-const latest = posts.slice(0, LATEST).map((p) => `    <article class="work-item">
-      <div>
-        <h3><a href="blog/${p.slug}.html">${esc(p.title)}</a></h3>
-        <p class="work-kind">${esc(kindLine(p))}</p>
-      </div>
-      <div class="work-body">
-        <p>${esc(p.summary)}</p>
-        <a class="work-link" href="blog/${p.slug}.html">Read the post</a>
-      </div>
-    </article>`).join('\n\n');
+const latest = posts.slice(0, LATEST).map((p, idx) => { const t = srcTimes(p); return `      <li class="edl-ev" data-topic="${topicOf(p)}"><span class="edl-no">${String(vNo(idx)).padStart(3, '0')}</span>
+        <span class="edl-line" title="${fmtDate(p.date)} · ${p.minutes} min read">V  C  ${t[0]} ${t[1]}</span>
+        <a class="edl-title" href="blog/${p.slug}.html">${esc(p.title)}</a>
+        <span class="edl-loc"><b>* LOC:</b> <i>${esc(p.summary)}</i></span></li>`; }).join('\n');
 const homeSection = posts.length ? `<!-- blog:latest:start -->
 <section id="writing" aria-labelledby="writing-title">
   <div class="wrap">
     <p class="tc">TC 01:09:30:00 — LATEST WRITING</p>
     <h2 class="section-title" id="writing-title">Notes from the cut.</h2>
 
+    <ol class="edl">
 ${latest}
-
+    </ol>
     <p class="all-posts"><a class="work-link" href="blog/index.html">All posts</a></p>
   </div>
 </section>
