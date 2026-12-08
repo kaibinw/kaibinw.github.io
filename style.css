@@ -1525,3 +1525,12 @@ button.mock-btn, button.mock-chip-btn { cursor: pointer; border: 0; font-family:
 .av-tools span, .av-tools span.y { background: oklch(0.32 0.004 250); }
 .comp-rec { background: oklch(0.5 0 0); }
 .av .cut-earlier { background: oklch(0.32 0.004 250); }
+
+/* ---- blog index: the EDL (C1) at every width ---- */
+.edl-wrap { display: block; max-width: 52rem; }
+@media (min-width: 761px) {
+  .edl-ev { grid-template-columns: 3rem minmax(0, 1fr); padding: 0.8rem 0.25rem; }
+  .edl-rec { display: inline; }
+  .edl-title { font-size: 1.2rem; }
+  .edl-earlier { max-width: 52rem; }
+}

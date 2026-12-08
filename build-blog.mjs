@@ -530,9 +530,6 @@ writeFileSync(join(OUT, 'index.html'), page({
   <div class="wrap">
     <p class="tc">TC 01:09:30:00 — BLOG</p>
     <h1 class="section-title" id="blog-title">Notes from the cut.</h1>
-    <div class="cut av">
-${timeline}
-    </div>
     <div class="edl-wrap">
 ${edl}
     </div>
