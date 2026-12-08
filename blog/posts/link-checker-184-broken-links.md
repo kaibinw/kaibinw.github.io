@@ -1,4 +1,5 @@
 ---
+topic: vault
 date: 2026-12-22
 tags: [pipeline, agentic-engineering]
 draft: false
