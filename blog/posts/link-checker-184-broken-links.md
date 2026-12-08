@@ -7,88 +7,57 @@ draft: false
 
 # My link checker reported 184 broken links. My own pages had five.
 
-_The same check, run three times in six months, gave me 13, 134 and 184. The number was never the finding._
+_I had a theory for why the count was so high. I tested it, and it was wrong._
 
-I have run the same kind of check on my vault three times in under six months. On 14 May it reported 13 broken links. On 13 August it reported 134. On 23 October it reported 184.
+My link checker told me **184** links in my vault were broken. When the count looked that high, I was sure I knew why: capital letters, a link typed `acme` against a page named `Acme`. I rewrote the comparison and reran it on the links in my wiki pages. It rescued none.
 
-If I had read those as a trend, I would have concluded that my vault was rotting faster each time. It was not. The first number was mostly wrong, the second was mostly right, and the third was a question about what I had pointed the check at.
+I was wrong about the cause. The real problem was what I had pointed the check at. Narrowed to the pages I still look after, it was five.
 
 ## TL;DR
 
 - A health check's number means nothing without its **scope** and its **false-positive modes**. Print both next to the count.
-- A checker that cries wolf trains you to ignore it. Ten of the 13 broken links in May were fake.
-- The real breakage in August had one cause: **a folder move**, not a pile of typos.
-- In October the headline fell from 184 to 5 as I narrowed the scope. Each step has a reason.
-- **Check your own theories.** I guessed the cause of the false alarms, tested it, and was wrong.
-- The checker needs its own checks. I found two defects in my own audit skills while rewriting them.
+- A checker that cries wolf trains you to ignore it. My first run was mostly fake.
+- The real breakage in a later run had one cause: **a folder move**, not a pile of typos.
+- **Check your own theories** before you act on them.
+- The checker needs its own checks. I found defects in my own audit skills while rewriting them.
 
-## May: ten fake
+## May: mostly fake
 
-On 14 May the check reported 13 broken links. Ten of them were false.
+In May, an older version of the check had reported a handful of broken links. Most of them were false.
 
-My notes app writes a link inside a table cell as `[[page\|label]]`, with a backslash before the pipe, so the table does not break. My script read the backslash as part of the page name. It went looking for a page called `page\` and did not find it. Ten of my links failed this way, and every one of the pages existed.
+My notes app writes a link inside a table cell as `[[page\|label]]`, with a backslash before the pipe, so the table does not break. My script read the backslash as part of the page name. It went looking for a page called `page\` and did not find it. Every one of those pages existed.
 
-The same run flagged 4 clippings as never ingested. All four were false as well. The script matched clipping filenames against page titles, and a page and the file it came from rarely share a name.
+The same run flagged some clippings as never ingested. Those were false as well. The script matched clipping filenames against page titles, and a page and the file it came from rarely share a name.
 
-Three of the thirteen links were real. I created two stubs and fixed the orphans. On 20 May I patched the link pattern so it stopped swallowing the backslash.
+I created stubs for the real ones, fixed the orphans and later patched the link pattern so it stopped swallowing the backslash.
 
-## August: the real ones
+## August: mostly real
 
-On 13 August I asked for a vault-wide clean-up. The check flagged 134 broken links. After discounting the known false-positive modes, 117 were real.
+In August I asked for a vault-wide clean-up. This time the check flagged far more, and after discounting the known false-positive modes most of it was real.
 
-That was not a regression. It was one earlier decision showing up late. I had moved a project folder into an archive, the pages moved cleanly, and about 90 links that pointed at them did not follow. The fix was to repoint them. The agent asked me first, and I said repoint, do not remove.
+That was not a regression. It was one earlier decision showing up late. I had moved a project folder into an archive, the pages moved cleanly, and the links that pointed at them did not follow. The fix was to repoint them. The agent asked me first, and I said repoint, do not remove.
 
 ## October: a funnel
 
-On 23 October I ran a rewritten version of the check across the whole vault for the first time. It reported 184 broken links. Here is where they went.
+In October I ran a rewritten version of the check across the whole vault for the first time. Here is where the broken links went.
 
-| Step | Broken links | What changed |
-| --- | --- | --- |
-| Whole vault | 184 | Everything with double brackets, in every file |
-| Only links written in my wiki pages | 42 | 142 sat elsewhere: old logs, daily notes, raw clippings, the log itself and the index |
-| Same, ignoring upper and lower case | 42 | Nothing changed. This was my theory, and it was wrong |
-| Only pages I still look after | 5 | The other 37 are in a project tree I stopped maintaining, 170 pages |
+- **Whole vault:** everything in double brackets, in every file.
+- **Only links written in my wiki pages:** most of the count vanished. It had been sitting in old logs, daily notes, raw clippings and the index.
+- **Same, ignoring upper and lower case:** nothing changed. That was my theory.
+- **Only pages I still look after:** five. The rest were in a project tree I stopped maintaining.
 
-I want to say something about that third row. When the count looked high I assumed the cause was capital letters: a link typed `acme` against a page named `Acme`. My notes app resolves links without regard to case, so I assumed my script should too. I rewrote the comparison and ran it again. Not one of the 42 resolved. The theory was reasonable and it was wrong, and I only know that because I tested it.
-
-So the answer to "how many broken links?" is not 184. It is 5 unresolved links, pointing at 3 names, in the 132 pages I tend. The old tree and the old logs hold the rest.
+So the answer to "how many broken links?" is five, in the pages I tend. The old tree and the old logs hold the rest.
 
 ## The checker needs checking
 
-While rewriting my audit skills, I found two defects in my own checks.
+While rewriting my audit skills, I found defects in my own checks.
 
 - **A substring match.** The orphan check asked whether a page's name appeared anywhere in the index. A page called `Foo` counted as indexed if `Foo-Bar` was in the index, so it could miss real orphans.
 - **A rule I had banned.** The deep scan looked for pages stuck in the statuses `in-progress` and `in-testing`. Those are not in my controlled list of statuses. My own audit was checking for values my own rules forbid.
 
-Before I pointed the rewritten check at the real vault, I tested it on a copy with deliberate faults: broken links, orphans, a contradiction, a stale page, a raw log, a gap in the daily notes. All 13 checks fired. Two traps stayed quiet: a table link with an escaped pipe was not flagged, and the page `Foo` was correctly reported as an orphan even with `Foo-Bar` in the index.
-
 ## Where it is weaker than it looks
 
-- **Five is a scoped number.** It leaves out 170 pages I stopped maintaining and every old log. Those links are still broken.
-- **The index still says 178 pages.** I have not reconciled that line with these counts, so I would not quote it.
-- **I tested the script, not the habit.** The fault test shows the checks fire. It does not show I will run them.
-
-## What I would do differently
-
-1. **Print the scope next to every number.** "184, whole vault" and "5, maintained pages" are different findings.
-2. **Write the false-positive modes into the skill**, with the date you found each one.
-3. **Test the checker on a copy with seeded faults** before trusting it on the real vault.
-4. **Exclude retired material explicitly**, so it cannot hide real problems or invent fake ones.
-5. **Attach a decision to every count.** If the number would not change what I do, I should not be running the check.
-
-## Receipts
-
-Counts from my log and from a check on 23 October 2026.
-
-| Run | Reported | Real |
-| --- | --- | --- |
-| 14 May | 13 | 3 |
-| 13 August | 134 | 117 |
-| 23 October, whole vault | 184 | not counted |
-| 23 October, wiki pages | 42 | not counted |
-| 23 October, pages I maintain | 5 (3 names) | 5 |
-| Ignoring case, wiki pages | 42 | 0 resolved |
-| Seeded-fault test: checks that fired | 13 of 13 | n/a |
+Five is a scoped number. It leaves out the retired project tree, the index and every old log. Some of those links may matter, and they are still broken. And fixing a checker does not mean I will run it.
 
 ## Try it yourself
 
@@ -105,4 +74,4 @@ Test for upper and lower case differences before you tell me that is the cause.
 Do not edit anything.
 ```
 
-A count tells you where to look. It does not tell you how bad things are until you know what it counted.
+A count tells you where to look, not how bad things are. Print the scope next to every number.
