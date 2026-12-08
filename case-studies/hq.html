@@ -76,7 +76,7 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="../index.html#work">← Back to selected work</a>
     <h1>HQ</h1>
@@ -106,12 +106,19 @@
   <a class="ruler-mark" href="#next" style="--x: 100%"><span>NEXT</span><i aria-hidden="true"></i></a>
 </nav>
 
-<div class="case-body">
-  <div class="wrap">
-    <h2 id="problem">Problem</h2>
+<div class="case-body post-body">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this case study"><ol>
+      <li><a href="#problem"><i>01:00:00:00</i>Problem</a></li>
+      <li><a href="#constraints-set-before-building"><i>01:00:10:00</i>Constraints set before building</a></li>
+      <li><a href="#build"><i>01:00:34:00</i>What I built</a></li>
+      <li><a href="#proof"><i>01:01:05:00</i>What it shows</a></li>
+    </ol></nav>
+    <div class="post-text">
+    <h2 id="problem" class="loc"><span class="loc-t">Problem</span><span class="loc-tc">01:00:00:00</span></h2>
     <p>The vault's automations only run from a terminal, and the people who share the house won't open one. They needed a browser button that runs one job and shows the output.</p>
 
-    <h2>Constraints set before building</h2>
+    <h2 id="constraints-set-before-building" class="loc"><span class="loc-t">Constraints set before building</span><span class="loc-tc">01:00:10:00</span></h2>
     <table class="fact-table">
       <tr><th>Zero dependencies</th><td>One Node file, no node_modules, nothing to install or update. Any Node ≥18 runs it.</td></tr>
       <tr><th>The vault is the database</th><td>No copy of the data anywhere. The panel renders the markdown files directly and writes checkbox ticks straight back to them.</td></tr>
@@ -119,7 +126,7 @@
       <tr><th>Nothing destructive one click away</th><td>Buttons only run additive automations; the vault's hard rules (never delete, always log) hold underneath.</td></tr>
     </table>
 
-    <h2 id="build">What I built</h2>
+    <h2 id="build" class="loc"><span class="loc-t">What I built</span><span class="loc-tc">01:00:34:00</span></h2>
     <p>Each button sends a stored prompt to a headless agent in the vault. Output streams into the panel, and the run is logged. The button list is a JSON file.</p>
     <figure class="shot">
       <div class="shot-frame" aria-hidden="true">
@@ -137,12 +144,13 @@ Checking stale pages… 2 marked developing &gt; 30 days
       <figcaption>A stored prompt runs a headless audit and streams the result.</figcaption>
     </figure>
 
-    <h2 id="proof">What it shows</h2>
+    <h2 id="proof" class="loc"><span class="loc-t">What it shows</span><span class="loc-tc">01:01:05:00</span></h2>
     <ul>
       <li>The agent is a subprocess, so a browser button can run it.</li>
       <li>One Node file and no packages, so nothing drifts out of date.</li>
       <li>Buttons only run additive work, and every run is logged.</li>
     </ul>
+    </div>
   </div>
 </div>
 

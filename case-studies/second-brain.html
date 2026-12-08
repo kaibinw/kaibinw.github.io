@@ -75,7 +75,7 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="../index.html#work">← Back to selected work</a>
     <h1>Second Brain</h1>
@@ -105,12 +105,21 @@
   <a class="ruler-mark" href="#next" style="--x: 100%"><span>NEXT</span><i aria-hidden="true"></i></a>
 </nav>
 
-<div class="case-body">
-  <div class="wrap">
-    <h2 id="problem">Problem</h2>
+<div class="case-body post-body">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this case study"><ol>
+      <li><a href="#problem"><i>01:00:00:00</i>Problem</a></li>
+      <li><a href="#build"><i>01:00:11:00</i>What I built</a></li>
+      <li><a href="#agents-as-the-operating-staff"><i>01:00:40:00</i>Agents as the operating staff</a></li>
+      <li><a href="#the-loop-that-makes-it-hold"><i>01:01:21:00</i>The loop that makes it hold</a></li>
+      <li><a href="#it-compounds"><i>01:02:04:00</i>It compounds</a></li>
+      <li><a href="#proof"><i>01:02:51:00</i>What it shows</a></li>
+    </ol></nav>
+    <div class="post-text">
+    <h2 id="problem" class="loc"><span class="loc-t">Problem</span><span class="loc-tc">01:00:00:00</span></h2>
     <p>Answers lived in my head, old chats, and notes that went stale. Every agent session started cold. I wanted one vault a person or an agent can read, that stays current because using it files the gaps.</p>
 
-    <h2 id="build">What I built</h2>
+    <h2 id="build" class="loc"><span class="loc-t">What I built</span><span class="loc-tc">01:00:11:00</span></h2>
     <table class="fact-table">
       <tr><th>The wiki is the truth</th><td>A page for every entity, project, and concept, listed in one index. If it isn't indexed, it isn't filed.</td></tr>
       <tr><th>Hard rules</th><td>Sources stay immutable. Pages are archived, never deleted. Every write updates the index and appends to the log.</td></tr>
@@ -119,7 +128,7 @@
       <tr><th>Verify, don't guess</th><td>Before acting, a small read-only check tags the result confirmed or inferred.</td></tr>
     </table>
 
-    <h2>Agents as the operating staff</h2>
+    <h2 id="agents-as-the-operating-staff" class="loc"><span class="loc-t">Agents as the operating staff</span><span class="loc-tc">01:00:40:00</span></h2>
     <p>A tiered protocol sets who may do what: strategy never writes code, consultants advise into a shared log, and execution gets a narrow brief. Each project folder has a charter the agent reads at session start.</p>
     <figure class="shot">
       <div class="shot-frame" data-tabs data-state="query">
@@ -146,7 +155,7 @@ nothing deleted — one page marked superseded</pre>
       <figcaption>Query cites the page it came from. Ingest discusses, files, indexes, and logs.</figcaption>
     </figure>
 
-    <h2>The loop that makes it hold</h2>
+    <h2 id="the-loop-that-makes-it-hold" class="loc"><span class="loc-t">The loop that makes it hold</span><span class="loc-tc">01:01:21:00</span></h2>
     <ul>
       <li><strong>Constitution.</strong> Every session reads it first.</li>
       <li><strong>Memory.</strong> The wiki and its logs.</li>
@@ -178,7 +187,7 @@ the next session picks it up from the handoff</pre>
       <figcaption>A check confirms the assumption, or logs the gap and hands it off. Nothing is guessed.</figcaption>
     </figure>
 
-    <h2>It compounds</h2>
+    <h2 id="it-compounds" class="loc"><span class="loc-t">It compounds</span><span class="loc-tc">01:02:04:00</span></h2>
     <p>Every probe that misses becomes a page, so the vault gets more useful the more you ask it.</p>
     <figure class="shot">
       <div class="shot-frame" data-tabs data-state="t1">
@@ -210,12 +219,13 @@ answered from a <span class="ok">'mature'</span> page, cross-linked to
     </figure>
 
 
-    <h2 id="proof">What it shows</h2>
+    <h2 id="proof" class="loc"><span class="loc-t">What it shows</span><span class="loc-tc">01:02:51:00</span></h2>
     <ul>
       <li>A session starts warm: constraints and history are one read away.</li>
       <li>Never-delete, always-log, and discuss-before-filing are rules, not habits.</li>
       <li>Checking an assumption before building is why a guess never ships as a fact.</li>
     </ul>
+    </div>
   </div>
 </div>
 

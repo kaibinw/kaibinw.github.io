@@ -147,3 +147,20 @@
     });
   }
 })();
+
+/* Case-page locator gutter: highlights the section you are reading (same behaviour as blog posts) */
+(function () {
+  var ls = [].slice.call(document.querySelectorAll(".post-locs li"));
+  var hs = [].slice.call(document.querySelectorAll(".post-text h2.loc"));
+  if (!ls.length || !hs.length) return;
+  var t;
+  function mark() {
+    var on = 0;
+    hs.forEach(function (h, i) { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+    ls.forEach(function (l, i) { l.classList.toggle("is-on", i === on); });
+  }
+  document.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  addEventListener("load", mark);
+  addEventListener("hashchange", function () { setTimeout(mark, 50); });
+  mark();
+})();
