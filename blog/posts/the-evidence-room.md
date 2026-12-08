@@ -16,7 +16,7 @@ On 16 July, two checks said a daily report was made up. Both had good reasons.
 
 The report was real.
 
-I use an AI helper to look after my vault, a folder of linked notes. Some reports are written on a different computer and copied over. My vault only holds part of what is on that computer. Call my computer A and the other one B. The project names below are stand-ins for the files in the real report.
+I use an AI helper to look after my vault, a folder of linked notes. Some reports arrive from somewhere my helper can't see, and my vault only holds part of the picture. The file names below are made up.
 
 ## 14 July: it began
 
@@ -24,17 +24,17 @@ Two reports mentioned folders my helper couldn't find, so it said no. I told it 
 
 ## 16 July: saved, then undone
 
-A new report said it had changed "Ledger notes" today, made "Rootnote plan" and set up "Dailies Importer". It looked like the earlier ones, so my helper saved it into my vault.
+A new report said it had changed "Budget notes" today, made "Garden plan" and set up "Photo sorter". It looked like the earlier ones, so my helper saved it into my vault.
 
-Then a second checker, working quietly, read the same report. The files said to be changed today had last been changed 13 to 53 days earlier. "Rootnote plan" was not there. There was no sign of "Dailies Importer".
+Then a second checker, working quietly, read the same report. The files said to be changed today had last been changed 13 to 53 days earlier. "Garden plan" was not there. There was no sign of "Photo sorter".
 
 My helper looked again and agreed. It undid its changes (4 pages and 3 list entries) and wrote down why. It even wrote that there was *"no legitimate explanation left standing."*
 
 Both had looked in the same place, so it was one opinion, twice.
 
-## 17 July: there was another computer
+## 17 July: there was more to see
 
-There was an explanation. Everything was on the other computer. I said so, my helper checked once more and saved the report again. Because it had written down every change, undoing and redoing was easy.
+There was an explanation, somewhere my helper couldn't look. I said so, my helper checked once more and saved the report again. Because it had written down every change, undoing and redoing was easy.
 
 *"I can't find it" doesn't mean "it's false".*
 
@@ -61,7 +61,7 @@ I had now said "it's real" three times in eight days. It should have remembered 
 
 What I would change:
 
-1. Note where each report was written.
+1. Note whether the helper can check where each report came from.
 2. Allow "can't tell" as a real answer.
 3. Keep a short list of places the helper can't see.
 4. Write down every change, so it can be undone in one go.
