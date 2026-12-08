@@ -1,85 +1,73 @@
 ---
 topic: models
-summary: Within two weeks I burned through my token allowance twice. The model didn't fail—it followed my verification rules too well.
+summary: "Ten background checks used 10.3 million tokens in 45 minutes. The model didn't fail. I had put it on a five-minute timer."
 date: 2026-12-11
 tags: [pipeline, agentic-engineering]
 draft: false
 ---
-# I tried replacing my Grok bots with Meta Muse
 
-_Within two weeks, I burned through my token allowance twice. Not because the model failed—because it obeyed my verification rules too well, and the runtime has a 266k-token floor._
+# I replaced my Grok bots with Meta Muse. Then I ran out of tokens.
 
-When I retired my eighteen Grok bots in November 2026, I still missed the best part of having them: waking up to a single, quiet briefing waiting by my coffee. I hoped Meta Muse could take over their separate jobs—the tech digest, the OzBargain deal hunt, the morning news—and pull them together behind one clean dashboard.
+_Ten background checks used 10.3 million tokens in 45 minutes. The model didn't fail. I had put it on a five-minute timer._
 
-Instead, within two weeks, I had drained my 1M-token allowance down to zero twice. From 30 November to 3 December, four morning digests in a row simply never arrived. My dashboard showed $0 spent, not because the setup was cheap, but because there was nothing left in the tank to spend.
+When I retired my eighteen Grok bots in November, I missed one thing: a quiet briefing waiting by my coffee. I wanted Meta Muse to give it back. One digest at 6 am, one clean dashboard, done.
 
-When I opened the cron logs to find out what had burned through a month of quota in days, they couldn't tell me. They recorded run duration and tool calls, not tokens. The real bill was hiding one layer down, in a database table called `agent_message_token_usage`.
+On 3 December there was no digest by my coffee. The 6 am run had been skipped because I was out of tokens. It was the second time in eight days.
 
-## The two leaks
+## What I thought was expensive
 
-**The obvious leak was frequency.** A dashboard click-sync was firing every five minutes—288 times a day, making up roughly three-quarters of my scheduled runs. Every single check woke up the model to ask if I had clicked anything, even while the house was asleep.
+I was on the free plan, which has a weekly limit and no token number on the label. The obvious suspect was the digest. It was the big job with the research in it, and it didn't have much to show for itself.
 
-**The silent leak was depth.** A single digest ran at 6:00 AM carrying four buckets, and each morning it quietly ate an entire week's budget just to produce a handful of lines:
+The digest was heavy. It was not the interesting part.
 
-| Full digest | Input tokens | Time | Bullets |
-| --- | --- | --- | --- |
-| 27 November | 1,590,957 | 6m 20s | 1 |
-| 28 November | 1,256,641 | 4m 27s | 2 |
-| 29 November | 2,236,190 | 9m 17s | 4 |
+## What was actually running
 
-On 29 November, the agent ran roughly thirty checks and took more than nine minutes to hand me four bullets: zero OzBargain deals, zero tech items, four global headlines, and zero local Perth updates.
+I also had my dashboard check for clicks every five minutes. That is 288 runs a day, about three-quarters of everything on the schedule.
 
-## Why good rules backfire on agents
+It felt like a free thing. In a script it would be: look for a click, find none, go back to sleep. In an agent runtime, the looking is done by a model.
 
-In a traditional script, filtering is practically free. Checking a regex, polling an RSS feed, or skipping an empty array takes milliseconds and costs nothing. In an agent runtime, the model *is* the filter—which means proving a negative costs just as much as writing a report. By my reading of the logs, well over 90% of the work went into checks that never reached the page:
+The weekly limit reset just after 7 am on 3 December, and the sync started again. Ten runs went through in 45 minutes. Together they used **10,337,933 tokens**.
 
-1. **A broken source.** The OzBargain RSS feed was returning a 404, which triggered full page crawls and ten to eleven rejected deals every single morning.
-2. **Offline dependencies.** Checks against my iPhone and Mac mini calendars failed three times a day before finally falling back to an eight-day-old cache.
-3. **Proving nothing happened.** Perth Radar, a local event feed, ran searches every morning solely to confirm that nothing was new.
-4. **No ceiling.** The tech and AI bucket had no bullet limit and required multi-source cross-checks before anything could be printed.
+Every one of the ten called the model. After each one, my main chat agent read through its whole context again and replied with a tool called `nothing_to_do`.
 
-Then came the multiplier. Every search turn re-ingests the entire conversation up to that point, so every fetched result is paid for all over again on every turn that follows. Cost grows roughly with the square of the number of turns. In my uncapped run, that worked out to roughly 80 input tokens just to produce a single output token.
+I had built a machine for paying, in tokens, to be told there was nothing to do.
 
-## Hitting the architectural floor
+## Then I tried to fix the digest
 
-To see how low I could actually get the bill, I measured three runs side by side:
+I cut the digest to tech news only. Before running it, Muse estimated 30,000 to 60,000 tokens. It used 856,348, about fourteen times the top of its own guess.
 
-| Run | Setup | Input | Output | Time | Bullets |
-| --- | --- | --- | --- | --- | --- |
-| 29 November | Full four-bucket digest | 2,236,190 | not logged | 9m 17s | 4 |
-| 3 December, `59775341` | Tech and AI only, uncapped | 845,724 | 10,624 | 2m 04s | 11 |
-| 3 December, `deebf3d1` | 3 snippet-only searches, no page opens, max 4 bullets | 263,425 | 2,395 | 34s | 4 |
+Then I stripped it to the studs: three searches, no opening pages, four bullets at most, one agent only, and a written instruction to stay under 50,000 tokens.
 
-Before run `59775341`, the agent estimated the job would take 30k to 60k tokens. It used 856,348—nearly fifteen times its own guess. Of the input, 775,663 tokens went to the research pass and 70,061 to the delivery pass; output split 9,540 and 1,084.
+It used 265,820. A second delivery agent turned up anyway, despite the line telling it not to. The first report I got said 39,005 and under budget. That was only the delivery agent. The research agent underneath it had used the rest.
 
-So I stripped the prompt down to the studs. Run `deebf3d1` cut input tokens by 88% compared to 29 November, down to 263,425 (265,820 total). My target was 50k.
+## What I got wrong
 
-| `deebf3d1` | Research agent | Delivery agent |
-| --- | --- | --- |
-| Input | 224,793 | 38,632 |
-| Output | 2,022 | 373 |
+I treated "scheduled" as if it meant "cheap". A timer doesn't care whether there is work. It just asks, and every ask spends tokens.
 
-Even with three snippet-only searches and zero page opens, the research agent still burned roughly 225k input tokens. That is the architectural floor: base system instructions and memory context that load into the room before a single piece of my own work begins. Sitting on top of it is a separate delivery agent—roughly 39k tokens—that the runtime invokes automatically and that ignores single-agent limits in my prompt.
+I also trusted the summaries. The cron history showed runs and durations. The numbers that mattered were in the per-message token table, and I only found them by asking for the rows.
 
-There was one final trap in the telemetry. A background summary initially logged only the delivery agent's 39,005 tokens and marked the run as safely under budget. Only the full database query revealed the 224,793-token research pass sitting underneath it.
+There was ordinary mess too. The digest kept trying to read a calendar on a Mac that had been offline for all nine days I have logs for. Nobody told it to stop, because nobody was reading that far down.
 
-## What stays behind
+I switched off every one of my own scheduled jobs, the digest included. I have not found a version that is worth its share of a weekly limit. If you want the happy ending where I tuned it perfectly, I don't have one.
 
-I deleted the 288-a-day click-sync, paused the other four background jobs, and eventually paused the morning digest altogether. My scheduled runs went from nearly three hundred a day back down to zero.
+## What I would do now
 
-If you are building your own morning setup, save heavy cloud agents for tasks that genuinely require open-ended reasoning or persistent browser state. Keep daily polling local, scripted, and dumb—because paying an AI to wake up at dawn just to tell you nothing happened is an expensive way to start the morning.
+Before putting an agent on a timer, I would answer three questions:
 
-## Try it yourself
+1. Can a script tell whether there is any work? If it can, the script runs on the timer and the model only wakes when the answer is yes.
+2. What did one run cost, counted from the message rows rather than the summary?
+3. What is that number multiplied by the runs per day?
 
-Before your next quota reset, paste this into your agent runtime:
+You can paste this into your agent runtime:
 
 ```text
-Audit my scheduled agent runs for hidden token overhead.
-Query the message or turn-level token usage logs, not top-level cron summaries.
-Group input and output tokens by run_id for my last 10 scheduled runs:
-1. Break out research or tool-use passes separately from final delivery passes.
-2. Identify my architectural floor: the lowest total tokens of an empty or minimal run.
-3. Flag recurring loops like 404 feeds, offline checks, or searches proving nothing changed.
-4. Estimate what percentage of my total tokens went to checks that never reached the output.
-Output a summary table and tell me which checks belong in a local script instead.
+For every scheduled job, show me:
+1. Runs per day.
+2. Tokens for the last run, summed from the per-message usage rows,
+   including every sub-agent and the reply in the main chat.
+3. Runs multiplied by tokens.
+Do not estimate. Where there are no rows, say "not measured".
+Then list the jobs that a plain script could gate.
 ```
+
+Put the check in a script. Keep the model for the days when something actually happened.
