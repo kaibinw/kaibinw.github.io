@@ -5,7 +5,7 @@ tags: [pipeline, agentic-engineering]
 draft: false
 ---
 
-# My link checker reported 184 broken links. The pages I look after had five.
+# My link checker reported 184 broken links. My own pages had five.
 
 _The same check, run three times in six months, gave me 13, 134 and 184. The number was never the finding._
 
