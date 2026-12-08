@@ -76,20 +76,29 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V04</p>
     <h1>78% of my plan on day one. The org chart was the fix.</h1>
     <p class="lede">Fifteen bots, all talking to my Chief of Staff, used 78% of my daily plan. The fix wasn't a setting. It was who reports to whom.</p>
-    <p class="case-facts"><span><b>DATE</b> 9 NOV 2026</span><span><b>READ</b> 6 min</span><span><b>TAGS</b> pipeline · agentic-engineering</span></p>
+    <p class="post-slate"><span>POST<b>04</b></span><span>BIN<b>The bot team</b></span><span>DATE<b>9 NOV 2026</b></span><span>DUR<b>00:06:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#the-chart-i-should-have-started-with"><i>01:00:26:00</i>The chart I should have started with</a></li>
+      <li><a href="#what-the-chart-changed"><i>01:01:28:00</i>What the chart changed</a></li>
+      <li><a href="#what-the-chart-did-not-fix-on-its-own"><i>01:03:25:00</i>What the chart did not fix on its own</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:05:15:00</i>What I would do differently</a></li>
+      <li><a href="#try-it-yourself"><i>01:05:58:00</i>Try it yourself</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>On the first day I ran my bot team for real, I checked my usage meter and it sat at 78%. That is my figure, read off my own account dashboard. What I can show is the log: every row the bots wrote, every draft change reviewed, and the bots' own back-and-forth chats. The log shows raw activity—and in multi-agent setups, runaway activity is what costs.</p>
 <p>A lot of that burn traces back to one mistake: I built the bots first and the org chart second.</p>
-<h2 id="the-chart-i-should-have-started-with">The chart I should have started with</h2>
+<h2 id="the-chart-i-should-have-started-with" class="loc"><span class="loc-t">The chart I should have started with</span><span class="loc-tc">01:00:26:00</span></h2>
 <p>The first bot spun up at 8:36 am. By mid-morning there were fifteen on the roster, and the org was flat. Every bot had an open channel directly into my Chief of Staff. On top of that, I was ping-ponging between the other bots, approving routine steps by hand.</p>
 <p>Each communication line is an ongoing cost. A bot wakes up, ingests its system prompt, inspects whatever workspace it is monitoring, and writes a response. When fourteen bots can all do that into the same inbox, several of them inevitably ask the exact same question within the same three minutes.</p>
 <p>At 11:26 am, I cut the chatter and gave my Chief of Staff a new tree:</p>
@@ -107,7 +116,7 @@
 [ Outside Worker ]
 └─ Builder (Only opens pull requests; takes build orders only from Release Manager)</code></pre>
 <p>The Builder sits outside the reporting tree as an isolated workhorse. It executes fixes and opens draft code changes (pull requests). The analytical bots only inspect, log, and comment.</p>
-<h2 id="what-the-chart-changed">What the chart changed</h2>
+<h2 id="what-the-chart-changed" class="loc"><span class="loc-t">What the chart changed</span><span class="loc-tc">01:01:28:00</span></h2>
 <h3 id="1-one-point-of-contact">1. One point of contact</h3>
 <p>I talk to one bot: the Chief of Staff. It delegates, coordinates, and never attempts the execution work itself. Critically, it does not manage low-level specialist bots directly. Fourteen direct lines into its context window became three: the Bot Designer, the Research bot, and the Digest Clerk.</p>
 <p>That single shift drove the biggest savings. Fewer open communication lines, not fewer bots. Each bot stays in its lane, and a designated manager aggregates the results before escalating.</p>
@@ -124,7 +133,7 @@
 <h3 id="5-strict-ownership-of-every-pipeline-job">5. Strict ownership of every pipeline job</h3>
 <p>Before the chart, multiple bots were inspecting pull requests while simultaneously checking deployment servers. Because neither job had an exclusive owner, every bot kept checking in: _&quot;Is this ready yet?&quot;_</p>
 <p>At 12:14 pm, I restricted the three reviewer bots strictly to pull requests, and routed deploy-monitoring solely through the Release Manager. The duplicate chatter dropped to zero.</p>
-<h2 id="what-the-chart-did-not-fix-on-its-own">What the chart did not fix on its own</h2>
+<h2 id="what-the-chart-did-not-fix-on-its-own" class="loc"><span class="loc-t">What the chart did not fix on its own</span><span class="loc-tc">01:03:25:00</span></h2>
 <p>An org chart defines communication paths. It doesn't automatically stop an individual bot from spinning in circles. Here were the other heavy token drains in the log:</p>
 <h3 id="uncalibrated-watch-loops">Uncalibrated watch loops</h3>
 <p>The Build Checker was polling deploy status every 30 minutes from 10:50 until I killed the timer at 11:35 am. The Release Manager ran an aggressive pull-request watch loop from 11:05 until I paused it at 1:53 pm. Earlier that morning, the Build Checker ran repeatedly against the same two pull requests, spitting out identical checks and comments because nothing had changed.</p>
@@ -138,9 +147,9 @@
 <p>The Compliance Gate tripped and halted builds six times. Each halt bounced the task back to the Builder, the Builder pushed a patch, and the entire audit battery fired again. A halt proves the guardrails work, but every review loop burns another full cycle of compute.</p>
 <h3 id="long-context-window-archaeology">Long context-window archaeology</h3>
 <p>To verify a timeline dispute in my draft notes, one bot read through all eleven of its team's historical chat logs end-to-end, while another ingested ten. My first write-up was rewritten five times in an afternoon, dumping thirty reference files into a single context directory. In LLM land, every full rewrite requires reading the past before drafting the future.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:05:15:00</span></h2>
 <ol><li><strong>Draw the hierarchy before you write prompt #2</strong>. Cap lines into your top coordinator at three. Put operational bots behind a digest clerk, and specialist checkers behind a single manager. </li><li><strong>Wake on state changes, never on clocks</strong>. Polling timers run up your bill on empty air. Trigger bots on inbound webhooks or actual repository events. If a timer is unavoidable, back it off and exit instantly if zero files changed.</li><li><strong>Isolate your worker bot</strong>. Never let multiple agents autonomously open competing tasks. Restrict writing and building to one worker, and batch your fixes before re-triggering expensive review sweeps.</li><li><strong>Delegate operational sign-off early</strong>. Instruct your bots that instructions from their parent manager constitute valid approval. If you are manually approving internal bot handoffs, you aren't managing a multi-agent system—you're the bottleneck in its execution loop.</li></ol>
-<h2 id="try-it-yourself">Try it yourself</h2>
+<h2 id="try-it-yourself" class="loc"><span class="loc-t">Try it yourself</span><span class="loc-tc">01:05:58:00</span></h2>
 <pre><code class="language-txt">Before you add your second bot, draw the tree:
 - The one bot you talk to (Chief of Staff); it delegates, never executes
 - At most three lines reporting directly into it
@@ -158,9 +167,19 @@ Approval rule: &quot;An instruction from your manager counts as my approval,
 except for public posts, production deploys, and financial transactions.&quot;
 Make every bot recite this rule back to you before letting it loose.</code></pre>
 <p>The bots did real work on day one. But they also did that work twice, three times over, and all at once, because fourteen of them were shouting into the same room. Most of that 78% was the noise of overlapping chatter. The fix wasn't fancier models—it was the org chart.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

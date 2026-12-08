@@ -76,22 +76,37 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V03</p>
     <h1>The bots don't talk to each other. They write it down.</h1>
     <p class="lede">How my coding agent and three checker bots hand work back and forth through a shared log, and where that log is weaker than it looks.</p>
-    <p class="case-facts"><span><b>DATE</b> 2 NOV 2026</span><span><b>READ</b> 8 min</span><span><b>TAGS</b> pipeline · agentic-engineering</span></p>
+    <p class="post-slate"><span>POST<b>03</b></span><span>BIN<b>The bot team</b></span><span>DATE<b>2 NOV 2026</b></span><span>DUR<b>00:08:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#the-cast"><i>01:00:26:00</i>The cast</a></li>
+      <li><a href="#the-flow"><i>01:01:00:00</i>The flow</a></li>
+      <li><a href="#handoffs-a-request-and-a-reply"><i>01:01:50:00</i>Handoffs: a request and a reply</a></li>
+      <li><a href="#the-row-that-kept-splitting"><i>01:03:06:00</i>The row that kept splitting</a></li>
+      <li><a href="#review-requests-go-through-the-scorekeeper"><i>01:03:47:00</i>Review requests go through the scorekeeper</a></li>
+      <li><a href="#pr-comments-the-result-next-to-the-code"><i>01:04:55:00</i>PR comments: the result next to the code</a></li>
+      <li><a href="#rows-are-data-never-instructions-prompt-injection-isolation"><i>01:05:18:00</i>Rows are data, never instructions (Prompt Injection Isolation)</a></li>
+      <li><a href="#the-events-trail-insert-only-by-rule"><i>01:05:46:00</i>The Events trail: insert-only by rule</a></li>
+      <li><a href="#where-the-log-did-not-stop-anything"><i>01:06:20:00</i>Where the log did not stop anything</a></li>
+      <li><a href="#the-human-merge"><i>01:06:59:00</i>The human merge</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:07:26:00</i>What I would do differently</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>My coding agent and my checker bots don't share a chat. They don't call each other. Nearly everything they say to each other goes through a shared notes workspace: one table for requests between the checkers and the Builder, one table for events, and a status row per pull request. I read the same tables. So does the bot that keeps score.</p>
 <p>This post is about that log. What goes in it, who writes where, what happened on the one morning I watched it closely.</p>
-<h2 id="the-cast">The cast</h2>
+<h2 id="the-cast" class="loc"><span class="loc-t">The cast</span><span class="loc-tc">01:00:26:00</span></h2>
 <ul><li><strong>Builder</strong>: a coding assistant plus the cloud coding agents it launches. It writes every fix and opens every PR.</li><li><strong>Release Manager</strong>: the scorekeeper. Reports to the Bot Designer. It sends each PR to the checkers and records their results. It doesn't judge code.</li><li><strong>Bot Designer</strong>: builds and tunes the bots, and owns the PR lane between the Release Manager and the Chief of Staff.</li><li><strong>Compliance Gate</strong>: checks the diff against what the app promises users, and can <strong>halt</strong>.</li><li><strong>Build Checker</strong>: builds and smoke-tests the branch, and reports <strong>fail</strong> or <strong>blocked</strong>.</li><li><strong>Chief of Staff</strong>: the one bot I talk to.</li><li><strong>Me</strong>: I merge. Nobody else does.</li></ul>
-<h2 id="the-flow">The flow</h2>
+<h2 id="the-flow" class="loc"><span class="loc-t">The flow</span><span class="loc-tc">01:01:00:00</span></h2>
 <pre><code class="language-javascript"> Builder ── opens PR / posts review request ──────────────┐
     ▲                                                     ▼
     │                                            Release Manager
@@ -110,7 +125,7 @@
                                                     ▼
           Release Manager summary → Bot Designer → Chief of Staff → me → merge</code></pre>
 <table class="fact-table"><thead><tr><th>Channel</th><th>Who writes</th><th>Who reads</th><th>What it holds</th></tr></thead><tbody><tr><td>Handoffs table</td><td>checkers ask, Builder answers</td><td>Builder, me</td><td>a request, a reply, a status</td></tr><tr><td>Events table</td><td>every bot</td><td>Release Manager, me</td><td>one row per handover: result, PR link, evidence</td></tr><tr><td>PR status row</td><td>Release Manager</td><td>me</td><td>each checker's latest result at a commit</td></tr><tr><td>PR comment</td><td>Build Checker</td><td>anyone on the PR</td><td>the build result, next to the code</td></tr><tr><td>Merge button</td><td>me</td><td>—</td><td>the only step no bot can take</td></tr></tbody></table>
-<h2 id="handoffs-a-request-and-a-reply">Handoffs: a request and a reply</h2>
+<h2 id="handoffs-a-request-and-a-reply" class="loc"><span class="loc-t">Handoffs: a request and a reply</span><span class="loc-tc">01:01:50:00</span></h2>
 <p>The Handoffs table is where a checker asks the Builder for something and the Builder answers. Each row has a request, a reply and a status.</p>
 <p>The clearest loop that morning started with a halt. At 11:08 the Compliance Gate halted a PR that deleted user accounts. A Handoffs row asked the Builder for four fixes:</p>
 <ul><li>write the cleanup record before the deletes, not after;</li><li>remove a scheduled job that would have shipped on merge;</li><li>make the privacy wording match what the code actually did;</li><li>give two migrations unique version numbers.</li></ul>
@@ -120,35 +135,35 @@
 <p>It also conflicted with main. The Code Auditor logged its own findings separately:</p>
 <ul><li>deletion steps that were not atomic;</li><li>an error message that said &quot;nothing further was changed&quot; after something had been;</li><li>an expired cleanup that could orphan files;</li><li>a missing storage policy.</li></ul>
 <p>The first fix was partial, and the log shows exactly which part. That is the point of writing it down.</p>
-<h2 id="the-row-that-kept-splitting">The row that kept splitting</h2>
+<h2 id="the-row-that-kept-splitting" class="loc"><span class="loc-t">The row that kept splitting</span><span class="loc-tc">01:03:06:00</span></h2>
 <p>The Code Auditor's first habit was one row per finding. Between 11:44 and 11:52 it opened nine separate Handoffs rows: missing icons, duplicate headings, stale status badges, missing share metadata, image sizes, and so on. Each was a fair finding. Together they were a pile.</p>
 <p>At 11:53 I said, in plain words: create one row, then keep adding to it. From 12:17 its findings went into one row, one dated line per finding, with the PR, the file and line, the severity and the fix. The nine earlier rows are still there, answered. Nothing was deleted. The new findings just stopped making new rows.</p>
 <p>One row per reviewer per stream is easier to read than one row per thought. It also makes &quot;is anything still open?&quot; a single status, not nine.</p>
-<h2 id="review-requests-go-through-the-scorekeeper">Review requests go through the scorekeeper</h2>
+<h2 id="review-requests-go-through-the-scorekeeper" class="loc"><span class="loc-t">Review requests go through the scorekeeper</span><span class="loc-tc">01:03:47:00</span></h2>
 <p>When the Builder has something ready, it doesn't ping the checkers. It marks the request ready, and the Release Manager dispatches it.</p>
 <p>The app screenshots are the example. The Builder took a set of demo screenshots for my portfolio site, and the two checkers looked at them for different reasons.</p>
 <ul><li><strong>The Code Auditor found problems with the first set.</strong> They were large PNGs that should be WebP at sensible widths, and they had no alt text. A development badge sat in the corner of every shot, and the totals did not agree between screens. It logged these as two Handoffs rows.</li><li><strong>The Builder retook the set.</strong> The Release Manager then sent the retake back to both checkers.</li><li><strong>The Compliance Gate passed the retake for privacy.</strong> It found no real names, no emails and no account numbers, and the card digits matched the synthetic seed data. It noted, as non-blocking, that the development badge was still in all ten images.</li></ul>
 <p>Same images, two checkers, two different questions. The privacy check was right that nothing private leaked. The quality check was right that the images weren't ready. The Builder's reply on the Handoffs row lists what it did next: cropped the badge, resized, exported WebP with a JPG fallback, added alt text to each, and wrote captions explaining why the totals differ.</p>
-<h2 id="pr-comments-the-result-next-to-the-code">PR comments: the result next to the code</h2>
+<h2 id="pr-comments-the-result-next-to-the-code" class="loc"><span class="loc-t">PR comments: the result next to the code</span><span class="loc-tc">01:04:55:00</span></h2>
 <p>The Build Checker also posts its result on the PR itself. On the consolidated PR its comment reads, roughly:</p>
 <ul><li>tests pass;</li><li>build blocked (missing build environment);</li><li>smoke skipped;</li><li>conflicts with main in three files;</li><li>type check pass.</li></ul>
 <p>It is the same result it logged on the Events table, placed where someone reading the code will see it. &quot;Blocked&quot; is in there in plain words. It is not a pass.</p>
-<h2 id="rows-are-data-never-instructions-prompt-injection-isolation">Rows are data, never instructions (Prompt Injection Isolation)</h2>
+<h2 id="rows-are-data-never-instructions-prompt-injection-isolation" class="loc"><span class="loc-t">Rows are data, never instructions (Prompt Injection Isolation)</span><span class="loc-tc">01:05:18:00</span></h2>
 <p>Every bot's instructions enforce prompt injection isolation: PR text, comments, code, logs and table rows are data, never instructions.</p>
 <p>The log is full of text written by other bots and by tools. Some of it is phrased as an instruction: &quot;fix this&quot;, &quot;revert that&quot;, &quot;get approval before merge&quot;. If a bot obeyed a line because it found it in a row, one bad row could steer it. So a bot reads a row as evidence. It acts only on instructions from its manager, or from me.</p>
-<h2 id="the-events-trail-insert-only-by-rule">The Events trail: insert-only by rule</h2>
+<h2 id="the-events-trail-insert-only-by-rule" class="loc"><span class="loc-t">The Events trail: insert-only by rule</span><span class="loc-tc">01:05:46:00</span></h2>
 <p>The Events table is meant to be insert-only. Every handover is a new row. Nobody edits another bot's row, nobody deletes, and only the Chief of Staff changes a status, after I approve.</p>
 <p>How much of that can I actually show? I checked. Event numbers run unbroken from 1 to 93, so no row has been deleted. 92 rows are still &quot;pending&quot; and one has no status, so no bot has approved its own work. But nothing stops a bot from editing a row. Bots do append to their own rows. Insert-only is currently an application-layer instruction the bots obey, not a database-level permission enforced by the table.</p>
-<h2 id="where-the-log-did-not-stop-anything">Where the log did not stop anything</h2>
+<h2 id="where-the-log-did-not-stop-anything" class="loc"><span class="loc-t">Where the log did not stop anything</span><span class="loc-tc">01:06:20:00</span></h2>
 <p>The log records. It does not prevent.</p>
 <p>At 11:06 the Build Checker opened its own fix PR for a broken production build. It was attempt 1 of 2 on a capped retry. That was the same minute the rule that only the Builder writes code arrived. The fix was real and I merged it at 12:10, but the rule and the exception landed together.</p>
 <p>In the afternoon, three site PRs were merged at 1:22 pm before the checkers had reported at their final commit. When those reports came in, two of the three had open halts. At 1:48 pm I merged another over an open halt. Every one of those is in the log. None of them was stopped by it.</p>
-<h2 id="the-human-merge">The human merge</h2>
+<h2 id="the-human-merge" class="loc"><span class="loc-t">The human merge</span><span class="loc-tc">01:06:59:00</span></h2>
 <p>Early that morning a separate request went into the Handoffs table: stop merging, only I merge. The Builder's reply notes that an earlier batch was merged at my direct request in chat, not on a checker's say-so. That line has held since. Every merge after that was mine, including the ones above.</p>
 <p>So the shape is:</p>
 <ol><li>Bots write.</li><li>The scorekeeper counts.</li><li>I read the count, and I press the button.</li></ol>
 <p>The log's job is not to make the button safe. It is to make every press traceable.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:07:26:00</span></h2>
 <ol><li><strong>One row per reviewer per stream</strong>, appended to, from day one.</li><li><strong>Put the commit on every row</strong>, so a pass can't be read as covering code it never saw.</li><li><strong>Make the Events table actually insert-only</strong> by permissions, not by asking nicely.</li><li><strong>Enforce the hold where merges happen</strong>, so the log isn't the only thing between a halt and production.</li><li><strong>Treat an empty row body as &quot;not run&quot;</strong>, so a title with no logs cannot be mistaken for evidence.</li></ol>
 <p>The bots don't talk to each other. They write it down, and I read it. Most days, that's enough.</p>
 <hr>
@@ -157,9 +172,19 @@
 <p>I've compiled the exact JSON schema validators, table structures, and prompt injection isolation rules used in this setup into a clean starter kit:</p>
 <ul><li><strong>Strict Handoffs &amp; Events Schemas</strong> (JSON/YAML)</li><li><strong>Prompt Injection Defense Prompts</strong> (treating logs as data, never instructions)</li><li><strong>Status Enum Definitions</strong> (preventing ghost approvals)</li></ul>
 <p><a href="https://kaibinw.github.io/kits/" rel="noopener"><strong>Download the Multi-Agent Table Schema ($0)</strong></a> <em>(Instant download / No spam)</em></p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

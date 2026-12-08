@@ -76,32 +76,41 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V07</p>
     <h1>I wrote the rules on day one. Then I audited 96 sessions. Some held.</h1>
     <p class="lede">Some of my rules were followed, some were bent, and one was rubber-stamped every time. The transcripts told me which was which.</p>
-    <p class="case-facts"><span><b>DATE</b> 24 NOV 2026</span><span><b>READ</b> 4 min</span><span><b>TAGS</b> pipeline · agentic-engineering · knowledgemanagement · aiagents · obsidian</span></p>
+    <p class="post-slate"><span>POST<b>07</b></span><span>BIN<b>The bot team</b></span><span>DATE<b>24 NOV 2026</b></span><span>DUR<b>00:04:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#what-the-audit-found"><i>01:00:40:00</i>What the audit found</a></li>
+      <li><a href="#the-rubber-stamp"><i>01:01:28:00</i>The rubber stamp</a></li>
+      <li><a href="#where-it-is-weaker-than-it-looks"><i>01:02:20:00</i>Where it is weaker than it looks</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:02:55:00</i>What I would do differently</a></li>
+      <li><a href="#try-it-yourself"><i>01:03:29:00</i>Try it yourself</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>On 29 April 2026 I wrote the rules for my vault. On 4 July, 66 days later, I audited them against reality. I did not evaluate what I intended to follow. The audit parsed 96 session transcripts and a complete vault scan to report what the system had actually done.</p>
 <p>The log entry from that day documents what broke. Read together, the edits form an autopsy of operational drift.</p>
 <p>The hard rules   These are the operational constraints from day one:</p>
 <ol><li>Never modify <code>raw/</code>. Sources are immutable.  </li><li>Never delete a page. Supersede or archive it.     </li><li>After any write, update the index and append to the log.  </li><li>During an ingest, discuss before filing.  </li><li>Every page has frontmatter.  </li><li>Link liberally.  </li><li>Never silently overwrite a contradiction.  </li><li>Page status must match a controlled vocabulary (initially: stub, developing, mature).</li></ol>
-<h2 id="what-the-audit-found">What the audit found</h2>
+<h2 id="what-the-audit-found" class="loc"><span class="loc-t">What the audit found</span><span class="loc-tc">01:00:40:00</span></h2>
 <table class="fact-table"><thead><tr><th>Rule</th><th>What transcripts and files showed</th><th>Action taken</th><th>Result</th></tr></thead><tbody><tr><td>Controlled status vocabulary (3 values)</td><td>24 ad-hoc status values appeared across files</td><td>Expanded allowed list to 9; normalised non-compliant pages; dated the rule change</td><td>Changed the rule to match use; changed files to match rule</td></tr><tr><td>Discuss before filing, every time</td><td>The confirmation step became a pure rubber stamp (&quot;go&quot; or &quot;yep&quot; across the board)</td><td>Established trusted mode: internal daily notes and logs run automatically after takeaway extraction. External sources still require confirmation</td><td>Narrowed the rule</td></tr><tr><td>Update the index after every write</td><td>Index claimed 160 pages; actual count was 151. 17 &quot;updated&quot; dates had drifted</td><td>Re-synced catalog and frontmatter timestamps</td><td>Enforced the rule</td></tr><tr><td>Trigger skills on intent keywords</td><td>One skill recorded zero activations. Another missed three required trigger events</td><td>Slated dead skill for retirement; patched keyword list on the active skill</td><td>Re-tuned tooling</td></tr></tbody></table>
 <p>Two findings exposed gaps in governance; two exposed mechanical failures in the automation layer.</p>
-<h2 id="the-rubber-stamp">The rubber stamp</h2>
+<h2 id="the-rubber-stamp" class="loc"><span class="loc-t">The rubber stamp</span><span class="loc-tc">01:01:28:00</span></h2>
 <p>&quot;Discuss before filing&quot; was supposed to be the core safeguard. The agent read a source, surfaced three to five key takeaways, and waited for clearance.   The transcripts proved the gate was useless. For internal work notes, my response was identical across dozens of runs: &quot;go&quot;. Pausing for permission on my own thoughts burned an unnecessary round trip without preventing a single error.   I bifurcated the gate. Internal notes now proceed automatically once the agent logs its takeaways and target pages. The agent pauses only if it detects a direct contradiction with an existing entity, requires a brand new page, or flags ambiguous project boundaries. External ingest still waits every time.   I ran into the same pattern on 23 September. A blanket &quot;always ask for approval&quot; directive conflicted directly with an intake routing table that triaged requests by type. The fix was the same: narrow the rule to match risk. Explicit instructions execute immediately; ambiguous feature exploration requires sign-off.</p>
 <p>If every answer to a confirmation is yes, the gate is just latency.</p>
-<h2 id="where-it-is-weaker-than-it-looks">Where it is weaker than it looks</h2>
+<h2 id="where-it-is-weaker-than-it-looks" class="loc"><span class="loc-t">Where it is weaker than it looks</span><span class="loc-tc">01:02:20:00</span></h2>
 <ul><li><strong>Zero permission enforcement.</strong> The <code>raw/</code> directory is an ordinary folder on a local drive. An agent can overwrite it at any time. A markdown rule is a polite request, not an access control list.</li><li><strong>Audits decay immediately.</strong> My log records one comprehensive transcript audit, dated 4 July. The rules and agent prompts have drifted continuously since.  </li><li><strong>No undo mechanism.</strong> The vault operates without local git tracking at its root. Reverting a destructive batch edit requires manual reconstruction from external backups.  </li><li><strong>Controlled vocabularies still rot.</strong> Normalising 24 ad-hoc values to 9 cleaned the baseline on 4 July, but prose rules cannot stop a model from inventing a 10th value tomorrow.</li></ul>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:02:55:00</span></h2>
 <ol><li><strong>Bootstrap with three hard constraints, not eight</strong>. Add an operational rule only after a specific failure demonstrates the need.  </li><li><strong>Audit at week six, not day 66</strong>. Nine weeks of autonomous writes allowed minor vocabulary drift to metastasize across 24 ad-hoc terms.  </li><li><strong>Anchor every rule to an incident log</strong>. A constraint without a failure ticket attached will be bypassed within a month.  </li><li><strong>Kill any confirmation check with a 100% approval rate</strong>. If you never say no, eliminate the round trip.  </li><li><strong>Enforce boundaries at the filesystem layer.</strong> If an agent must not edit a folder, revoke write permissions via OS-level controls instead of asking nicely in markdown.</li></ol>
-<h2 id="try-it-yourself">Try it yourself</h2>
+<h2 id="try-it-yourself" class="loc"><span class="loc-t">Try it yourself</span><span class="loc-tc">01:03:29:00</span></h2>
 <p>Once your vault accumulates 30 days of session logs, paste this prompt into your agent:</p>
 <pre><code class="language-txt">Read my rules file and the last 30 session transcripts. Do not edit anything.
 For each rule, tell me: followed, bent, or ignored. Quote one session as evidence.
@@ -110,9 +119,19 @@ what we actually did, or change the habit to match the rule. Say which you would
 Flag any confirmation step where I said yes almost every time.
 Finish with the three rules I should write an incident note for.</code></pre>
 <p>The rules were never wrong or right. They were guesses, and the transcripts were the first honest test.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

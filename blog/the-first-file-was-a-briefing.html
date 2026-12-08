@@ -76,40 +76,51 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V05</p>
     <h1>The first file I wrote for my vault wasn't a note. It was a briefing.</h1>
     <p class="lede">My notes agent starts every session from zero. On day one I wrote down who it was talking to.</p>
-    <p class="case-facts"><span><b>DATE</b> 16 NOV 2026</span><span><b>READ</b> 4 min</span><span><b>TAGS</b> pipeline · agentic-engineering</span></p>
+    <p class="post-slate"><span>POST<b>05</b></span><span>BIN<b>The notes vault</b></span><span>DATE<b>16 NOV 2026</b></span><span>DUR<b>00:04:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#day-zero-from-the-log"><i>01:00:27:00</i>Day zero, from the log</a></li>
+      <li><a href="#what-the-briefing-holds"><i>01:00:55:00</i>What the briefing holds</a></li>
+      <li><a href="#the-first-five-minutes-of-every-session"><i>01:01:32:00</i>The first five minutes of every session</a></li>
+      <li><a href="#the-interview"><i>01:02:11:00</i>The interview</a></li>
+      <li><a href="#where-it-is-weaker-than-it-looks"><i>01:02:32:00</i>Where it is weaker than it looks</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:03:11:00</i>What I would do differently</a></li>
+      <li><a href="#try-it-yourself"><i>01:03:45:00</i>Try it yourself</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>On 29 April 2026 I started a vault: a folder of markdown files that an AI agent and I read and write together. By the end of that day the log had 12 entries.</p>
 <p>Most vaults start with notes. Mine started with a rules file, an empty index, an append-only log, five page templates, and a short briefing about me.</p>
 <p>The agent has no memory between sessions. Every morning it opens the folder knowing nothing. I could re-explain myself each time, or write it down once. I wrote it down.</p>
-<h2 id="day-zero-from-the-log">Day zero, from the log</h2>
+<h2 id="day-zero-from-the-log" class="loc"><span class="loc-t">Day zero, from the log</span><span class="loc-tc">01:00:27:00</span></h2>
 <p>Here is what existed when the first day ended, from my own log.</p>
 <table class="fact-table"><thead><tr><th>Item</th><th>State on 29 April</th></tr></thead><tbody><tr><td>Rules file</td><td>One schema, version 1.0</td></tr><tr><td>Index</td><td>Empty catalog</td></tr><tr><td>Log</td><td>Append-only, newest first</td></tr><tr><td>Page templates</td><td>5: entity, concept, topic, source, synthesis</td></tr><tr><td>Daily notes</td><td>System set up, first note created</td></tr><tr><td>Log entries</td><td>12: the bootstrap, the daily-note system, and ten ingests</td></tr></tbody></table>
 <p>The ingest style was written down too: guided, one source at a time. I did not want the agent filing a pile of material in one go while I looked away.</p>
-<h2 id="what-the-briefing-holds">What the briefing holds</h2>
+<h2 id="what-the-briefing-holds" class="loc"><span class="loc-t">What the briefing holds</span><span class="loc-tc">01:00:55:00</span></h2>
 <p>The briefing is a plain markdown file. It has five jobs.</p>
 <table class="fact-table"><thead><tr><th>Section</th><th>What it tells the agent</th><th>Why it is there</th></tr></thead><tbody><tr><td>Who I am</td><td>Name, what I go by, what the vault is for</td><td>So it stops asking</td></tr><tr><td>How I like to work</td><td>Casual and brief. Honest pushback. A collaborator, not a tool</td><td>So it stops agreeing with everything</td></tr><tr><td>Rules for the agent</td><td>Ask before changing an existing file. Timestamped files are named <code>YYYYMMDD_Description.ext</code></td><td>So the small things stay consistent</td></tr><tr><td>Who the agent is</td><td>A disciplined librarian and editor whose output always ends up in files</td><td>So it files things instead of chatting about them</td></tr><tr><td>Session start protocol</td><td>Five steps, below</td><td>So every session begins the same way</td></tr></tbody></table>
-<h2 id="the-first-five-minutes-of-every-session">The first five minutes of every session</h2>
+<h2 id="the-first-five-minutes-of-every-session" class="loc"><span class="loc-t">The first five minutes of every session</span><span class="loc-tc">01:01:32:00</span></h2>
 <ol><li>Read the briefing.</li><li>Read the last 5 to 10 entries of the log.</li><li>Skim the index.</li><li>If the task lives in one project folder, read that folder's context and index too.</li><li>Open with a one-paragraph status: how many pages exist, what was last filed, and any open flags.</li></ol>
 <p>Underneath those steps sits one more line, in the rules: when starting fresh, say what context you have, and confirm you have no prior conversation history. I want to know who I am talking to.</p>
 <p>That rule has earned its place. A cold start does not feel cold. The agent is fluent, so it sounds like it remembers. Making it say &quot;here is what I was given, and nothing else&quot; turns a feeling into a fact.</p>
-<h2 id="the-interview">The interview</h2>
+<h2 id="the-interview" class="loc"><span class="loc-t">The interview</span><span class="loc-tc">01:02:11:00</span></h2>
 <p>The first draft on 29 April had structure but lacked profile data.</p>
 <p>On 2 May I had the agent run a structured interview: it asked questions, I answered, and it committed the output directly to the file. That session established the working profile the agent still references.</p>
 <p>Writing a briefing cold produces generic rules. Running an intake interview surfaces the constraints the model actually struggles with.</p>
-<h2 id="where-it-is-weaker-than-it-looks">Where it is weaker than it looks</h2>
+<h2 id="where-it-is-weaker-than-it-looks" class="loc"><span class="loc-t">Where it is weaker than it looks</span><span class="loc-tc">01:02:32:00</span></h2>
 <ul><li><strong>The file is 258 lines.</strong> A briefing that long is more like a second wiki page than a briefing. The agent reads all of it, every session, whether it needs it or not.</li><li><strong>The header lies.</strong> It says &quot;Last Updated: 2026-05-02&quot;. The same file contains an edit dated 4 July and another dated 23 September. I changed the contents and never touched the header.</li><li><strong>I live in two places.</strong> My profile is in the briefing and also in an entity page. When a fact changes, I have to change both, and I do not always.</li><li><strong>&quot;No prior history&quot; is a statement, not a guarantee.</strong> The agent can only report what it was handed. It cannot prove it is not carrying something from somewhere else.</li></ul>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:03:11:00</span></h2>
 <ol><li><strong>Run the interview on day zero.</strong> I waited until 2 May. Running the intake interview before filing the first source avoids four days of vague agent defaults.  </li><li><strong>Hard-cap the bootloader at 80 lines.</strong> 258 lines dilutes session context on every cold boot. Keep the briefing to routing and protocol; link out to entity files for deep context.  </li><li><strong>Kill duplicate profile pages.</strong> Maintain personal facts in one place. Storing identity in both the briefing and an entity page guaranteed drift.  </li><li><strong>Never trust manual date headers.</strong> If a timestamp is not appended automatically by a script or version log, it will rot. My header has been wrong since 4 July.</li></ol>
-<h2 id="try-it-yourself">Try it yourself</h2>
+<h2 id="try-it-yourself" class="loc"><span class="loc-t">Try it yourself</span><span class="loc-tc">01:03:45:00</span></h2>
 <p>Before your agent files a single note, paste this:</p>
 <pre><code class="language-text">Before we add any notes, interview me for ten minutes so you can write a briefing file.
 Ask one question at a time. Cover: what I want you to call me, what this vault is for,
@@ -119,9 +130,19 @@ Add a &quot;Session start&quot; section: read this file, read the last 5 entries
 skim wiki/index.md, then tell me in one paragraph what context you have and that you
 have no memory of earlier chats.</code></pre>
 <p>Notes are what the vault knows. The briefing is what the agent knows about who is asking. I wrote the rules before the notes, and the briefing before the rules.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

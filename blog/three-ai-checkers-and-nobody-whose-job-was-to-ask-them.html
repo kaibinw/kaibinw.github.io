@@ -76,31 +76,43 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V02</p>
     <h1>Three AI checkers, and nobody whose job was to ask them.</h1>
     <p class="lede">The bot that fixed my spam was the one I hired in a hurry.</p>
-    <p class="case-facts"><span><b>DATE</b> 23 OCT 2026</span><span><b>READ</b> 5 min</span><span><b>TAGS</b> agentic-engineering · ai-agents · pipeline</span></p>
+    <p class="post-slate"><span>POST<b>02</b></span><span>BIN<b>Checkers &amp; gates</b></span><span>DATE<b>23 OCT 2026</b></span><span>DUR<b>00:05:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#tl-dr"><i>01:00:38:00</i>TL;DR</a></li>
+      <li><a href="#the-role-came-before-its-rules"><i>01:01:04:00</i>The role came before its rules</a></li>
+      <li><a href="#what-the-release-manager-is"><i>01:02:20:00</i>What the Release Manager is</a></li>
+      <li><a href="#what-it-did"><i>01:03:36:00</i>What it did</a></li>
+      <li><a href="#the-second-flood-approvals"><i>01:04:28:00</i>The second flood: approvals</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:04:59:00</i>What I would do differently</a></li>
+      <li><a href="#receipts"><i>01:05:22:00</i>Receipts</a></li>
+      <li><a href="#try-it-yourself"><i>01:05:41:00</i>Try it yourself</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>Between 10:42 and 11:08 one morning, three kinds of bot wrote rows about the same pull requests.</p>
 <p>The Build Checker had been failing or blocking them since 10:42. At 11:07, two minutes after I created a Release Manager, its first status pass posted a row for each open PR in the same minute. At 11:08 the Compliance Gate halted four of them at once.</p>
 <p>All three were answering one question: is this PR ready? Until that morning, none of them owned it.</p>
 <p>That was my mistake. I had checkers. I did not have anyone whose job was to ask them.</p>
 <p>I only talk to one bot, the Chief of Staff. It delegates and never does the work itself, so the gap could not be filled from the top.</p>
-<h2 id="tl-dr">TL;DR</h2>
+<h2 id="tl-dr" class="loc"><span class="loc-t">TL;DR</span><span class="loc-tc">01:00:38:00</span></h2>
 <ul><li>A checker answers a question. A <strong>Release Manager</strong> asks it, once per commit, and keeps score in one place.</li><li>Without that role, every bot asks the same question independently and every answer lands on you.</li><li>The Release Manager <strong>dispatches, holds, and keeps score</strong>. It never judges the code and never merges.</li><li>It reports up a single chain: Release Manager, Bot Designer, Chief of Staff, me. Only I merge.</li><li>The hold is enforced. I can still override it, and the override leaves a record.</li></ul>
-<h2 id="the-role-came-before-its-rules">The role came before its rules</h2>
+<h2 id="the-role-came-before-its-rules" class="loc"><span class="loc-t">The role came before its rules</span><span class="loc-tc">01:01:04:00</span></h2>
 <p>Here is the morning, from the boards and the bots' logs.</p>
 <table class="fact-table"><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody><tr><td>10:41 to 10:42</td><td>I merge eight app PRs in one batch, one with a halt still open</td></tr><tr><td>10:42</td><td>The Build Checker's first rows land on the board, and the app's production build starts failing</td></tr><tr><td>11:05</td><td>I create the Release Manager bot</td></tr><tr><td>11:07</td><td>Its first status pass posts rows on the open PRs in one minute. Every one is blocked</td></tr><tr><td>11:08</td><td>The Compliance Gate halts four PRs at once</td></tr><tr><td>11:18</td><td>The four are closed and replaced by one consolidated PR</td></tr><tr><td>11:26</td><td>The org chart is set: the Release Manager goes under the Bot Designer, over the three checkers</td></tr><tr><td>11:35</td><td>The Build Checker's own watch routines are paused</td></tr><tr><td>12:12 to 12:14</td><td>The Builder takes over deploy monitoring, and the three checkers go PR-only</td></tr><tr><td>12:15</td><td>Dispatch rows start naming all three checkers on each PR</td></tr></tbody></table>
 <p>The job existed before it had an owner, and the owner existed before it had a lane. I created the Release Manager in a hurry, mid-morning, and its first pass ran before anyone had written down what it could and could not do.</p>
 <p>At 11:26 the role went on the org chart. At 12:12 deploy watching moved to the Builder, and by 12:14 the checkers were PR-only, which ended the overlap.</p>
 <p>Without an owner, the job gets done by whoever happens to be looking. Three bots looked. Each wrote its own row, at its own commit, in its own words.</p>
-<h2 id="what-the-release-manager-is">What the Release Manager is</h2>
+<h2 id="what-the-release-manager-is" class="loc"><span class="loc-t">What the Release Manager is</span><span class="loc-tc">01:02:20:00</span></h2>
 <p>One row in the chart, with one job:</p>
 <table class="fact-table"><thead><tr><th>Attribute</th><th>Specification</th></tr></thead><tbody><tr><td><strong>Reports to</strong></td><td>Bot Designer</td></tr><tr><td><strong>Reads</strong></td><td>PR diffs, Builder review requests, latest checker rows</td></tr><tr><td><strong>Writes</strong></td><td>1 dispatch row, 1 PR status row, 1 summary per commit</td></tr><tr><td><strong>Verbs</strong></td><td><strong>dispatch</strong>, <strong>hold</strong>, <strong>keep score</strong></td></tr><tr><td><strong>Never</strong></td><td>Judge code, merge, clear PR while checks are missing, edit a checker's row</td></tr></tbody></table>
 <p>The rules it runs on are short:</p>
@@ -114,24 +126,24 @@ One summary per PR per commit, and only when the state changes.</code></pre>
 <p>That last rule is the one that stops the spam. The three checkers report up to the Release Manager. I get one summary per PR per commit, not three.</p>
 <p>Only three bots check: the Code Auditor, the Compliance Gate, and the Build Checker. The Release Manager is not a fourth. It sends each PR and each review request from the Builder to all three and keeps score. When all three pass, it reports up: Release Manager, then Bot Designer, then Chief of Staff, then me. Only I merge.</p>
 <p>The Builder does every fix and opens every PR. The other bots only check, log, and comment.</p>
-<h2 id="what-it-did">What it did</h2>
+<h2 id="what-it-did" class="loc"><span class="loc-t">What it did</span><span class="loc-tc">01:03:36:00</span></h2>
 <p>From 12:15 its dispatch rows named the checkers it had sent. That afternoon it dispatched and reported on every new site PR.</p>
 <p>For each PR it did the same three things:</p>
 <ol><li>Dispatched the checkers (the Compliance Gate and the Code Auditor on the portfolio site, and the Build Checker as well on the app).</li><li>Set the PR's status to &quot;blocked (checks pending)&quot;.</li><li>Wrote a summary when results arrived at the head commit.</li></ol>
 <p>It did not make the checkers faster, and it did not make them right. It made the question get asked once.</p>
 <p>The deploy overlap ended with one handover: the Builder took over deploy monitoring, and the three checkers went PR-only.</p>
 <p>The checkers catch different things. One set of retaken screenshots passed the Compliance Gate's privacy check, with a visible dev badge noted as non-blocking. The Code Auditor's review flagged the dev badge, totals that did not match between screens, and PNGs that should have been WebP. A privacy check and a quality check are not the same check.</p>
-<h2 id="the-second-flood-approvals">The second flood: approvals</h2>
+<h2 id="the-second-flood-approvals" class="loc"><span class="loc-t">The second flood: approvals</span><span class="loc-tc">01:04:28:00</span></h2>
 <p>Spam on an agent team is a two-way street. While checkers were flooding the board with status rows, the agents were flooding me with approval prompts for routine handoffs.</p>
 <p>At 11:27 I cut the noise by introducing downward delegation: an instruction from a bot's manager counts as my approval.</p>
 <p>The hard boundary stays mine: anything public-facing, merges to main, and financial transactions must still be approved by me directly.</p>
 <p>Some bots originally balked and asked to hear from me directly, so I gave the standing order once. After that, the chain of command held: instructions travel down, consolidated reports travel up.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:04:59:00</span></h2>
 <ol><li><strong>Name the owner of &quot;is this PR ready?&quot; before the second checker exists.</strong></li><li><strong>Make checkers report to the Release Manager,</strong> not to the human.</li><li><strong>Keep one chain of command.</strong> A report goes up it, an instruction comes down it.</li><li><strong>Enforce the hold</strong> in the place where merges happen, and make overriding it a deliberate act.</li><li><strong>One summary per PR per commit.</strong> If the state did not change, say nothing.</li></ol>
-<h2 id="receipts">Receipts</h2>
+<h2 id="receipts" class="loc"><span class="loc-t">Receipts</span><span class="loc-tc">01:05:22:00</span></h2>
 <p>Counts as of 2 pm Brisbane time, from my own boards and the bots' logs.</p>
 <table class="fact-table"><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody><tr><td>First checker rows on the morning's PRs</td><td>10:42</td></tr><tr><td>Release Manager created</td><td>11:05</td></tr><tr><td>Its first status pass</td><td>11:07 (every open PR blocked)</td></tr><tr><td>Release Manager placed on the org chart</td><td>11:26</td></tr><tr><td>New site PRs it dispatched and reported on that afternoon</td><td>all 4</td></tr><tr><td>PRs merged at 1:22 pm</td><td>3</td></tr></tbody></table>
-<h2 id="try-it-yourself">Try it yourself</h2>
+<h2 id="try-it-yourself" class="loc"><span class="loc-t">Try it yourself</span><span class="loc-tc">01:05:41:00</span></h2>
 <p>Before you add a second checker, paste this into your workspace:</p>
 <pre><code>Create one role called Release Manager, reporting to a Bot Designer.
 It reads each PR, the builder's review requests, and the head commit.
@@ -144,9 +156,19 @@ Reports go up one chain: Release Manager -&gt; Bot Designer -&gt; Chief of Staff
 Only the Chief of Staff talks to me.
 Then turn on required checks on the branch so the hold is enforced.</code></pre>
 <p>Checkers answer questions. The Release Manager asks them. Only I press the button, and the button leaves a record.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

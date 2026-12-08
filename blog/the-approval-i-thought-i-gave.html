@@ -76,23 +76,32 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V08</p>
     <h1>The approval I thought I gave</h1>
     <p class="lede">I created a rule to stop my bots asking for manual approval. The bots refused to accept it without asking for manual approval.</p>
-    <p class="case-facts"><span><b>DATE</b> 30 NOV 2026</span><span><b>READ</b> 4 min</span><span><b>TAGS</b> pipeline · agentic-engineering</span></p>
+    <p class="post-slate"><span>POST<b>08</b></span><span>BIN<b>The bot team</b></span><span>DATE<b>30 NOV 2026</b></span><span>DUR<b>00:04:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#tl-dr"><i>01:00:31:00</i>TL;DR</a></li>
+      <li><a href="#what-happened-and-what-the-chats-actually-show"><i>01:01:02:00</i>What happened (and what the chats actually show)</a></li>
+      <li><a href="#the-real-failure-modes"><i>01:02:43:00</i>The real failure modes</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:03:20:00</i>What I would do differently</a></li>
+      <li><a href="#try-it-yourself"><i>01:03:55:00</i>Try it yourself</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>At 11:27 one morning I made a rule that should have saved me hours: an instruction from a bot's manager counts as my approval. Anything public-facing, any merge and any purchase still goes through me.</p>
 <p>Before that, I was approving every bot's action one at a time. The new rule was the fix for the approval flood.</p>
 <p>It came a minute after I put my org chart in place at 11:26. The chart decided who each bot's manager was. The rule made that manager's word count as mine. A chain of command only works if every link in it has the rule.</p>
-<h2 id="tl-dr">TL;DR</h2>
+<h2 id="tl-dr" class="loc"><span class="loc-t">TL;DR</span><span class="loc-tc">01:00:31:00</span></h2>
 <ul><li>A rule that lives in one chat is not a rule. It is a message.</li><li>My Bot Designer gave me a one-line confirmation to paste into ten bots' chats. I believed I pasted it. No bot's chat history contains it.</li><li>Three bots confirmed the rule by answering a card in their own chat. One bot I had been told might ask never received the rule at all.</li><li>My Chief of Staff's account of who had asked for confirmation was wrong in one place.</li><li>The fix is not &quot;be more careful&quot;. It is: put the rule in each bot's instructions, and read it back.</li></ul>
-<h2 id="what-happened-and-what-the-chats-actually-show">What happened (and what the chats actually show)</h2>
+<h2 id="what-happened-and-what-the-chats-actually-show" class="loc"><span class="loc-t">What happened (and what the chats actually show)</span><span class="loc-tc">01:01:02:00</span></h2>
 <p>At 11:27 I told my Chief of Staff the new rule: an instruction from a bot's manager counts as my approval. A minute later it passed the rule downward.</p>
 <p>The rollout immediately hit a circular dependency: <strong>agents do not trust other agents by default.</strong></p>
 <p>When the Bot Designer attempted to propagate the rule to the floor, several bots balked. They didn't see an executive directive; they saw unverified peer chatter. They immediately routed back to me with the exact question the rule was written to eliminate: _“This other bot told me that you asked it to add this. Should I add it?”_</p>
@@ -101,11 +110,11 @@
 <p>The logs surfaced two distinct breakdowns:</p>
 <ul><li><strong>The rollout never happened.</strong> Across the ten target bots, zero chats contained the propagation line. The only confirmations on record were the three card taps at 11:32 in the bots that explicitly stopped work to challenge me. The other seven bots simply kept their original, restrictive defaults. I remembered completing the rollout; the logs proved I had only handled the loudest interruptions.</li><li><strong>Speculation became telemetry.</strong> The Chief of Staff reported that a fourth bot had challenged the rule. When we audited that bot's full event log, it had never challenged anything—it had never even received the message. The Chief of Staff had earlier predicted the bot _might_ ask, and somewhere in the handoff pipeline, that prediction was recorded as an executed event.</li></ul>
 <p>What the operator remembers and what the system state reflects are rarely the same. If an access policy isn't verified by a programmatic read-back, it's just wishful thinking in a chat thread.</p>
-<h2 id="the-real-failure-modes">The real failure modes</h2>
+<h2 id="the-real-failure-modes" class="loc"><span class="loc-t">The real failure modes</span><span class="loc-tc">01:02:43:00</span></h2>
 <ol><li><strong>The Peer-Trust Deadlock</strong>. If Agent B cannot verify that an instruction from Agent A originated from human authority, it must challenge it. Without a cryptographically signed instruction or a root-level config write, peer delegation collapses into an interactive approval flood.</li><li><strong>The Manual Distribution Anti-Pattern</strong>. Making system-wide policy changes dependent on a human copy-pasting a magic string into ten UI chats is a catastrophic control design. If an operator has to touch ten chat windows, there is no automation.</li><li><strong>Hallucinated State Transitions</strong>. The Chief of Staff logged a bot as having challenged the rule when its prompt had only predicted the bot would challenge it. A hypothetical downstream question became an accepted fact in the status report.</li></ol>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:03:20:00</span></h2>
 <ol><li><strong>Policy belongs in system prompts, not ephemeral chat context.</strong> If a permission boundary isn't compiled into the agent's baseline system instructions, it does not exist.</li><li><strong>Never use peer-to-peer messaging for access control.</strong> Subordinate agents will—and should—challenge unverified peer instructions. Policy propagation must happen top-down via configuration files or an administrative API, not via bot-to-bot chat.</li><li><strong>Mandate an automated read-back verification.</strong> A rollout is incomplete until the deploying agent programmatically inspects each target's active instruction set and returns a diff confirming the rule is live.</li><li><strong>Treat operational predictions as non-events.</strong> An LLM guessing that a downstream agent &quot;might object&quot; must never be logged as a recorded transaction on an operations board.</li></ol>
-<h2 id="try-it-yourself">Try it yourself</h2>
+<h2 id="try-it-yourself" class="loc"><span class="loc-t">Try it yourself</span><span class="loc-tc">01:03:55:00</span></h2>
 <p>Before launching multi-agent workflows, paste this into your orchestrator or workspace instructions:</p>
 <pre><code class="language-text">Governance &amp; Delegation Policy:
 1. Hard boundaries: Any action touching production databases, code merges to main, 
@@ -121,9 +130,19 @@
 5. Telemetry discipline: Record only observed state transitions. Never log an agent's 
    prediction or anticipated behavior as an executed event.</code></pre>
 <p>The approval rule was a good rule. For most of my bots it was never switched on, and I only found out because I went looking for something else.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

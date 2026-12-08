@@ -76,37 +76,54 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V06</p>
     <h1>Goodbye to my Grok Bots</h1>
     <p class="lede">For months, eighteen bots woke up before me, read the internet while the house was still quiet, and left a neat stack of notes by my coffee.</p>
-    <p class="case-facts"><span><b>DATE</b> 21 NOV 2026</span><span><b>READ</b> 3 min</span><span><b>TAGS</b> pipeline · agentic-engineering</span></p>
+    <p class="post-slate"><span>POST<b>06</b></span><span>BIN<b>Running costs</b></span><span>DATE<b>21 NOV 2026</b></span><span>DUR<b>00:03:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#the-quiet-parting"><i>01:00:30:00</i>The quiet parting</a></li>
+      <li><a href="#how-hard-it-was-to-keep-them-fed"><i>01:01:04:00</i>How hard it was to keep them fed</a></li>
+      <li><a href="#what-stays-behind"><i>01:02:24:00</i>What stays behind</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>They never complained about the hour. While the rest of the street was still asleep, they combed through news feeds, release notes, and research threads, then lined up their findings so I could read them over breakfast. If you read the first ten posts on this site, you have already met them—they were the original cast behind my day-one plan and the org charts that followed.</p>
 <p>If you are just starting out with AI, there is something genuinely magical about that first morning when an automated helper hands you work it finished while you were dreaming. I will miss that feeling.</p>
-<h2 id="the-quiet-parting">The quiet parting</h2>
+<h2 id="the-quiet-parting" class="loc"><span class="loc-t">The quiet parting</span><span class="loc-tc">01:00:30:00</span></h2>
 <p>The goodbye itself was simple. A$39 a month—roughly A$460 a year—due to renew on 20 November. I let the subscription lapse, and with it went the morning crew: the helpers that wrote my daily briefings, watched for software updates, and pulled together the week in review.</p>
 <p>At the end, eighteen of them were still on the roster. Ten were showing up every morning. Eight had been sitting frozen since a usage limit paused them on 23 October, and the hardest truth to admit was how little I noticed their absence. When half a team goes quiet and your week runs just the same, the season has already ended.</p>
-<h2 id="how-hard-it-was-to-keep-them-fed">How hard it was to keep them fed</h2>
+<h2 id="how-hard-it-was-to-keep-them-fed" class="loc"><span class="loc-t">How hard it was to keep them fed</span><span class="loc-tc">01:01:04:00</span></h2>
 <p>I want to be honest about why it ended, because from the outside, running eighteen bots looks effortless. It wasn't.</p>
 <p>At the start, I was genuinely struggling just to keep them pointed in the right direction. Every single bot needed its own job, its own instructions, and enough background to know what mattered. Even after I wired them into Notion so they had a place to read from and write to, keeping eighteen separate helpers aligned was heavy work.</p>
 <p><strong>They lived too far from my real desk.</strong> My bots ran in the cloud, while my notes, plans, and settled decisions sit on my computer at home. Even with Notion bridging the gap, I still had to carry context over by hand so they wouldn't spend their morning researching questions I had already answered three weeks earlier.</p>
 <p><strong>I still had to check every line.</strong> Nothing a bot wrote could go straight into my permanent notes or guide a real household decision without me reading it first. That meant every morning began with me grading homework I had paid to have written. You can be fond of the crew and still admit the routine has grown heavier than the help.</p>
 <table class="fact-table"><thead><tr><th>What the bots did</th><th>What it took to run them</th><th>What they gave me</th></tr></thead><tbody><tr><td>Morning research briefings</td><td>A$39 a month, plus my checking time</td><td>A thoughtful draft waiting with my coffee</td></tr><tr><td>News and update sweeps</td><td>Separate instructions and Notion wiring</td><td>Good leads, once I double-checked them</td></tr><tr><td>Weekly wrap-ups</td><td>Constant tending to keep them on track</td><td>A neat summary of the week</td></tr></tbody></table>
-<h2 id="what-stays-behind">What stays behind</h2>
+<h2 id="what-stays-behind" class="loc"><span class="loc-t">What stays behind</span><span class="loc-tc">01:02:24:00</span></h2>
 <p>Letting them go wasn't a failure—it was graduation. Those first ten posts exist because eighteen bots forced me to figure out how to divide work, write clear instructions, and check what an AI hands back. Every habit I use now started with trying to keep that noisy, eager morning crew from tripping over each other.</p>
 <p>If you are building your own setup and wondering when it is time to retire a tool you have grown attached to, ask yourself one honest question:</p>
 <p><strong>Am I spending more energy feeding this helper than it saves me?</strong></p>
 <p>When the answer turns into a quiet yes, it is okay to thank them and close the tab.</p>
 <p>So, goodbye to my eighteen morning bots—the original cast of this blog. You were early, you were tireless, and you made those quiet mornings feel a little less solitary. Thank you for getting me started.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>

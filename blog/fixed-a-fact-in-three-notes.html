@@ -76,49 +76,62 @@
 
 <main class="content" id="main">
 
-<div class="case-head" id="top">
+<div class="case-head post-head" id="top">
   <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
+    <p class="tc">TC 01:09:30:00 — BLOG · V09</p>
     <h1>I fixed a fact in three notes. Seven others kept the old one.</h1>
     <p class="lede">A link says a page exists. A copied fact says it is still true. My notes had both problems by day five.</p>
-    <p class="case-facts"><span><b>DATE</b> 8 DEC 2026</span><span><b>READ</b> 5 min</span><span><b>TAGS</b> pipeline · agentic-engineering</span></p>
+    <p class="post-slate"><span>POST<b>09</b></span><span>BIN<b>The notes vault</b></span><span>DATE<b>8 DEC 2026</b></span><span>DUR<b>00:05:00:00</b></span></p>
   </div>
 </div>
 
 <article class="case-body post-body">
-  <div class="wrap">
+  <div class="wrap post-grid">
+    <nav class="post-locs" aria-label="In this post"><ol>
+      <li><a href="#tl-dr"><i>01:00:23:00</i>TL;DR</a></li>
+      <li><a href="#day-four-the-first-lint"><i>01:01:00:00</i>Day four: the first lint</a></li>
+      <li><a href="#day-five-the-sweep"><i>01:01:42:00</i>Day five: the sweep</a></li>
+      <li><a href="#the-seven-pages"><i>01:02:15:00</i>The seven pages</a></li>
+      <li><a href="#the-move-that-broke-ninety-links"><i>01:03:04:00</i>The move that broke ninety links</a></li>
+      <li><a href="#where-it-is-weaker-than-it-looks"><i>01:03:44:00</i>Where it is weaker than it looks</a></li>
+      <li><a href="#what-i-would-do-differently"><i>01:04:05:00</i>What I would do differently</a></li>
+      <li><a href="#receipts"><i>01:04:25:00</i>Receipts</a></li>
+      <li><a href="#try-it-yourself"><i>01:04:59:00</i>Try it yourself</a></li>
+    </ol></nav>
+    <div class="post-text">
 <p>On 3 May 2026, five days after I started my vault, I asked my agent to read every link in it. The log calls it a link pass: 55 pages swept, 26 pages touched, no page created or deleted.</p>
 <p>Most of the 26 edits were small. One was the most important fix of the first week. On day one I had corrected a fact about my job on three pages. Seven other pages still carried the old version.</p>
-<h2 id="tl-dr">TL;DR</h2>
+<h2 id="tl-dr" class="loc"><span class="loc-t">TL;DR</span><span class="loc-tc">01:00:23:00</span></h2>
 <ul><li>A <strong>link</strong> is a promise that a page exists. A <strong>copied fact</strong> is a promise that it is still true. Both go stale.</li><li>State a fact once and <strong>link to it</strong>. Seven pages repeating one fact means seven places to fix.</li><li><strong>Link first, then create the stub.</strong> A link to a page that does not exist yet is a ghost, and ghosts pile up.</li><li><strong>A move is an edit to every page that links to it.</strong> I broke about 90 links in one folder move.</li><li>When a link breaks, <strong>repoint it. Do not de-link it.</strong> Removing the link removes the evidence.</li><li>A script finds links to pages that do not exist. It cannot find a page that says something false.</li></ul>
-<h2 id="day-four-the-first-lint">Day four: the first lint</h2>
+<h2 id="day-four-the-first-lint" class="loc"><span class="loc-t">Day four: the first lint</span><span class="loc-tc">01:01:00:00</span></h2>
 <p>On 2 May I ran the first lint my log records. It reported 8 broken links and 1 orphan page.</p>
 <p>Several of the broken links pointed at people, a tool and a company I had mentioned and never given a page. I created four short stubs for them, each marked as a stub or as developing. One broken link was my own mistake. I had typed the title of a dashboard view in double brackets, as if it were a page. It was a label, not a thing, so I removed the brackets.</p>
 <p>After the fixes the count was 0 broken links and 0 orphans. Three clippings I had saved were still waiting to be ingested. I deferred them.</p>
 <p>That was the easy day. Every link failed in a way the script could see.</p>
-<h2 id="day-five-the-sweep">Day five: the sweep</h2>
+<h2 id="day-five-the-sweep" class="loc"><span class="loc-t">Day five: the sweep</span><span class="loc-tc">01:01:42:00</span></h2>
 <p>The next day I asked for something the script cannot do. Read every page, follow every link, and tell me whether it makes sense.</p>
 <p>The agent touched 26 pages. Almost all the edits were links added where a page mentioned a thing that had its own page and did not link to it. It also did three smaller jobs:</p>
 <ul><li>It replaced one link that pointed somewhere wrong with the right one, because I said so.</li><li>It added missing &quot;related&quot; links so topic pages pointed at each other.</li><li>It flagged three ghost links, names with no page yet, as candidates for new pages.</li></ul>
 <p>Then it found the contradiction.</p>
-<h2 id="the-seven-pages">The seven pages</h2>
+<h2 id="the-seven-pages" class="loc"><span class="loc-t">The seven pages</span><span class="loc-tc">01:02:15:00</span></h2>
 <p>On 29 April, while filing a document about a tool, I noticed the vault had one fact about my job wrong. The log records a correction to that fact across three pages: my profile page and the pages for the two companies involved. I fixed what I was looking at and moved on.</p>
 <p>Five days later the sweep found seven more pages that still said the old thing: a career page, a study page, and five pages about companies I had been looking at.</p>
 <p>None of those pages was badly written. They had picked up the fact before I corrected it, and nothing told them it had changed. The agent fixed all seven in that pass. The log marks it as the most important fix of the day.</p>
 <p>Notice what a script would have done with this. Nothing. Every one of those pages linked to real pages and had good frontmatter. The links were fine. The facts were wrong.</p>
-<h2 id="the-move-that-broke-ninety-links">The move that broke ninety links</h2>
+<h2 id="the-move-that-broke-ninety-links" class="loc"><span class="loc-t">The move that broke ninety links</span><span class="loc-tc">01:03:04:00</span></h2>
 <p>On 13 August I asked for a vault-wide clean-up of broken links. The check flagged 134. After discounting the script's known false positives, the real count was 117.</p>
 <p>The cause was not typos. Earlier I had moved a whole project folder into an archive. The pages moved cleanly. The links pointing at them did not. About 90 inbound links, spread across more than a dozen pages, still pointed at the old location.</p>
 <p>I had a choice. I could remove the links, or point them at the new location. I chose to repoint, and I confirmed it first. Removing a link throws away the fact that two pages once belonged together.</p>
 <p>Moving a page is not a filing action. It is an edit to every page that links to it.</p>
-<h2 id="where-it-is-weaker-than-it-looks">Where it is weaker than it looks</h2>
+<h2 id="where-it-is-weaker-than-it-looks" class="loc"><span class="loc-t">Where it is weaker than it looks</span><span class="loc-tc">01:03:44:00</span></h2>
 <ul><li><strong>I fixed the seven by hand.</strong> Nothing stops the next corrected fact from spreading the same way.</li><li><strong>Ghost links are still here.</strong> On 23 October the pages I actively maintain still hold 5 unresolved links, pointing at 3 names with no page.</li><li><strong>The sweep was a one-day read.</strong> It found what it found. I have not asked for another full read since.</li></ul>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<h2 id="what-i-would-do-differently" class="loc"><span class="loc-t">What I would do differently</span><span class="loc-tc">01:04:05:00</span></h2>
 <ol><li><strong>State each fact once</strong> and link to it from everywhere else.</li><li><strong>Create the stub when you write the link</strong>, in the same edit.</li><li><strong>Run the link check right after any move</strong>, not weeks later.</li><li><strong>Repoint before you remove.</strong> Ask the owner of the page first.</li><li><strong>Read the pages at least once.</strong> A script can only tell you that a link works.</li></ol>
-<h2 id="receipts">Receipts</h2>
+<h2 id="receipts" class="loc"><span class="loc-t">Receipts</span><span class="loc-tc">01:04:25:00</span></h2>
 <p>Counts from my own log and from a check on 23 October 2026.</p>
 <table class="fact-table"><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody><tr><td>First lint, 2 May</td><td>8 broken links, 1 orphan, then 0 and 0</td></tr><tr><td>Stubs created that day</td><td>4</td></tr><tr><td>Link sweep, 3 May: pages swept</td><td>55</td></tr><tr><td>Pages touched</td><td>26</td></tr><tr><td>Pages created or deleted</td><td>0</td></tr><tr><td>Pages I corrected on 29 April</td><td>3</td></tr><tr><td>Pages still carrying the stale fact on 3 May</td><td>7</td></tr><tr><td>Ghost links flagged that day</td><td>3</td></tr><tr><td>Vault-wide check, 13 August: flagged</td><td>134</td></tr><tr><td>Real broken links that day</td><td>117</td></tr><tr><td>Inbound links broken by one folder move</td><td>about 90, across more than a dozen pages</td></tr><tr><td>Unresolved links in my maintained pages, 23 October</td><td>5 links, 3 names</td></tr></tbody></table>
-<h2 id="try-it-yourself">Try it yourself</h2>
+<h2 id="try-it-yourself" class="loc"><span class="loc-t">Try it yourself</span><span class="loc-tc">01:04:59:00</span></h2>
 <p>After your first two weeks of notes, paste this:</p>
 <pre><code class="language-txt">Read every page in the wiki and follow every link. Do not edit anything yet.
 Report four lists:
@@ -128,9 +141,19 @@ Report four lists:
 4. Pages that should be linked from the index and are not.
 For each fact that appears more than once, propose which page should own it and which pages should link to it instead.</code></pre>
 <p>A link checks out when the page exists. A fact checks out when you have read it. I needed both.</p>
+    </div>
   </div>
 </article>
-
+<script>
+(() => {
+  const ls = [...document.querySelectorAll('.post-locs li')], hs = [...document.querySelectorAll('.post-text h2.loc')];
+  if (!ls.length) return;
+  let t;
+  const mark = () => { let on = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); ls.forEach((l, i) => l.classList.toggle('is-on', i === on)); };
+  document.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true, capture: true });
+  mark(); addEventListener('load', mark); addEventListener('hashchange', () => setTimeout(mark, 50));
+})();
+</script>
 <div class="case-next" id="next">
   <div class="wrap">
     <p class="tc">OLDER POST</p>
