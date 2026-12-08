@@ -121,29 +121,72 @@
     }
   }
 
-  /* About hobbies: tapping a timeline marker opens its note, like a
-     marker comment on an NLE timeline. One open at a time; Esc closes. */
+  /* About: hovering a locator marker previews its note in the EDL line
+     above the ruler; clicking pins it. Home Assistant is pinned in the HTML. */
   var hobbyTrack = document.querySelector(".hobby-track");
-  if (hobbyTrack) {
-    var hobbyButtons = hobbyTrack.querySelectorAll(".hobby-marker");
-    var closeAll = function () {
-      hobbyTrack.querySelectorAll(".hobby-note").forEach(function (n) { n.hidden = true; });
-      hobbyButtons.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  var hobbyNote = document.querySelector("[data-hobby-note]");
+  if (hobbyTrack && hobbyNote) {
+    var markers = [].slice.call(hobbyTrack.querySelectorAll(".hobby-marker"));
+    var pinned = markers.filter(function (m) { return m.getAttribute("aria-pressed") === "true"; })[0] || markers[0];
+    var showNote = function (m) {
+      hobbyNote.querySelector(".hn-name").textContent = m.textContent.trim();
+      hobbyNote.querySelector(".hn-text").textContent = m.getAttribute("data-note");
     };
-    hobbyButtons.forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var note = btn.parentElement.querySelector(".hobby-note");
-        if (!note) return;
-        var wasOpen = !note.hidden;
-        closeAll();
-        note.hidden = wasOpen;
-        btn.setAttribute("aria-expanded", String(!wasOpen));
+    markers.forEach(function (m) {
+      m.addEventListener("mouseenter", function () { showNote(m); });
+      m.addEventListener("focus", function () { showNote(m); });
+      m.addEventListener("blur", function () { showNote(pinned); });
+      m.addEventListener("click", function () {
+        pinned = m;
+        markers.forEach(function (x) { x.setAttribute("aria-pressed", String(x === m)); });
+        showNote(m);
       });
     });
-    document.addEventListener("click", closeAll);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeAll();
+    hobbyTrack.addEventListener("mouseleave", function () { showNote(pinned); });
+  }
+
+  /* Hero takes: a random headline on load; the TAKE counter in the TC line cycles. */
+  var takeH = document.querySelector("[data-takes]");
+  var takeBtn = document.querySelector("[data-take]");
+  if (takeH && takeBtn) {
+    var TAKES = [
+      "Senior VFX Editor across 30+ productions. <em>I also build the pipeline tools the cut runs on.</em>",
+      "30+ feature and series credits in VFX editorial. <em>I ship the software that cuts turnover friction.</em>",
+      "From studio turnovers to custom Resolve tools: <em>I edit the cut and engineer the workflow.</em>",
+      "Senior VFX Editor and pipeline builder. <em>30+ productions shipped; now automating the grunt work around the cut.</em>",
+      "I cut VFX for 30+ productions. <em>Then I write the code so the next turnover takes minutes, not a morning.</em>",
+      "Timelines, turnovers and Python. <em>A Senior VFX Editor who ships the tools around the cut.</em>",
+      "Avid, Resolve and a terminal, open side by side. <em>30+ productions in VFX editorial, and the tooling to match.</em>",
+      "The edit is the job. <em>The pipeline around it is the side project that kept growing.</em>"
+    ];
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var ti = Math.floor(Math.random() * TAKES.length);
+    var showTake = function (animate) {
+      takeH.innerHTML = TAKES[ti];
+      takeBtn.querySelector("[data-take-n]").textContent = pad(ti + 1);
+      takeBtn.querySelector("[data-take-t]").textContent = pad(TAKES.length);
+      if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { takeH.classList.remove("take-fade"); void takeH.offsetWidth; takeH.classList.add("take-fade"); }
+    };
+    takeBtn.hidden = false;
+    takeBtn.addEventListener("click", function () { ti = (ti + 1) % TAKES.length; showTake(true); });
+    showTake(false);
+  }
+
+  /* Method steps: one open at a time; hover opens on fine pointers, tap elsewhere. */
+  var stepsEl = document.querySelector("[data-steps]");
+  if (stepsEl) {
+    var steps = [].slice.call(stepsEl.querySelectorAll(".method-step"));
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var openStep = function (s) {
+      steps.forEach(function (x) {
+        var on = x === s;
+        x.classList.toggle("is-open", on);
+        x.querySelector("button").setAttribute("aria-expanded", String(on));
+      });
+    };
+    steps.forEach(function (s) {
+      s.querySelector("button").addEventListener("click", function () { openStep(s); });
+      s.addEventListener("mouseenter", function () { if (finePointer.matches) openStep(s); });
     });
   }
 })();

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Kai-Bin Wong" href="/feed.xml">
 </head>
-<body>
+<body class="home">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -76,8 +76,8 @@
 
 <section class="hero" aria-label="Introduction">
   <div class="wrap">
-    <p class="tc">TC 01:00:00:00 — OPEN</p>
-    <h1>Senior VFX Editor, 30+ productions. <em>I also ship the software around the cut.</em></h1>
+    <p class="tc">TC 01:00:00:00 — OPEN <button type="button" class="take" data-take hidden aria-label="Show another take of the headline">· TAKE <b data-take-n>01</b> / <span data-take-t>08</span> <span aria-hidden="true">↻</span></button></p>
+    <h1 data-takes aria-live="polite">Senior VFX Editor across 30+ productions. <em>I also build the pipeline tools the cut runs on.</em></h1>
     <div class="hero-cta">
       <a class="btn" href="#contact">Hire a VFX editor who scripts</a>
       <a class="btn btn-ghost" href="#work">See the work</a>
@@ -128,106 +128,31 @@
   <div class="wrap">
     <p class="tc">TC 01:04:20:00 — SELECTED WORK</p>
     <h2 class="section-title" id="work-title">Best work.</h2>
-
-    <article class="work-item">
-      <div>
-        <h3><a href="case-studies/dailies-importer.html">Dailies Importer</a></h3>
-        <p class="work-kind">RESOLVE SCRIPTING · IN ACTIVE USE</p>
-      </div>
-      <div class="work-body">
-        <p>Sorts overnight renders into review timelines.</p>
-        <a class="work-link" href="case-studies/dailies-importer.html">Read the case study</a>
-      </div>
-    </article>
-
-    <article class="work-item">
-      <div>
-        <h3><a href="case-studies/ledger.html">Ledger</a></h3>
-        <p class="work-kind">FULL-STACK WEB APP · IN ACTIVE USE SINCE MAY 2026</p>
-      </div>
-      <div class="work-body">
-        <p>Live shared budgets, split per card and person.</p>
-        <a class="work-link" href="case-studies/ledger.html">Read the case study</a>
-      </div>
-    </article>
-
-    <article class="work-item">
-      <div>
-        <h3><a href="case-studies/dental-catalog.html">Dental Catalog</a></h3>
-        <p class="work-kind">LOCAL FILE CATALOG · V2</p>
-      </div>
-      <div class="work-body">
-        <p>Organises a local folder of dental imaging sets: tags, filters, and a wipe compare.</p>
-        <a class="work-link" href="case-studies/dental-catalog.html">Read the case study</a>
-      </div>
-    </article>
-
-    <article class="work-item">
-      <div>
-        <h3><a href="case-studies/rootnote.html">Rootnote</a></h3>
-        <p class="work-kind">PRIVATE CLINICAL REFERENCE · IN BUILD</p>
-      </div>
-      <div class="work-body">
-        <p>A clinician's private notes with search, capture and a block-editor vault. Sample data only.</p>
-        <a class="work-link" href="case-studies/rootnote.html">Read the case study</a>
-      </div>
-    </article>
-
-    <!-- parked for now: HQ
-    <article class="work-item">
-      <div>
-        <h3><a href="case-studies/hq.html">HQ</a></h3>
-        <p class="work-kind">LOCAL CONTROL PANEL · ZERO DEPENDENCIES</p>
-      </div>
-      <div class="work-body">
-        <p>Runs agent automations from one-click buttons.</p>
-        <a class="work-link" href="case-studies/hq.html">Read the case study</a>
-      </div>
-    </article>
-    -->
-
-    <article class="work-item">
-      <div>
-        <h3><a href="case-studies/second-brain.html">Second Brain</a></h3>
-        <p class="work-kind">KNOWLEDGE VAULT + AGENT CONTEXT · IN DAILY USE</p>
-      </div>
-      <div class="work-body">
-        <p>One wiki that onboards humans and agents alike.</p>
-        <a class="work-link" href="case-studies/second-brain.html">Read the case study</a>
-      </div>
-    </article>
-
-    <!-- parked for now: Household Dashboard
-    <article class="work-item minor">
-      <div>
-        <h3><a href="case-studies/dashboard.html">Household Dashboard</a></h3>
-        <p class="work-kind">PROCUREMENT HUB · PARKED</p>
-      </div>
-      <div class="work-body">
-        <p>Joins stock, wants, and spend into one buy-list.</p>
-      </div>
-    </article>
-    -->
-
-    <article class="work-item minor">
-      <div>
-        <h3>ICC production reports</h3>
-        <p class="work-kind">CHURCH OPS TOOLING · LIVE</p>
-      </div>
-      <div class="work-body">
-        <p>Printable service and volunteer reports.</p>
-      </div>
-    </article>
-
-    <article class="work-item minor">
-      <div>
-        <h3>Editorial pipeline tooling</h3>
-        <p class="work-kind">PLUGINS · METHODOLOGY</p>
-      </div>
-      <div class="work-body">
-        <p>Standalone review, delivery, and ingest panels, plus a bridge that opens a whole playlist in the review viewer.</p>
-      </div>
-    </article>
+    <div class="work-grid">
+      <a class="work-feat" href="case-studies/ledger.html">
+        <figure class="work-mon">
+          <div class="work-mon-bar"><span><b>SRC 01</b> · LEDGER — OVERVIEW</span><span>SAMPLE DATA</span></div>
+          <div class="work-cards" aria-hidden="true">
+            <div class="work-card c1"><p>EVERYDAY VISA</p><strong>$612.40</strong><span>this month</span></div>
+            <div class="work-card c2"><p>REWARDS AMEX</p><strong>$842.10</strong><span>this month</span></div>
+            <div class="work-card c3"><p>LEFT TO SPEND</p><strong>$219 / day</strong><span>until payday</span></div>
+          </div>
+          <figcaption class="sr-only">Recreation of the Ledger overview with representative sample amounts.</figcaption>
+        </figure>
+        <p class="work-eyebrow">01 · FULL-STACK WEB APP · IN DAILY USE SINCE MAY 2026</p>
+        <h3>Ledger</h3>
+        <p class="work-sum">Live shared budgets for one household, split per card and per person. Two users, real time, in daily use within a week.</p>
+      </a>
+      <ol class="work-stack">
+        <li class="work-row"><div><h3><a href="case-studies/dental-catalog.html">Dental Catalog</a></h3><p>Organises a local folder of dental imaging sets: tags, filters, and a wipe compare.</p><p class="work-foot">02 · SINGLE HTML FILE · V2</p></div><div class="work-thumb" data-src="SRC 02 · WIPE" aria-hidden="true"><span class="t-wipe"></span></div></li>
+        <li class="work-row"><div><h3><a href="case-studies/rootnote.html">Rootnote</a></h3><p>A clinician's private notes with search, capture and a block-editor vault. Sample data only.</p><p class="work-foot">03 · PRIVATE CLINICAL REFERENCE · IN BUILD</p></div><div class="work-thumb" data-src="SRC 03 · VAULT" aria-hidden="true"><span class="t-notes"><i></i><i></i><i></i><i></i><i></i></span></div></li>
+        <li class="work-row"><div><h3><a href="case-studies/dailies-importer.html">Dailies Importer</a></h3><p>Sorts overnight renders into review timelines, so the morning starts with a cut, not a scramble.</p><p class="work-foot">04 · RESOLVE SCRIPTING API + JSON CONFIGS · IN ACTIVE USE</p></div></li>
+        <li class="work-row"><div><h3><a href="case-studies/second-brain.html">Second Brain</a></h3><p>One wiki that onboards humans and agents alike, kept current by the agents that read it.</p><p class="work-foot">05 · KNOWLEDGE VAULT + AGENT CONTEXT · IN DAILY USE</p></div></li>
+        <li class="work-row minor"><div><h3>ICC production reports</h3><p>Printable service and volunteer reports.</p><p class="work-foot">CHURCH OPS TOOLING · LIVE</p></div></li>
+        <li class="work-row minor"><div><h3>Editorial pipeline tooling</h3><p>Standalone review, delivery, and ingest panels, plus a bridge that opens a whole playlist in the review viewer.</p><p class="work-foot">PLUGINS · METHODOLOGY</p></div></li>
+      </ol>
+    </div>
+    <!-- parked for now: HQ (case-studies/hq.html), Household Dashboard (case-studies/dashboard.html) -->
   </div>
 </section>
 
@@ -237,39 +162,20 @@
     <p class="tc">TC 01:09:30:00 — LATEST WRITING</p>
     <h2 class="section-title" id="writing-title">Notes from the cut.</h2>
 
-    <article class="work-item">
-      <div>
-        <h3><a href="blog/fixed-a-fact-in-three-notes.html">I fixed a fact in three notes. Seven others kept the old one.</a></h3>
-        <p class="work-kind">8 DEC 2026 · 5 MIN READ · PIPELINE · AGENTIC-ENGINEERING</p>
-      </div>
-      <div class="work-body">
-        <p>A link says a page exists. A copied fact says it is still true. My notes had both problems by day five.</p>
-        <a class="work-link" href="blog/fixed-a-fact-in-three-notes.html">Read the post</a>
-      </div>
-    </article>
-
-    <article class="work-item">
-      <div>
-        <h3><a href="blog/the-approval-i-thought-i-gave.html">The approval I thought I gave</a></h3>
-        <p class="work-kind">30 NOV 2026 · 4 MIN READ · PIPELINE · AGENTIC-ENGINEERING</p>
-      </div>
-      <div class="work-body">
-        <p>I created a rule to stop my bots asking for manual approval. The bots refused to accept it without asking for manual approval.</p>
-        <a class="work-link" href="blog/the-approval-i-thought-i-gave.html">Read the post</a>
-      </div>
-    </article>
-
-    <article class="work-item">
-      <div>
-        <h3><a href="blog/rules-on-day-one-audited-96-sessions.html">I wrote the rules on day one. Then I audited 96 sessions. Some held.</a></h3>
-        <p class="work-kind">24 NOV 2026 · 4 MIN READ · PIPELINE · AGENTIC-ENGINEERING · KNOWLEDGEMANAGEMENT · AIAGENTS · OBSIDIAN</p>
-      </div>
-      <div class="work-body">
-        <p>Some of my rules were followed, some were bent, and one was rubber-stamped every time. The transcripts told me which was which.</p>
-        <a class="work-link" href="blog/rules-on-day-one-audited-96-sessions.html">Read the post</a>
-      </div>
-    </article>
-
+    <ol class="edl">
+      <li class="edl-ev" data-topic="vault"><span class="edl-no">009</span>
+        <span class="edl-line" title="8 DEC 2026 · 5 min read">V  C  12:08:26:00 12:08:26:05</span>
+        <a class="edl-title" href="blog/fixed-a-fact-in-three-notes.html">I fixed a fact in three notes. Seven others kept the old one.</a>
+        <span class="edl-loc"><b>* LOC:</b> <i>A link says a page exists. A copied fact says it is still true. My notes had both problems by day five.</i></span></li>
+      <li class="edl-ev" data-topic="bots"><span class="edl-no">008</span>
+        <span class="edl-line" title="30 NOV 2026 · 4 min read">V  C  11:30:26:00 11:30:26:04</span>
+        <a class="edl-title" href="blog/the-approval-i-thought-i-gave.html">The approval I thought I gave</a>
+        <span class="edl-loc"><b>* LOC:</b> <i>I created a rule to stop my bots asking for manual approval. The bots refused to accept it without asking for manual approval.</i></span></li>
+      <li class="edl-ev" data-topic="bots"><span class="edl-no">007</span>
+        <span class="edl-line" title="24 NOV 2026 · 4 min read">V  C  11:24:26:00 11:24:26:04</span>
+        <a class="edl-title" href="blog/rules-on-day-one-audited-96-sessions.html">I wrote the rules on day one. Then I audited 96 sessions. Some held.</a>
+        <span class="edl-loc"><b>* LOC:</b> <i>Some of my rules were followed, some were bent, and one was rubber-stamped every time. The transcripts told me which was which.</i></span></li>
+    </ol>
     <p class="all-posts"><a class="work-link" href="blog/index.html">All posts</a></p>
   </div>
 </section>
@@ -278,14 +184,14 @@
 <section id="method" aria-labelledby="method-title">
   <div class="wrap">
     <p class="tc">TC 01:08:00:00 — THE METHOD</p>
-    <h2 class="section-title" id="method-title">Agentic engineering, measured.</h2>
-    <p>I steer while the model builds: I set the constraints, review every change, and decide what ships.</p>
-    <p>Over May and June 2026 I shipped or significantly evolved <strong>seven tools</strong> this way, about <strong>18,000 lines of application code</strong>, in daily use by real people. The case studies below show the ones I can share in full; studio work travels as method only.</p>
-    <ul>
-      <li><strong>Constraints before code.</strong> Every project starts with the non-negotiables.</li>
-      <li><strong>Real users as the bar.</strong> Features come from watching actual use.</li>
-      <li><strong>Docs ship day one.</strong></li>
-    </ul>
+    <h2 class="section-title" id="method-title">Build the system, not the tool.</h2>
+    <p class="method-lede">Tools and models change every few months. The workflow around them shouldn't have to.</p>
+    <p class="method-facts"><span>TOOLS SHIPPED<b>7</b></span><span>APP CODE<b>~18,000 lines</b></span><span>PERIOD<b>May–Jun 2026</b></span><span>REVIEW<b>every change</b></span></p>
+    <div class="method-steps" data-steps>
+      <div class="method-step is-open"><button type="button" aria-expanded="true" aria-controls="step-1"><span class="n">STEP 01</span><span class="h">Map the whole pipeline</span></button><div class="body" id="step-1"><div><p>Start from the turnover, not the tool: who hands what to whom, where it waits, and what breaks when someone is away. Constraints and non-negotiables are written down before any code.</p></div></div></div>
+      <div class="method-step"><button type="button" aria-expanded="false" aria-controls="step-2"><span class="n">STEP 02</span><span class="h">Make it outlast its tools</span></button><div class="body" id="step-2"><div><p>Plain files, documented conventions and swappable parts. When a model or an app is replaced, the workflow keeps moving and the docs still describe what happens.</p></div></div></div>
+      <div class="method-step"><button type="button" aria-expanded="false" aria-controls="step-3"><span class="n">STEP 03</span><span class="h">Remove the human bottleneck</span></button><div class="body" id="step-3"><div><p>Automate the waiting, not the judgement. Agents do the sorting, checking and paperwork; a person still reviews every change and decides what ships.</p></div></div></div>
+    </div>
   </div>
 </section>
 
@@ -323,8 +229,8 @@
       <li><span class="title">Not Without Hope</span><span class="yr">Prime Video</span></li>
       </ul>
     </details>
-    <details class="bin" open>
-      <summary>2024_dailies<span class="bin-count">9 ITEMS</span><span class="bin-lights" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <details class="bin">
+      <summary>2024_dailies<span class="bin-count">9 ITEMS</span><span class="bin-teaser">Deadpool &amp; Wolverine, The Acolyte: Season 1, Furiosa: A Mad Max Saga +6</span><span class="bin-lights" aria-hidden="true"><i></i><i></i><i></i></span></summary>
       <ul>
       <li><span class="title">Deadpool &amp; Wolverine</span><span class="yr">Disney</span></li>
       <li><span class="title">The Acolyte: Season 1</span><span class="yr">Disney+</span></li>
@@ -337,8 +243,8 @@
       <li><span class="title">Apples Never Fall</span><span class="yr">Binge</span></li>
       </ul>
     </details>
-    <details class="bin" open>
-      <summary>2022-23_dailies<span class="bin-count">7 ITEMS</span><span class="bin-lights" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <details class="bin">
+      <summary>2022-23_dailies<span class="bin-count">7 ITEMS</span><span class="bin-teaser">The Marvels, Ahsoka, Indiana Jones and the Dial of Destiny +4</span><span class="bin-lights" aria-hidden="true"><i></i><i></i><i></i></span></summary>
       <ul>
       <li><span class="title">The Marvels</span><span class="yr">Disney</span></li>
       <li><span class="title">Ahsoka</span><span class="yr">Disney+</span></li>
@@ -358,13 +264,14 @@
     <p class="tc">TC 01:15:00:00 — OFF THE CLOCK</p>
     <h2 class="section-title" id="about-title">About me.</h2>
     <!-- Portrait stub: swap in <figure class="shot"> with photo when Kai supplies one -->
-    <ul class="hobby-track" aria-label="Off the clock — timeline markers">
-      <li><button class="hobby-marker" type="button" aria-expanded="false"><span>LEGO</span></button><span class="hobby-note" hidden>Brick by brick: Razor Crest done, Chopper droid next, a Dune Ornithopter holds the shelf.</span></li>
-      <li><button class="hobby-marker" type="button" aria-expanded="false"><span>STAR WARS</span></button><span class="hobby-note" hidden>Project-panel respect for a galaxy far, far away — see also: the Lego bench.</span></li>
-      <li><button class="hobby-marker" type="button" aria-expanded="false"><span>LOTR</span></button><span class="hobby-note" hidden>Both trilogies, extended editions, obviously.</span></li>
-      <li><button class="hobby-marker" type="button" aria-expanded="false"><span>HOME ASSISTANT</span></button><span class="hobby-note" hidden>Wiring the house into Home Assistant, one stubborn device at a time.</span></li>
-      <li><button class="hobby-marker" type="button" aria-expanded="false"><span>3D PRINTING</span></button><span class="hobby-note" hidden>For when a part just needs to exist by tomorrow morning.</span></li>
-      <li><button class="hobby-marker" type="button" aria-expanded="false"><span>FILM PHOTO</span></button><span class="hobby-note" hidden>Frame-accurate at work; 36 exposures of patience on weekends.</span></li>
+    <p class="hobby-edl" data-hobby-note aria-live="polite"><span class="hn-name">HOME ASSISTANT</span><span class="hn-line" aria-hidden="true">V  C</span><span class="hn-text">Wiring the house into Home Assistant, one stubborn device at a time.</span></p>
+    <ul class="hobby-track" aria-label="Off the clock — locator markers">
+      <li><button type="button" class="hobby-marker" aria-pressed="false" data-note="Razor Crest done, Chopper droid next, a Dune Ornithopter holds the shelf."><i aria-hidden="true"></i>LEGO</button></li>
+      <li><button type="button" class="hobby-marker" aria-pressed="false" data-note="Project-panel respect for a galaxy far, far away — see also: the Lego bench."><i aria-hidden="true"></i>STAR WARS</button></li>
+      <li><button type="button" class="hobby-marker" aria-pressed="false" data-note="Both trilogies, extended editions, obviously."><i aria-hidden="true"></i>LOTR</button></li>
+      <li><button type="button" class="hobby-marker" aria-pressed="true" data-note="Wiring the house into Home Assistant, one stubborn device at a time."><i aria-hidden="true"></i>HOME ASSISTANT</button></li>
+      <li><button type="button" class="hobby-marker" aria-pressed="false" data-note="For when a part just needs to exist by tomorrow morning."><i aria-hidden="true"></i>3D PRINTING</button></li>
+      <li><button type="button" class="hobby-marker" aria-pressed="false" data-note="Frame-accurate at work; 36 exposures of patience on weekends."><i aria-hidden="true"></i>FILM PHOTO</button></li>
     </ul>
   </div>
 </section>
