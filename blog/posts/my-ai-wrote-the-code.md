@@ -1,5 +1,5 @@
 ---
-topic: gates
+topic: bots
 title: My AI wrote the code. Three other AIs tried to stop it shipping.
 date: 2026-10-22
 summary: I built the bots first and the org chart second. This is the log from the morning that went wrong, and the chart I put in place at 11:26.

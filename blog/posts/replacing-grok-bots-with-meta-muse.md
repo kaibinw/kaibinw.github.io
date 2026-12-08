@@ -1,5 +1,5 @@
 ---
-topic: costs
+topic: models
 summary: Within two weeks I burned through my token allowance twice. The model didn't fail—it followed my verification rules too well.
 date: 2026-12-11
 tags: [pipeline, agentic-engineering]

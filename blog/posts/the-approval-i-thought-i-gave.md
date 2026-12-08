@@ -1,5 +1,5 @@
 ---
-topic: bots
+topic: gates
 title: The approval I thought I gave
 date: 2026-11-30
 summary: I created a rule to stop my bots asking for manual approval. The bots refused to accept it without asking for manual approval.

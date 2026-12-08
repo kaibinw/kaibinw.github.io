@@ -1,5 +1,5 @@
 ---
-topic: bots
+topic: gates
 title: I wrote the rules on day one. Then I audited 96 sessions. Some held.
 date: 2026-11-24
 summary: Some of my rules were followed, some were bent, and one was rubber-stamped every time. The transcripts told me which was which.
