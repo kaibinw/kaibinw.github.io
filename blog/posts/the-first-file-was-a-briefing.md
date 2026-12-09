@@ -5,6 +5,7 @@ date: 2026-11-16
 summary: My notes agent starts every session from zero. On day one I wrote down who it was talking to.
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/the-first-file-was-a-briefing.jpg
 ---
 # The first file I wrote for my vault wasn't a note. It was a briefing.
 
