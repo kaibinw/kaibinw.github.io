@@ -5,6 +5,7 @@ date: 2026-11-30
 summary: I created a rule to stop my bots asking for manual approval. The bots refused to accept it without asking for manual approval.
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/the-approval-i-thought-i-gave.jpg
 ---
 # The approval I thought I gave
 

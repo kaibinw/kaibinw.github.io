@@ -4,6 +4,7 @@ title: The bots don't talk to each other. They write it down.
 date: 2026-11-02
 summary: How my coding agent and three checker bots hand work back and forth through a shared log, and where that log is weaker than it looks.
 tags: [pipeline, agentic-engineering]
+image: /assets/og/blog/bots-write-it-down.jpg
 ---
 
 My coding agent and my checker bots don't share a chat. They don't call each other. Nearly everything they say to each other goes through a shared notes workspace: one table for requests between the checkers and the Builder, one table for events, and a status row per pull request. I read the same tables. So does the bot that keeps score.
