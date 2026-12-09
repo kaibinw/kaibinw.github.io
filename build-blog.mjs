@@ -340,7 +340,7 @@ const TOPICS = {
   vault: 'Notes vault',
   home: 'Smart home',
   shipping: 'Shipping with AI',
-  models: 'Models & setup',
+  models: 'Tools & models',
 };
 const topicOf = (p) => (TOPICS[p.topic] ? p.topic : 'none');
 const topicName = (p) => TOPICS[p.topic] || 'Notes';
@@ -357,12 +357,25 @@ const locScript = `<script>
 })();
 </script>`;
 
+// related posts under each post: up to RELATED, same topic first, then the newest others.
+// `posts` already holds only published posts (drafts and future dates are filtered out above).
+const RELATED = 3;
+const relatedFor = (p) => {
+  const same = (q) => topicOf(p) !== 'none' && topicOf(q) === topicOf(p);
+  const others = posts.filter((q) => q !== p);
+  return [...others.filter(same), ...others.filter((q) => !same(q))].slice(0, RELATED);
+};
+
 const kindLine = (p) => [fmtDate(p.date), `${p.minutes} MIN READ`, ...p.tags.map((t) => t.toUpperCase())].join(' · ');
 
 posts.forEach((p, idx) => {
-  const older = posts[idx + 1];
-  const next = older
-    ? `<p class="tc">OLDER POST</p>\n    <a href="${older.slug}.html">${esc(older.title)} →</a>`
+  const rel = relatedFor(p);
+  const next = rel.length
+    ? `<p class="tc">RELATED POSTS</p>
+    <ol class="edl related">
+${rel.map((q, i) => `      <li class="edl-ev"><span class="edl-no">${String(i + 1).padStart(3, '0')}</span><a class="edl-title" href="${q.slug}.html">${esc(q.title)}</a><span class="edl-line"><span class="rel-when">${fmtDate(q.date)} · ${q.minutes} MIN READ</span><span class="rel-cat">${esc(topicName(q).toUpperCase())}</span></span></li>`).join('\n')}
+    </ol>
+    <a class="rel-all" href="index.html">All posts →</a>`
     : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
   // each H2 becomes a locator: timecode = reading position (200 wpm) where the section starts
   const locs = [];

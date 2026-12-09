@@ -1,7 +1,7 @@
 ---
 topic: bots
 summary: "I talk to one bot. I checked its account against the record, and the checkers I used both work for it."
-date: 2027-01-18
+date: 2027-01-25
 tags: [pipeline, agentic-engineering]
 draft: false
 ---

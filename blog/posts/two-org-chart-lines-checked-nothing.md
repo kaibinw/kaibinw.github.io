@@ -1,7 +1,7 @@
 ---
 topic: bots
 summary: "Most agent org charts copy a company. Mine did too. Here is what each line checks, and the two that checked nothing."
-date: 2027-01-11
+date: 2027-01-18
 tags: [pipeline, agentic-engineering]
 draft: false
 ---
