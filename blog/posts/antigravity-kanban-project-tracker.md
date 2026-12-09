@@ -1,6 +1,6 @@
 ---
 topic: models
-summary: "Antigravity built me a working kanban app in seconds. Two hours later it was the board I wanted. Making it the board I actually use took a brief, my own references, and a vault that already knew my to-do list."
+summary: "Antigravity built me a working kanban app in seconds. Making it the board I actually use took two hours, a brief, my own references, and a vault that already knew my to-do list."
 date: 2026-12-15
 tags: [agentic-engineering]
 draft: false
@@ -8,7 +8,7 @@ draft: false
 
 # I used Antigravity to build a kanban project tracker
 
-_Antigravity built me a working kanban app in seconds. Two hours later it was the board I wanted. Making it the board I actually use took a brief, my own references, and a vault that already knew my to-do list._
+_Antigravity built me a working kanban app in seconds. Making it the board I actually use took two hours, a brief, my own references, and a vault that already knew my to-do list._
 
 I'm testing Antigravity right now, and I want to start with the honest part: it is incredible. I pointed it at an empty folder, asked for a Mac app that tracks all my projects on a kanban board, and before my coffee cooled I had a working app on my screen. Getting it to where I wanted it took a two-hour session, seven rounds of it.
 
