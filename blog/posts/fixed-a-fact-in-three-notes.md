@@ -7,6 +7,7 @@ tags: [pipeline, agentic-engineering]
 # image: /assets/og/my-post.png   # optional custom link-preview image; default is the generated card in blog/og/
 draft: false
 image: /assets/og/blog/fixed-a-fact-in-three-notes.jpg
+thumb: /assets/thumbs/fixed-a-fact-in-three-notes.jpg
 ---
 
 # I fixed a fact in three notes. Seven others kept the old one.

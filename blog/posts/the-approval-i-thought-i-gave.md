@@ -6,6 +6,7 @@ summary: I created a rule to stop my bots asking for manual approval. The bots r
 tags: [pipeline, agentic-engineering]
 draft: false
 image: /assets/og/blog/the-approval-i-thought-i-gave.jpg
+thumb: /assets/thumbs/the-approval-i-thought-i-gave.jpg
 ---
 # The approval I thought I gave
 

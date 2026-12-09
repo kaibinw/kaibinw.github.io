@@ -5,6 +5,7 @@ date: 2026-10-22
 summary: I built the bots first and the org chart second. This is the log from the morning that went wrong, and the chart I put in place at 11:26.
 tags: [agentic-engineering, ai-agents, pipeline]
 image: /assets/og/blog/my-ai-wrote-the-code.jpg
+thumb: /assets/thumbs/my-ai-wrote-the-code.jpg
 ---
 
 At 11:08 one morning, my Compliance Gate bot halted four pull requests at once.

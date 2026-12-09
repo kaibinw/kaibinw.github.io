@@ -345,6 +345,13 @@ const TOPICS = {
 const topicOf = (p) => (TOPICS[p.topic] ? p.topic : 'none');
 const topicName = (p) => TOPICS[p.topic] || 'Notes';
 const pad2 = (n) => String(n).padStart(2, '0');
+// optional thumbnail (frontmatter `thumb: /assets/thumbs/<slug>.jpg`) for the related cards and the post header.
+// A post without one keeps the text layout, so the thumbnails can be added one post at a time.
+const FULL_MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+const monthLabel = (d) => { const [y, m] = d.split('-'); return `${FULL_MONTHS[+m - 1]} ${y}`; };
+const thumbSrc = (q) => (q.thumb ? (q.thumb.startsWith('/') ? `..${q.thumb}` : q.thumb) : null);
+// editorial burn-ins on the frame: number top left, date top centre, category bottom left, length bottom right
+const thumbFrame = (q, no, cls) => `<span class="${cls}"><img src="${thumbSrc(q)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="burn-bars" aria-hidden="true"></span><span class="burn burn-no">${no}</span><span class="burn burn-dt">${fmtDate(q.date)}</span><span class="burn burn-ln">${q.minutes} MIN READ</span><span class="burn burn-tg">${esc(topicName(q).toUpperCase())}</span></span>`;
 
 const locScript = `<script>
 (() => {
@@ -370,10 +377,14 @@ const kindLine = (p) => [fmtDate(p.date), `${p.minutes} MIN READ`, ...p.tags.map
 
 posts.forEach((p, idx) => {
   const rel = relatedFor(p);
+  const relCards = rel.length > 0 && rel.every((q) => q.thumb);
+  const relRows = relCards
+    ? rel.map((q, i) => `      <li class="rel-card">${thumbFrame(q, String(i + 1).padStart(3, '0'), 'rel-pic')}<a class="rel-title" href="${q.slug}.html">${esc(q.title)}</a></li>`).join('\n')
+    : rel.map((q, i) => `      <li class="edl-ev"><span class="edl-no">${String(i + 1).padStart(3, '0')}</span><a class="edl-title" href="${q.slug}.html">${esc(q.title)}</a><span class="edl-line"><span class="rel-when">${fmtDate(q.date)} · ${q.minutes} MIN READ</span><span class="rel-cat">${esc(topicName(q).toUpperCase())}</span></span></li>`).join('\n');
   const next = rel.length
     ? `<p class="tc">RELATED POSTS</p>
-    <ol class="edl related">
-${rel.map((q, i) => `      <li class="edl-ev"><span class="edl-no">${String(i + 1).padStart(3, '0')}</span><a class="edl-title" href="${q.slug}.html">${esc(q.title)}</a><span class="edl-line"><span class="rel-when">${fmtDate(q.date)} · ${q.minutes} MIN READ</span><span class="rel-cat">${esc(topicName(q).toUpperCase())}</span></span></li>`).join('\n')}
+    <ol class="${relCards ? 'rel-cards' : 'edl related'}">
+${relRows}
     </ol>
     <a class="rel-all" href="index.html">All posts →</a>`
     : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
@@ -393,12 +404,12 @@ ${rel.map((q, i) => `      <li class="edl-ev"><span class="edl-no">${String(i + 
     type: 'article',
     image: p.ogImage ?? ogCard(p.slug) ?? DEFAULT_OG,
     body: `<div class="case-head post-head" id="top">
-  <div class="wrap">
+  <div class="wrap">${p.thumb ? '\n    <div class="post-head-grid"><div class="post-head-text">' : ''}
     <a class="back" href="index.html">← Back to the blog</a>
     <p class="tc">TC 01:09:30:00 — BLOG · V${pad2(posts.length - idx)}</p>
     <h1>${esc(p.title)}</h1>
     <p class="lede">${esc(p.summary)}</p>
-    <p class="post-slate"><span>POST<b>${pad2(posts.length - idx)}</b></span><span>BIN<b>${esc(TOPICS[p.topic] || 'Notes')}</b></span><span>DATE<b>${fmtDate(p.date)}</b></span><span>DUR<b>00:${pad2(p.minutes)}:00:00</b></span></p>
+    <p class="post-slate"><span>POST<b>${pad2(posts.length - idx)}</b></span><span>BIN<b>${esc(TOPICS[p.topic] || 'Notes')}</b></span><span>DATE<b>${fmtDate(p.date)}</b></span><span>DUR<b>00:${pad2(p.minutes)}:00:00</b></span></p>${p.thumb ? `\n    </div>\n    ${thumbFrame(p, String(posts.length - idx).padStart(3, '0'), 'post-hero')}\n    </div>` : ''}
   </div>
 </div>
 
@@ -494,7 +505,7 @@ ${edlPills.map(([k, v, n], i) => `      <button type="button" data-f="${k}" aria
     </div>
   </div>
   <ol class="edl" data-edl>
-${posts.map((p, idx) => { const s = srcTimes(p); return `    <li class="edl-ev${p.date > TODAY ? ' is-queued' : ''}" data-topic="${topicOf(p)}"><span class="edl-no">${String(vNo(idx)).padStart(3, '0')}</span>
+${posts.map((p, idx) => { const s = srcTimes(p); return `    <li class="edl-ev${p.date > TODAY ? ' is-queued' : ''}" data-topic="${topicOf(p)}">${idx === 0 || monthLabel(p.date) !== monthLabel(posts[idx - 1].date) ? `<span class="edl-month">${monthLabel(p.date)}</span>` : ''}<span class="edl-no">${String(vNo(idx)).padStart(3, '0')}</span>
       <span class="edl-line" title="${fmtDate(p.date)} · ${p.minutes} min read">V  C  ${s[0]} ${s[1]}<span class="edl-rec">  ${recTimes[idx][0]} ${recTimes[idx][1]}</span></span>
       <a class="edl-title" href="${p.slug}.html">${esc(p.title)}</a>
       <span class="edl-loc"><b>* LOC:</b> <i>${esc(p.summary)}</i></span></li>`; }).join('\n')}
