@@ -2,6 +2,7 @@
 topic: bots
 date: 2026-10-23
 image: /assets/og/blog/three-ai-checkers-and-nobody-whose-job-was-to-ask-them.jpg
+thumb: /assets/thumbs/three-ai-checkers-and-nobody-whose-job-was-to-ask-them.jpg
 ---
 
 # Three AI checkers, and nobody whose job was to ask them.

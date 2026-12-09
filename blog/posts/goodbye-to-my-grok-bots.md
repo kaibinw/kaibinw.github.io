@@ -6,6 +6,7 @@ summary: For months, eighteen bots woke up before me, read the internet while th
 tags: [pipeline, agentic-engineering]
 draft: false
 image: /assets/og/blog/goodbye-to-my-grok-bots.jpg
+thumb: /assets/thumbs/goodbye-to-my-grok-bots.jpg
 ---
 
 # Goodbye to my Grok Bots

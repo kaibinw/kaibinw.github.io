@@ -7,6 +7,7 @@ tags: [pipeline, agentic-engineering, knowledgemanagement, aiagents, obsidian]
 # image: /assets/og/my-post.png   # optional custom link-preview image; default is the generated card in blog/og/
 draft: false
 image: /assets/og/blog/rules-on-day-one-audited-96-sessions.jpg
+thumb: /assets/thumbs/rules-on-day-one-audited-96-sessions.jpg
 ---
 # I wrote the rules on day one. Then I audited 96 sessions. Some held.
 
