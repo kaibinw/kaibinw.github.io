@@ -48,7 +48,7 @@ I also trusted the summaries. The cron history showed runs and durations. The nu
 
 There was ordinary mess too. The digest kept trying to read a calendar on a Mac that had been offline for all nine days I have logs for. Nobody told it to stop, because nobody was reading that far down.
 
-I switched off every one of my own scheduled jobs, the digest included. I have not found a version that is worth its share of a weekly limit. If you want the happy ending where I tuned it perfectly, I don't have one.
+I switched off every one of my own scheduled jobs, the digest included. No version has yet earned its share of a weekly limit, so this one ends with the jobs off, not with a perfect tune.
 
 ## What I would do now
 
