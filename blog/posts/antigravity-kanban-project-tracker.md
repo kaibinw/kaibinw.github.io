@@ -1,6 +1,6 @@
 ---
 topic: models
-summary: "Antigravity built me a working kanban app in seconds. Making it the board I actually use took a brief, my own references, and a vault that already knew my to-do list."
+summary: "Antigravity and I built a working kanban app in two hours. Making it the board I actually use took a brief, my own references, and a vault that already knew my to-do list."
 date: 2026-12-15
 tags: [agentic-engineering]
 draft: false
@@ -8,9 +8,9 @@ draft: false
 
 # I used Antigravity to build a kanban project tracker
 
-_Antigravity built me a working kanban app in seconds. Making it the board I actually use took a brief, my own references, and a vault that already knew my to-do list._
+_Antigravity and I built a working kanban app in two hours. Making it the board I actually use took a brief, my own references, and a vault that already knew my to-do list._
 
-I'm testing Antigravity right now, and I want to start with the honest part: it is incredible. I pointed it at an empty folder, asked for a Mac app that tracks all my projects on a kanban board, and before my coffee cooled I had a working app on my screen.
+I'm testing Antigravity right now, and I want to start with the honest part: it is incredible. I pointed it at an empty folder, asked for a Mac app that tracks all my projects on a kanban board, and after three quick questions about how I wanted it built, I had a working app on my screen. The whole build, seven rounds of it, took about two hours.
 
 If you are just starting out with AI, that moment is worth experiencing for yourself. Building a real app no longer takes a team or a semester. It takes an afternoon and a clear idea of what you want. The catch is the second half of that sentence.
 
@@ -20,9 +20,11 @@ A working app and a useful app are not the same thing. The first version did eve
 
 **The brief came from old frustrations.** I've used kanban boards for years, and every one of them dies the same way: updating it is a chore, so it goes stale. So the real brief wasn't "a kanban board". It was a board that keeps itself current.
 
-**I picked the references.** I gave Antigravity videos of Jira alternatives and board designs I liked, plus the features I had always missed in them. Those references did more work than any prompt I could have written. Spaces per project, a command palette, an overview of what's overdue: all of it came from showing rather than describing.
+**I picked the references.** I gave Antigravity a board design I liked on Dribbble, then a video of OpenBoard, Igor Syrbu's native Mac dashboard for AI coding agents, and told it to build something similar, features and all. Those references did more work than any prompt I could have written. Spaces per project, a command palette, an overview of what's overdue: all of it came from showing rather than describing.
 
-**The MCP server was a happy accident I leaned into.** One of the references came with an MCP server, a way for AI agents to read and write the board directly. That changed what the app was for, so I steered it there on purpose.
+**The MCP server was a happy accident I leaned into.** OpenBoard came with an MCP server, a way for AI agents to read and write the board directly. That changed what the app was for, so I steered it there on purpose.
+
+**Then I used it and pushed back.** Every round after that came from living with the app. Add a settings menu. Let me collapse the sidebar. Keep the add-task window minimal. Quieter cards, less text in my face. Right-click to edit. Deleted tasks go to a hidden Bin so I can get them back. None of that was in a reference. It came from using the board and noticing what annoyed me.
 
 ## The board that filled itself
 
@@ -30,13 +32,13 @@ Here is the part I didn't expect. I had spent months working with Claude inside 
 
 So I didn't sit there typing cards. I pointed Claude at the board through that MCP server and asked it to fill the board from what the vault already knew. It did, project by project.
 
-The first pass also showed me what was missing. When Claude tried to set up my projects, it couldn't create a space or tick off a checklist item. The server only had eight tools, and a task filed under a space that didn't exist quietly landed in the first one. I had Claude write up the gaps, took that list back to Antigravity, and checked the rebuild: 26 tools, and a missing space now returns an error.
+The first pass also showed me what was missing. When Claude tried to set up my projects, it couldn't create a space or tick off a checklist item. The server only had eight tools, and a task filed under a space that didn't exist quietly landed in the first one. I had Claude write up the gaps, took that list back to Antigravity, and checked the rebuild: 26 tools, and a missing space now returns an error. Adding tags later took it to 27.
 
 |What I did|What Antigravity did|What I got|
 |---|---|---|
-|Wrote a brief from years of stale boards|Built a working Mac app in seconds|A board shaped around how I work|
-|Picked the references and features|Turned videos into real screens|Spaces, a command palette, an overdue overview|
-|Had Claude audit the MCP server and list the gaps|Rebuilt the server from that list|26 tools, and a board my vault fills by itself|
+|Wrote a brief from years of stale boards|Built a working Mac app in two hours|A board shaped around how I work|
+|Picked the references, then gave feedback from daily use|Turned a design and a video into real screens, then tightened them|Spaces, a command palette, an overdue overview|
+|Had Claude audit the MCP server and list the gaps|Rebuilt the server from that list|27 tools, and a board my vault fills by itself|
 
 ## Try it yourself
 
