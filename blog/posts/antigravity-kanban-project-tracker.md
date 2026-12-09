@@ -20,7 +20,7 @@ A working app and a useful app are not the same thing. The first version did eve
 
 **The brief came from old frustrations.** I've used kanban boards for years, and every one of them dies the same way: updating it is a chore, so it goes stale. So the real brief wasn't "a kanban board". It was a board that keeps itself current.
 
-**I picked the references.** I gave Antigravity a board design I liked on Dribbble, then a video of OpenBoard, Igor Syrbu's native Mac dashboard for AI coding agents, and told it to build something similar, features and all. OpenBoard is open source, but none of its code is in mine: Antigravity built it from what the video showed. Those references did more work than any prompt I could have written. Spaces per project, a command palette, an overview of what's overdue: all of it came from showing rather than describing.
+**I picked the references.** I gave Antigravity a board design I liked on Dribbble, then a video of [OpenBoard](https://github.com/igorsyrbu/openboard), Igor Syrbu's native Mac dashboard for AI coding agents, and told it to build something similar, features and all. OpenBoard is open source, but none of its code is in mine: Antigravity built it from what the video showed. Those references did more work than any prompt I could have written. Spaces per project, a command palette, an overview of what's overdue: all of it came from showing rather than describing.
 
 **The MCP server was a happy accident I leaned into.** OpenBoard came with an MCP server, a way for AI agents to read and write the board directly. That changed what the app was for, so I steered it there on purpose.
 
