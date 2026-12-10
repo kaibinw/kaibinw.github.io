@@ -2,6 +2,7 @@
 topic: models
 summary: "Ten background checks used 10.3 million tokens in 45 minutes. The model didn't fail. I had put it on a five-minute timer."
 date: 2026-12-11
+image: /assets/og/blog/replacing-grok-bots-with-meta-muse.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
 ---
