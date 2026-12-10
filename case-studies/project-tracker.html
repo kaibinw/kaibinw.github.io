@@ -194,14 +194,14 @@
       <tr><th>Spot the bonus</th><td>One reference came with an MCP server. I steered it so Claude could push tasks straight onto the board from the project history already in my notes, instead of me typing them in.</td></tr>
       <tr><th>Use it, then tighten</th><td>Each later round came from living with it: a settings menu, a collapsible sidebar, a minimal add-task window, quieter cards, right-click editing, and a hidden Bin so deleted tasks can come back.</td></tr>
       <tr><th>Audit with a second agent</th><td>Claude used the board as its first user and compared what I needed with what the server offered. It found eight tools, no way to create a space or tick a checklist item, and a bug: a task filed under a space that did not exist silently landed in the first one.</td></tr>
-      <tr><th>Send it back, verify</th><td>I took that gap list back to the builder and checked the rebuild. The server went to 26 tools, 27 once tags were added, and asking for a space that does not exist returns an error.</td></tr>
+      <tr><th>Send it back, verify</th><td>I took that gap list back to the builder and checked the rebuild. The server went to 26 tools, 27 once tags were added (35 today), and asking for a space that does not exist returns an error.</td></tr>
     </table>
 
     <h2 id="under-the-hood" class="loc"><span class="loc-t">Under the hood</span><span class="loc-tc">01:03:20:00</span></h2>
     <table class="fact-table">
       <tr><th>Native shell</th><td>A small Swift app hosts the interface in a web view. The interface is React with Tailwind.</td></tr>
       <tr><th>Storage</th><td>SQLite in write-ahead mode, with a daily JSON backup and manual export and import.</td></tr>
-      <tr><th>MCP server</th><td>A separate stdio binary that opens the same database. It exposes 27 tools covering spaces, columns, modules, labels, tasks and checklists.</td></tr>
+      <tr><th>MCP server</th><td>A separate stdio binary that opens the same database. It exposes 35 tools covering spaces, columns, modules, labels, tasks, checklists, attached notes, agent task claiming and undo.</td></tr>
       <tr><th>Audit trail</th><td>Each edit stores the field, the old and new value, and the actor, which is either me or an agent.</td></tr>
     </table>
 
