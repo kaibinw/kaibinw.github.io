@@ -383,10 +383,10 @@ posts.forEach((p, idx) => {
     : rel.map((q, i) => `      <li class="edl-ev"><span class="edl-no">${String(i + 1).padStart(3, '0')}</span><a class="edl-title" href="${q.slug}.html">${esc(q.title)}</a><span class="edl-line"><span class="rel-when">${fmtDate(q.date)} · ${q.minutes} MIN READ</span><span class="rel-cat">${esc(topicName(q).toUpperCase())}</span></span></li>`).join('\n');
   const next = rel.length
     ? `<p class="tc">RELATED POSTS</p>
+    <div class="rel-row"><img class="droid droid-rel" src="../assets/droid/post-end-pushing.png" alt="" width="153" height="200" loading="lazy" decoding="async">
     <ol class="${relCards ? 'rel-cards' : 'edl related'}">
 ${relRows}
-    </ol>
-    <p class="rel-foot"><img class="droid droid-rel" src="../assets/droid/post-end-pulling.png" alt="" width="188" height="200" loading="lazy" decoding="async"><a class="rel-all" href="index.html">All posts →</a></p>`
+    </ol></div>`
     : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
   // each H2 becomes a locator: timecode = reading position (200 wpm) where the section starts
   const locs = [];

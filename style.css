@@ -1788,8 +1788,9 @@ button.mock-btn, button.mock-chip-btn { cursor: pointer; border: 0; font-family:
 .droid { display: inline-block; height: auto; pointer-events: none; user-select: none; }
 .droid-title { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 0.15em; }
 .droid-stop { width: auto; height: clamp(3rem, 1.9em, 5.5rem); margin-bottom: -0.12em; }
-.rel-foot { display: flex; align-items: center; gap: 0.5rem; margin: 1.5rem 0 0; }
-.droid-rel { width: auto; height: 3.75rem; margin-right: -0.4rem; }
+.rel-row { display: flex; align-items: flex-start; gap: 1.25rem; }
+.rel-row > ol { flex: 1 1 0; min-width: 0; }
+.droid-rel { flex: none; width: auto; height: 3.75rem; margin-top: -0.25rem; }
 @media (max-width: 40em) { .droid-rel { display: none; } }
 
 /* ---- 404: full-page media offline, three variants picked at random (404.html) ---- */
