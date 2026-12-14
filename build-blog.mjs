@@ -606,7 +606,7 @@ writeFileSync(join(OUT, 'index.html'), page({
   body: `<section class="cut-section" aria-labelledby="blog-title">
   <div class="wrap">
     <p class="tc">TC 01:09:30:00 — BLOG</p>
-    <h1 class="section-title droid-title" id="blog-title">Notes from the cut<span class="sr-only">.</span><img class="droid droid-stop" src="../assets/droid/header-full-stop.png" alt="" width="129" height="200" decoding="async"></h1>
+    <h1 class="section-title droid-title" id="blog-title"><span>Notes from the cut<span class="amp">.</span></span><img class="droid droid-stop" src="../assets/droid/header-notepad.png" alt="" width="141" height="200" decoding="async"></h1>
     <div class="edl-wrap">
 ${edl}
     </div>
