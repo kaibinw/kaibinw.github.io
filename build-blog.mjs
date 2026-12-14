@@ -351,6 +351,8 @@ const FULL_MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JU
 const monthLabel = (d) => { const [y, m] = d.split('-'); return `${FULL_MONTHS[+m - 1]} ${y}`; };
 const thumbSrc = (q) => (q.thumb ? (q.thumb.startsWith('/') ? `..${q.thumb}` : q.thumb) : null);
 // editorial burn-ins on the frame: number top left, date top centre, category bottom left, length bottom right
+// sentence punctuation in a post title gets a quiet amber, like the full stop in the brand mark
+const ampPunct = (t) => t.replace(/([.?!])(?=\s|$)/g, '<span class="amp">$1</span>');
 const thumbFrame = (q, no, cls) => `<span class="${cls}"><img src="${thumbSrc(q)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="burn-bars" aria-hidden="true"></span><span class="burn burn-no">${no}</span><span class="burn burn-dt">${fmtDate(q.date)}</span><span class="burn burn-ln">${q.minutes} MIN READ</span><span class="burn burn-tg">${esc(topicName(q).toUpperCase())}</span></span>`;
 
 const locScript = `<script>
@@ -397,6 +399,7 @@ ${relRows}
     locs.push({ id, text, tc });
     return `<h2 id="${id}" class="loc"><span class="loc-t">${text}</span><span class="loc-tc">${tc}</span></h2>`;
   });
+  const no3 = String(posts.length - idx).padStart(3, '0');
   writeFileSync(join(OUT, `${p.slug}.html`), page({
     title: `${p.title} — Kai-Bin Wong`,
     description: p.summary,
@@ -404,12 +407,12 @@ ${relRows}
     type: 'article',
     image: p.ogImage ?? ogCard(p.slug) ?? DEFAULT_OG,
     body: `<div class="case-head post-head" id="top">
-  <div class="wrap">${p.thumb ? '\n    <div class="post-head-grid"><div class="post-head-text">' : ''}
+  <div class="wrap">
     <a class="back" href="index.html">← Back to the blog</a>
-    <p class="tc">TC 01:09:30:00 — BLOG · V${pad2(posts.length - idx)}</p>
-    <h1>${esc(p.title)}</h1>
+    <p class="tc post-tc"><span>TC 01:09:30:00 — BLOG · V${no3}</span><span class="post-edl">${no3} · <i>BIN</i> ${esc((TOPICS[p.topic] || 'Notes').toUpperCase().replace(/\s+/g, '_'))} · <i>DATE</i> ${fmtDate(p.date)}</span></p>
+    <h1>${ampPunct(esc(p.title))}</h1>${p.thumb ? `
+    <figure class="post-strip"><img src="${thumbSrc(p)}" alt="" width="1200" height="675" decoding="async" fetchpriority="high"><span class="burn burn-clip" aria-hidden="true">${no3}_KBW_v01</span><span class="burn burn-tcr" aria-hidden="true">01:09:30:00</span></figure>` : ''}
     <p class="lede">${esc(p.summary)}</p>
-    <p class="post-slate"><span>POST<b>${pad2(posts.length - idx)}</b></span><span>BIN<b>${esc(TOPICS[p.topic] || 'Notes')}</b></span><span>DATE<b>${fmtDate(p.date)}</b></span><span>DUR<b>00:${pad2(p.minutes)}:00:00</b></span></p>${p.thumb ? `\n    </div>\n    ${thumbFrame(p, String(posts.length - idx).padStart(3, '0'), 'post-hero')}\n    </div>` : ''}
   </div>
 </div>
 
