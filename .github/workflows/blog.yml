@@ -17,11 +17,12 @@ on:
       - 'privacy/index.html'
       - 'terms/index.html'
   schedule:
-    # Publishes posts whose date has arrived. GitHub often runs scheduled jobs hours late (worst on the hour),
-    # so there are three off-the-hour slots; the build is idempotent and only commits when something changed.
-    - cron: '7 14 * * *'   # 00:07 Brisbane
-    - cron: '37 19 * * *'  # 05:37 Brisbane
-    - cron: '23 22 * * *'  # 08:23 Brisbane
+    # Mondays only (Brisbane): publishes posts whose date has arrived. GitHub often runs scheduled jobs hours late
+    # (worst on the hour), so three off-the-hour slots; the build is idempotent and only commits when something changed.
+    # Times are UTC, so Monday in Brisbane is Sunday (day 0) in UTC.
+    - cron: '7 14 * * 0'   # Mon 00:07 Brisbane
+    - cron: '37 19 * * 0'  # Mon 05:37 Brisbane
+    - cron: '23 22 * * 0'  # Mon 08:23 Brisbane
   workflow_dispatch:
 
 permissions:
