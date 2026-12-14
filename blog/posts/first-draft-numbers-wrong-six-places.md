@@ -4,6 +4,7 @@ date: 2026-12-22
 image: /assets/og/blog/first-draft-numbers-wrong-six-places.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+thumb: /assets/thumbs/first-draft-numbers-wrong-six-places.jpg
 ---
 
 # My first draft got the numbers wrong in six places

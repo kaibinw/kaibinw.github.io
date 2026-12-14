@@ -4,6 +4,7 @@ date: 2026-12-29
 image: /assets/og/blog/link-checker-184-broken-links.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+thumb: /assets/thumbs/link-checker-184-broken-links.jpg
 ---
 
 # My link checker reported 184 broken links. My own pages had five.

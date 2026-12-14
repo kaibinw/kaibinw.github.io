@@ -4,6 +4,8 @@ summary: "I talk to one bot. I checked its account against the record, and the c
 date: 2027-01-25
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/who-audits-my-bots-chief-of-staff.jpg
+thumb: /assets/thumbs/who-audits-my-bots-chief-of-staff.jpg
 ---
 
 # Who audits my bots' Chief of Staff?

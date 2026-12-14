@@ -4,6 +4,7 @@ date: 2027-01-05
 image: /assets/og/blog/built-three-gates-then-walked-around-them.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+thumb: /assets/thumbs/built-three-gates-then-walked-around-them.jpg
 ---
 
 # My bots flagged the code. I merged it anyway.
