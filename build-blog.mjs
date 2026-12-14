@@ -386,7 +386,7 @@ posts.forEach((p, idx) => {
     <ol class="${relCards ? 'rel-cards' : 'edl related'}">
 ${relRows}
     </ol>
-    <a class="rel-all" href="index.html">All posts →</a>`
+    <p class="rel-foot"><img class="droid droid-rel" src="../assets/droid/post-end-pulling.png" alt="" width="188" height="200" loading="lazy" decoding="async"><a class="rel-all" href="index.html">All posts →</a></p>`
     : `<p class="tc">ALL POSTS</p>\n    <a href="index.html">Back to the blog →</a>`;
   // each H2 becomes a locator: timecode = reading position (200 wpm) where the section starts
   const locs = [];
@@ -603,7 +603,7 @@ writeFileSync(join(OUT, 'index.html'), page({
   body: `<section class="cut-section" aria-labelledby="blog-title">
   <div class="wrap">
     <p class="tc">TC 01:09:30:00 — BLOG</p>
-    <h1 class="section-title" id="blog-title">Notes from the cut.</h1>
+    <h1 class="section-title droid-title" id="blog-title">Notes from the cut<span class="sr-only">.</span><img class="droid droid-stop" src="../assets/droid/header-full-stop.png" alt="" width="129" height="200" decoding="async"></h1>
     <div class="edl-wrap">
 ${edl}
     </div>
