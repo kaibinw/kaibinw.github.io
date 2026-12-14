@@ -1,6 +1,6 @@
 ---
 topic: gates
-date: 2027-01-05
+date: 2027-01-04
 image: /assets/og/blog/built-three-gates-then-walked-around-them.jpg
 tags: [pipeline, agentic-engineering]
 draft: false

@@ -1,6 +1,6 @@
 ---
 topic: vault
-date: 2026-12-29
+date: 2026-12-28
 image: /assets/og/blog/link-checker-184-broken-links.jpg
 tags: [pipeline, agentic-engineering]
 draft: false

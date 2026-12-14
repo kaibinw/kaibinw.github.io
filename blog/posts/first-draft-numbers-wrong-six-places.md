@@ -1,6 +1,6 @@
 ---
 topic: gates
-date: 2026-12-22
+date: 2026-12-21
 image: /assets/og/blog/first-draft-numbers-wrong-six-places.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
