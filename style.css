@@ -1784,6 +1784,48 @@ button.mock-btn, button.mock-chip-btn { cursor: pointer; border: 0; font-family:
 @media (prefers-reduced-motion: reduce) { .rel-pic img, .post-hero img, .rel-pic { transition: none; } }
 .rel-cards + .rel-all { display: inline-block; margin-top: 1.5rem; }
 
+/* ---- patina droid: small static cutouts acting on page parts ---- */
+.droid { display: inline-block; height: auto; pointer-events: none; user-select: none; }
+.droid-title { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 0.15em; }
+.droid-stop { width: auto; height: clamp(3rem, 1.9em, 5.5rem); margin-bottom: -0.12em; }
+.rel-row { display: flex; align-items: flex-start; gap: 1.25rem; }
+.rel-row > ol { flex: 1 1 0; min-width: 0; }
+.droid-rel { flex: none; width: auto; height: 3.75rem; margin-top: -0.25rem; }
+@media (max-width: 40em) { .droid-rel { display: none; } }
+
+/* ---- 404: full-page media offline, three variants picked at random (404.html) ---- */
+.nf-page { margin: 0; min-height: 100svh; background: var(--bg); }
+.nf { display: none; min-height: 100svh; box-sizing: border-box; }
+html:not([data-nf]) .nf-a, html[data-nf="a"] .nf-a, html[data-nf="a2"] .nf-a2, html[data-nf="c"] .nf-c { display: flex; }
+.nf-slate { position: relative; flex-direction: column; justify-content: space-between; margin: clamp(10px, 2vw, 28px); min-height: calc(100svh - 2 * clamp(10px, 2vw, 28px)); padding: clamp(1rem, 3vw, 1.75rem); border: 4px solid oklch(0.55 0.17 30); border-radius: 6px; background: repeating-linear-gradient(135deg, oklch(0.17 0.025 30) 0 14px, oklch(0.14 0.02 30) 14px 28px); }
+.nf-bar { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font: 400 0.8rem var(--font-mono); letter-spacing: 0.08em; color: oklch(0.72 0.14 30); }
+.nf-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.nf-copy h1 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 4.2vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.nf-copy h1.nf-big { font-size: clamp(2.4rem, 6.5vw, 4.5rem); line-height: 1; }
+.nf-sub { margin: 0 auto 1.6rem; color: oklch(0.76 0.01 30); }
+.nf-btn { font: 500 0.85rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--bg); background: var(--accent); padding: 0.95rem 1.75rem; border-radius: 999px; }
+.nf-btn:hover { filter: brightness(1.08); }
+.nf-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* A: big MEDIA OFFLINE with the droid inspecting it */
+.nf-a-mid { display: flex; align-items: center; justify-content: center; gap: clamp(0.5rem, 2vw, 1.5rem); }
+.nf-offline { margin: 0; font: 400 clamp(3rem, 9.5vw, 6.5rem)/1.02 var(--font-mono); letter-spacing: 0.1em; color: oklch(0.72 0.14 30); text-align: center; }
+.droid-a { height: clamp(6rem, 17vw, 13.5rem); width: auto; }
+/* A2: centred stack */
+.nf-a2 .nf-bar { position: absolute; top: clamp(1rem, 3vw, 1.75rem); left: clamp(1rem, 3vw, 1.75rem); right: clamp(1rem, 3vw, 1.75rem); }
+.nf-a2 { justify-content: center; }
+.droid-a2 { height: clamp(6rem, 15vw, 12rem); width: auto; margin-bottom: 1.1rem; }
+/* C: whole page is the slate, droid is the zero */
+.nf-c { flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.25rem, 4vh, 2.5rem); padding: clamp(2.5rem, 6vh, 4rem) 1.5rem; background: repeating-linear-gradient(135deg, oklch(0.17 0.025 30) 0 16px, oklch(0.14 0.02 30) 16px 32px); box-shadow: inset 0 0 0 clamp(10px, 2vw, 28px) var(--bg), inset 0 0 0 calc(clamp(10px, 2vw, 28px) + 5px) oklch(0.55 0.17 30); }
+.nf-tc { margin: 0; font: 400 0.8rem var(--font-mono); letter-spacing: 0.06em; color: var(--accent); }
+.nf-digits { display: flex; align-items: center; gap: clamp(0.5rem, 2vw, 1.75rem); }
+.nf-digits span { font-size: clamp(8rem, 28vw, 25rem); font-weight: 700; line-height: 0.78; letter-spacing: -0.05em; color: oklch(0.29 0.03 30); }
+.droid-c { height: clamp(7rem, 23vw, 20.5rem); width: auto; }
+/* tiny idle loop on every droid; off for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .droid { animation: droid-idle 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+  .droid-a, .droid-a2, .droid-c { animation-duration: 4.4s; }
+  @keyframes droid-idle { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -2px; rotate: -1.2deg; } }
+}
 /* ---- post header: letterbox strip with burn-ins (2026-12-14) ---- */
 .post-tc { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .post-tc::after { content: ""; order: 1; flex: 1 1 3rem; height: 1px; background: var(--line); }
