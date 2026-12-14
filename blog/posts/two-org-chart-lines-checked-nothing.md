@@ -4,6 +4,8 @@ summary: "Most agent org charts copy a company. Mine did too. Here is what each 
 date: 2027-01-18
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/two-org-chart-lines-checked-nothing.jpg
+thumb: /assets/thumbs/two-org-chart-lines-checked-nothing.jpg
 ---
 
 # Two lines on my org chart checked nothing. One couldn't stop a merge.

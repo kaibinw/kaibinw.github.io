@@ -4,6 +4,8 @@ summary: "Antigravity built me a working kanban app in seconds. Making it the bo
 date: 2026-12-15
 tags: [agentic-engineering]
 draft: false
+image: /assets/og/blog/antigravity-kanban-project-tracker.jpg
+thumb: /assets/thumbs/antigravity-kanban-project-tracker.jpg
 ---
 
 # I used Antigravity to build a kanban project tracker
