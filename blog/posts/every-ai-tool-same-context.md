@@ -6,7 +6,7 @@ tags: [pipeline, agentic-engineering]
 draft: false
 ---
 
-# My AI tools and how they share context.
+# How I give every AI tool the same context.
 
 _My stack, and how I get the same context into each one._
 
