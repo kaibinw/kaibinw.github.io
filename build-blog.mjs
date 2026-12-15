@@ -345,7 +345,7 @@ const TOPICS = {
 const topicOf = (p) => (TOPICS[p.topic] ? p.topic : 'none');
 const topicName = (p) => TOPICS[p.topic] || 'Notes';
 const pad2 = (n) => String(n).padStart(2, '0');
-// optional thumbnail (frontmatter `thumb: /assets/thumbs/<slug>.jpg`) for the related cards and the post header.
+// optional thumbnail (frontmatter `thumb: /assets/thumbs/<slug>.jpg`, optional `thumb_pos: 50% 40%` to move the letterbox crop) for the related cards and the post header.
 // A post without one keeps the text layout, so the thumbnails can be added one post at a time.
 const FULL_MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
 const monthLabel = (d) => { const [y, m] = d.split('-'); return `${FULL_MONTHS[+m - 1]} ${y}`; };
@@ -411,7 +411,7 @@ ${relRows}
     <a class="back" href="index.html">← Back to the blog</a>
     <p class="tc post-tc"><span>TC 01:09:30:00 — BLOG · V${no3}</span><span class="post-edl">${no3} · <i>BIN</i> ${esc((TOPICS[p.topic] || 'Notes').toUpperCase().replace(/\s+/g, '_'))} · <i>DATE</i> ${fmtDate(p.date)}</span></p>
     <h1>${ampPunct(esc(p.title))}</h1>${p.thumb ? `
-    <figure class="post-strip"><img src="${thumbSrc(p)}" alt="" width="1200" height="675" decoding="async" fetchpriority="high"><span class="burn burn-clip" aria-hidden="true">${no3}_KBW_v01</span><span class="burn burn-tcr" aria-hidden="true">01:09:30:00</span></figure>` : ''}
+    <figure class="post-strip"><img src="${thumbSrc(p)}"${/^[\d.% ]+$/.test(p.thumb_pos || '') ? ` style="object-position: ${p.thumb_pos}"` : ''} alt="" width="1200" height="675" decoding="async" fetchpriority="high"><span class="burn burn-clip" aria-hidden="true">${no3}_KBW_v01</span><span class="burn burn-tcr" aria-hidden="true">01:09:30:00</span></figure>` : ''}
     <p class="lede">${esc(p.summary)}</p>
   </div>
 </div>

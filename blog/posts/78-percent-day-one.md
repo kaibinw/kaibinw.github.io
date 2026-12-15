@@ -2,6 +2,8 @@
 topic: bots
 title: 78% of my plan on day one. The org chart was the fix.
 date: 2026-11-09
+thumb: /assets/thumbs/78-percent-day-one.jpg
+thumb_pos: 50% 35%
 summary: Fifteen bots, all talking to my Chief of Staff, used 78% of my daily plan. The fix wasn't a setting. It was who reports to whom.
 tags: [pipeline, agentic-engineering]
 image: /assets/og/blog/78-percent-day-one.jpg
