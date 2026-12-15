@@ -23,6 +23,9 @@ on:
     - cron: '7 14 * * 0'   # Mon 00:07 Brisbane
     - cron: '37 19 * * 0'  # Mon 05:37 Brisbane
     - cron: '23 22 * * 0'  # Mon 08:23 Brisbane
+    # ONE-OFF TEST (remove after Thu 17 Dec 2026): publishes the post dated 2026-12-17 on a Thursday.
+    - cron: '37 19 16 12 *'  # Thu 17 Dec 05:37 Brisbane
+    - cron: '23 22 16 12 *'  # Thu 17 Dec 08:23 Brisbane (backup)
   workflow_dispatch:
 
 permissions:
