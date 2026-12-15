@@ -1,9 +1,11 @@
 ---
 topic: bots
-summary: "Five AI tools from three companies, none able to talk to another. This is my stack, and how I get the same context into each one."
+summary: "A handful of AI tools from four companies, none able to talk to another. My stack, and how I get the same context into each one."
 date: 2026-12-17
+image: /assets/og/blog/every-ai-tool-same-context.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+thumb: /assets/thumbs/every-ai-tool-same-context.jpg
 ---
 
 # How I give every AI tool the same context.
