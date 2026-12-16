@@ -1,9 +1,10 @@
 ---
 topic: vault
+summary: "I had a theory for why the count was so high. I tested it, and it was wrong."
 date: 2026-12-28
-image: /assets/og/blog/link-checker-184-broken-links.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/link-checker-184-broken-links.jpg
 thumb: /assets/thumbs/link-checker-184-broken-links.jpg
 ---
 

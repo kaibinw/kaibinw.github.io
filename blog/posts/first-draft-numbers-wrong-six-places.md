@@ -1,9 +1,10 @@
 ---
 topic: gates
+summary: "A coding assistant wrote my first post from the logs and my research bot checked it. Both made mistakes, and so did I."
 date: 2026-12-21
-image: /assets/og/blog/first-draft-numbers-wrong-six-places.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/first-draft-numbers-wrong-six-places.jpg
 thumb: /assets/thumbs/first-draft-numbers-wrong-six-places.jpg
 ---
 
