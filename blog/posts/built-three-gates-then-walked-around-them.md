@@ -1,9 +1,10 @@
 ---
 topic: gates
+summary: "My checkers did their job. I merged anyway, more than once, on the same day. The weak link was me."
 date: 2027-01-04
-image: /assets/og/blog/built-three-gates-then-walked-around-them.jpg
 tags: [pipeline, agentic-engineering]
 draft: false
+image: /assets/og/blog/built-three-gates-then-walked-around-them.jpg
 thumb: /assets/thumbs/built-three-gates-then-walked-around-them.jpg
 ---
 
